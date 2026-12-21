@@ -1,8 +1,15 @@
 import math
 import numpy as np
+import numpy.typing as npt
+from typing import Literal
 
 
-def fixed_point_conversion(x, b, b_f, mode="round"):
+def fixed_point_conversion(
+    x: npt.ArrayLike | float | int | np.integer | np.floating,
+    b: int,
+    b_f: int,
+    mode: Literal["floor", "round", "trunc"] = "round",
+) -> tuple[str, int, float]:
     """
     Fixed-point conversion for signed numbers with b bits:
     one bit for the sign and b_f fractional bits.
@@ -59,6 +66,41 @@ def fixed_point_conversion(x, b, b_f, mode="round"):
         x_b = format(x_i, f"0{b}b")
 
     return x_b, x_i, x_q
+
+
+def quantize_array(
+    x: npt.ArrayLike | float | int | np.integer | np.floating,
+    b: int,
+    b_f: int,
+    mode: Literal["floor", "round", "trunc"] = "round",
+) -> tuple[npt.NDArray[np.float64], npt.NDArray[np.int64]]:
+    """
+    Quantize all elements of an array x to fixed-point representation.
+
+    Parameters
+    ----------
+    x : array elements to quantize
+    b : int
+        Total number of bits for fixed-point representation (including sign bit).
+    b_f : int
+        Number of bits for the fractional part.
+    mode : str, optional
+        Rounding mode: "floor", "round", or "trunc". Default is "round".
+    Returns
+    -------
+    coefficients_quantized : ndarray
+        Quantized coefficients.
+     Note: For IIR filters, A[0] is typically 1 for normalized filters, so it may not need quantization.
+     """
+    x_array = np.atleast_1d(np.asarray(x, dtype=np.float64))
+    x_quantized: list[float] = []
+    x_as_integers: list[int] = []
+    for value in x_array:
+        _, x_i, x_q = fixed_point_conversion(value, b, b_f, mode=mode)
+        x_quantized.append(x_q)
+        x_as_integers.append(x_i)
+
+    return np.array(x_quantized, dtype=np.float64), np.array(x_as_integers, dtype=np.int64)
 
 
 if __name__ == "__main__":

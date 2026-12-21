@@ -1,63 +1,43 @@
+'''
+This module implements fixed-point IIR filtering and quantization of filter coefficients.
+It includes functions to: 
+- Quantize filter coefficients and input signal to fixed-point representation.
+- Apply the fixed-point IIR filter to an input signal.
+- Compare the frequency responses of unquantized and quantized filters.
+'''
+
 import numpy as np
-from scipy.signal import butter, lfilter
+import numpy.typing as npt
+from scipy.signal import butter, lfilter, freqz
 import matplotlib.pyplot as plt
+from typing import Literal
 
-from scipy.signal import freqz
-import numpy as np
-import matplotlib.pyplot as plt
-
-from ak_fixed_point_quantization import fixed_point_conversion
-
-import numpy as np
+from ak_fixed_point_quantization import fixed_point_conversion, quantize_array
 
 
-def saturate_int16(x):
+def saturate_int16(x: float | int | np.integer | np.floating) -> np.int16:
+    """Clamp a numeric value to the signed int16 range and return int16."""
     return np.int16(np.clip(x, -32768, 32767))
 
 
-def saturate_int8(x):
+def saturate_int8(x: float | int | np.integer | np.floating) -> np.int8:
+    """Clamp a numeric value to the signed int8 range and return int8."""
     return np.int8(np.clip(x, -128, 127))
 
 
-def int8_fixed_to_float(x_i, frac_bits):
+def int8_fixed_to_float(x_i: npt.ArrayLike, frac_bits: int) -> npt.NDArray[np.float64]:
     """
     Convert signed int8 fixed-point representation back to float.
     """
     return np.asarray(x_i, dtype=np.float64) / (2 ** frac_bits)
 
 
-def quantize_array(x, b, b_f, mode="round"):
-    """
-    Quantize all elements of an array x to fixed-point representation.
-
-    Parameters
-    ----------
-    x : array elements to quantize
-    b : int
-        Total number of bits for fixed-point representation (including sign bit).
-    b_f : int
-        Number of bits for the fractional part.
-    mode : str, optional
-        Rounding mode: "floor", "round", or "trunc". Default is "round".
-    Returns
-    -------
-    coefficients_quantized : ndarray
-        Quantized coefficients.
-     Note: For IIR filters, A[0] is typically 1 for normalized filters, so it may not need quantization.
-     """
-    if np.isscalar(x):
-        x = np.array([x])
-    x_quantized = []
-    x_as_integers = []
-    for x in x:
-        x_b, x_i, x_q = fixed_point_conversion(x, b, b_f, mode=mode)
-        x_quantized.append(x_q)
-        x_as_integers.append(x_i)
-
-    return np.array(x_quantized), np.array(x_as_integers)
-
-
-def compare_frequency_responses(B, A, Bq, Aq, worN=1024):
+def compare_frequency_responses(
+        B: npt.ArrayLike,
+        A: npt.ArrayLike,
+        Bq: npt.ArrayLike,
+        Aq: npt.ArrayLike,
+        worN: int = 1024) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """
     Compare frequency responses of unquantized and quantized IIR filters.
 
@@ -107,8 +87,15 @@ def compare_frequency_responses(B, A, Bq, Aq, worN=1024):
     return w, H, Hq
 
 
-def apply_fixed_point_filter(B, A, x, total_bits=8, frac_bits=3,
-                             acc_bits=16, acc_frac_bits=6, mode="round"):
+def apply_fixed_point_filter(
+        B: npt.ArrayLike,
+        A: npt.ArrayLike,
+        x: npt.ArrayLike,
+        total_bits: int = 8,
+        frac_bits: int = 3,
+        acc_bits: int = 16,
+        acc_frac_bits: int = 6,
+        mode: Literal["floor", "round", "trunc"] = "round") -> np.ndarray:
     '''
     Apply fixed-point IIR filter to input signal x using quantized
     coefficients B and A.
@@ -142,7 +129,18 @@ def apply_fixed_point_filter(B, A, x, total_bits=8, frac_bits=3,
     return y
 
 
-def apply_fixed_point_filter_int8(B, A, x, frac_bits=3, mode="round"):
+def apply_fixed_point_filter_int8(
+        B: npt.ArrayLike,
+        A: npt.ArrayLike,
+        x: npt.ArrayLike,
+        frac_bits: int = 3,
+        mode: Literal["floor", "round", "trunc"] = "round"
+) -> tuple[
+        npt.NDArray[np.float64],
+        npt.NDArray[np.int8],
+        np.ndarray,
+        np.ndarray,
+        np.ndarray]:
     """
     Fixed-point IIR filter using:
       - int8 for x, B, A and y
@@ -186,7 +184,14 @@ def apply_fixed_point_filter_int8(B, A, x, frac_bits=3, mode="round"):
     return y, y_i, x_i, B_i, A_i
 
 
-def figs_systems_roundoff_errors():
+def figs_systems_roundoff_errors() -> tuple[
+        np.ndarray,
+        np.ndarray,
+        np.ndarray,
+        np.ndarray,
+        np.ndarray,
+        np.ndarray]:
+    """Generate plots and outputs to illustrate fixed-point roundoff effects."""
     np.random.seed(0)
 
     N = 300
