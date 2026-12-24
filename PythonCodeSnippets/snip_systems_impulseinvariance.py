@@ -1,32 +1,36 @@
 import numpy as np
 import matplotlib.pyplot as plt
-import scipy
-import PyDynamic
+from scipy import signal
 
-# sampling period
+# Sampling period
 Ts = 0.5
 
-# Define H(s)=Bs/As
-Bs = 4
+# Define H(s) = Bs / As
+Bs = np.array([4.0])
 As = np.poly([-2, -3])
 
-# impulse invariance conversion to H(z)
-[Bz, Az] = PyDynamic.misc.impinvar(Bs, As, 1 / Ts)
-Bz = np.concatenate((Bz, np.zeros(1)))
+# Impulse invariance conversion to H(z) via partial fraction expansion
+rs, ps, ks = signal.residue(Bs, As)
+pz = np.exp(ps * Ts)
+rz = rs * Ts
+Bz, Az = signal.invresz(rz, pz, ks)
+Bz = np.real_if_close(Bz)
+Az = np.real_if_close(Az)
 
-# create h(t) to compare
-t = np.arange(0, 10 + Ts, Ts)  # time vector
+# Create h(t) to compare
+t = np.arange(0, 10 + Ts, Ts)
 ht = 4 * (np.exp(-2 * t) - np.exp(-3 * t))
 
-# discrete-time h[n] from H(z)=Bz/Az (dlti => discrete linear time invariant)
-_, hn = scipy.signal.dlti(Bz, Az).impulse(n=ht.size)
-hn = np.squeeze(hn)
+# Discrete-time h[n] from H(z) = Bz / Az
+impulse = np.zeros(len(t))
+impulse[0] = 1.0
+hn = signal.lfilter(Bz, Az, impulse)
 
-# error from column vectors
+# Error from vectors
 h_Error = Ts * ht - hn
-print(f"mean square error (MSE) = {np.mean(h_Error**2)}")
+print(f"mean square error (MSE) = {np.mean(h_Error ** 2)}")
 
-# compare curves
+# Compare curves
 plt.plot(t, Ts * ht, label=r"$T_s \times h(t)$")
 plt.plot(t, hn, "rx", label=r"$h(nT_s)$ that has same amplitudes of $h[n]$")
 plt.legend()

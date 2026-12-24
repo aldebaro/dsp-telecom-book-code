@@ -12,12 +12,13 @@ print(f'Convolution peak at {T0} is {(A**2)*T0}')
 plt.subplots_adjust(hspace=0.4)
 myaxis = [-0.2, 0.6, -1, 5]  # show this interval
 plt.subplot(2, 1, 1)
-t = Ts * (np.arange(0, len(pulse))-N+1)  # time axis, create "negative" time(
+t = Ts * (np.arange(0, len(pulse)) - N + 1)  # time axis, create "negative" time
 plt.plot(t, pulse, color='g')
 plt.ylabel('p(t)')
+plt.axis(myaxis)
 plt.title('Pulse')
 plt.subplot(212)
-t = Ts*(np.arange(0, len(triangle))-2*N)
+t = Ts * (np.arange(0, len(triangle)) - 2 * N + 1)
 h = plt.plot(t, triangle)
 plt.ylabel('p(t)*p(t)')
 plt.annotate(
@@ -27,5 +28,6 @@ plt.annotate(
     arrowprops=dict(arrowstyle="->", facecolor='black'),
     horizontalalignment='center', verticalalignment='bottom')
 plt.xlabel('time (s)')
+plt.axis(myaxis)
 plt.title('Convolution')
 plt.show()
