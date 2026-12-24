@@ -6,7 +6,9 @@ import matplotlib.pyplot as plt
 B, A = butter(8, 0.3)
 
 # obtain h[n], truncated in 50 samples
-t, h = impulse((B, A), N=50)
+delta = np.zeros(50)
+delta[0] = 1.0
+h = lfilter(B, A, delta)
 
 # plots the group delay of the filter
 w, gd = group_delay((B, A))

@@ -14,10 +14,10 @@ N = 5
 num_blocks = len(x) // N
 
 # Initialize the filter memory with zero samples
-Zi = lfilter_zi(B, A)
+Zi = np.zeros(max(len(B), len(A)) - 1)
 
 # Pre-allocate space for the output
-y = np.zeros_like(x)
+y = np.zeros(len(x), dtype=float)
 
 # Process each block
 for i in range(num_blocks):

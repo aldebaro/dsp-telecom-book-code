@@ -16,7 +16,7 @@ f, Pxx = welch(y, fs=Fs, nperseg=Nfft, noverlap=noverlap)
 w, H = freqz(1, A, worN=Nfft)
 N0div2 = Perror / Fs
 Shat = N0div2 * (np.abs(H) ** 2)
-Shat = np.concatenate(([Shat[0]], 2 * Shat[1:-1], [Shat[-1]]))
+Shat = np.concatenate(([Shat[0]], 2 * Shat[1:]))
 
 # Plot PSD
 plt.plot(f, 10 * np.log10(Pxx), label="Welch PSD")

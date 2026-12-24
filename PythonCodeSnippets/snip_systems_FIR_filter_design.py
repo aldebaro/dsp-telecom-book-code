@@ -1,5 +1,5 @@
 import numpy as np
-from scipy.signal import firwin, hamming
+from scipy.signal import firwin
 
 Fs = 44100  # sampling freq. (all freqs. in Hz)
 N = 100  # filter order (N+1 coefficients)

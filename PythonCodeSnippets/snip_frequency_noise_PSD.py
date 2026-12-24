@@ -1,5 +1,6 @@
 import numpy as np
 import matplotlib.pyplot as plt
+from scipy.signal import periodogram
 
 N = 300  # number of samples and FFT size
 power_x = 600  # desired noise power in Watts
@@ -12,8 +13,9 @@ x = np.sqrt(power_x) * np.random.randn(N)
 actual_power = np.mean(x**2)
 print(f'The actual obtained power: {actual_power}')
 
-# Periodogram
-Sk, F = plt.psd(x, NFFT=N, Fs=Fs, scale_by_freq=False)
+# Periodogram (two-sided, rectangular window)
+F, Sk = periodogram(x, fs=Fs, window="boxcar", nfft=N, detrend=False, return_onesided=False)
+F = np.mod(F, Fs)
 
 # Plot periodogram
 plt.subplot(211)
@@ -30,7 +32,6 @@ print(f'Periodogram standard deviation: {np.std(Sk)}')
 
 # Plot theoretical PSD
 plt.plot(2 * np.pi * F, Sx_th, 'r:', linewidth=3)
-plt.xlabel('Frequency (radians per second)')
-plt.ylim(0, 100)  # Set y-axis limits
-plt.ylabel('Power/Frequency (dB/Hz)')
+plt.xlabel('Angular frequency (rad)')
+plt.ylabel('PSD (W/DHz)')
 plt.show()

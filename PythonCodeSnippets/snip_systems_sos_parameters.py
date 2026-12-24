@@ -5,9 +5,7 @@ wn = 2  # natural frequency in rad/s
 epsilon = 0.05  # tolerance for the settling time (5% in this case)
 tp_factor = np.pi / np.sqrt(1 - zeta**2)  # depends on zeta only
 tp = tp_factor / wn  # peak time
-tr_factor = (2.23 * zeta**2 - 0.078 * zeta + 1.12) / np.sqrt(
-    1 - zeta**2
-)  # zeta only
+tr_factor = 2.23 * zeta**2 - 0.078 * zeta + 1.12  # zeta only
 tr = tr_factor / wn  # rise time
 ts_factor = -np.log(epsilon * np.sqrt(1 - zeta**2)) / zeta  # zeta only
 ts = ts_factor / wn  # settling time

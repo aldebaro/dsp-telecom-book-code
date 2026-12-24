@@ -1,7 +1,7 @@
 import numpy as np
 
 
-def ak_causal_convolution(x: np.ndarray, h: np.ndarray) -> np.ndarray:
+def ak_causal_convolution2(x: np.ndarray, h: np.ndarray) -> np.ndarray:
     """ Convolution assuming causal finite-length sequences."""
     Nx = len(x)              # number of samples in x
     Nh = len(h)              # number of samples in h
@@ -21,5 +21,5 @@ def ak_causal_convolution(x: np.ndarray, h: np.ndarray) -> np.ndarray:
 if __name__ == "__main__":  # Example usage
     x = np.array([2, -3, 4, 5, 1])
     h = np.array([-2, 1])
-    y = ak_causal_convolution(x, h)
+    y = ak_causal_convolution2(x, h)
     print("x =", x), print("h =", h), print("y =", y)

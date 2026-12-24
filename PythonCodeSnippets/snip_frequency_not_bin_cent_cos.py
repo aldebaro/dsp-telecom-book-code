@@ -11,9 +11,8 @@ w1, w2 = k1 * dw, k2 * dw
 x = 10 * np.cos(w1 * n) + 1 * np.cos(w2 * n)
 
 Sms = np.abs(np.fft.fft(x) / N) ** 2
-w = np.linspace(0, np.pi, len(Sms))
 
-frequencies, S = periodogram(x)
+frequencies, S = periodogram(x, fs=2 * np.pi, window="boxcar", nfft=N, detrend=False)
 
 Power = np.sum(Sms)
 

@@ -6,7 +6,7 @@ x = np.array([1, 2, 3, 4])
 h = np.array([0.9, 0.8])
 
 # Deciding whether to make linear and circular convolution equivalent
-shouldMakeEquivalent = 1
+shouldMakeEquivalent = 0
 
 # Determining the size for zero-padding
 if shouldMakeEquivalent == 1:

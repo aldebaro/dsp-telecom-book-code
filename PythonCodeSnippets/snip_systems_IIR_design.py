@@ -13,7 +13,7 @@ Rs = 40
 # Find the Butterworth order
 n, Wn = buttord(Wp, Ws, Rp, Rs)
 # Design the Butterworth filter
-B, A = butter(3 * n, Wn)
+B, A = butter(n, Wn)
 
 # Z values at Wp and Ws
 zp = np.exp(1j * np.pi * Wp)

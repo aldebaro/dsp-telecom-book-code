@@ -5,14 +5,16 @@ M = 2  # maximum number of autocorrelation lags
 BW = 1  # BW in normalized frequency (digital Hertz)
 x = np.array([6, 0, 0, 0, 0])  # impulse signal truncated in N samples
 
-# MS spectrum: all values are 2.25 Watts
+# MS spectrum: all values are 1.44 Watts
 Sms = np.abs(np.fft.fft(x) / N) ** 2
 
 # Periodogram
-Sk = np.abs(np.fft.fft(x, n=len(x))) ** 2
+Sk = np.abs(np.fft.fft(x, n=len(x))) ** 2 / (N * BW)
 
-# Estimating autocorrelation
-R = np.correlate(x, x, mode="full") / len(x)
+# Estimating autocorrelation (biased, lags -M to M)
+R_full = np.correlate(x, x, mode="full") / len(x)
+center = len(x) - 1
+R = R_full[center - M : center + M + 1]
 lags = np.arange(-M, M + 1)
 
 Sxcorr = np.abs(np.fft.fft(R))  # PSD via autocorrelation

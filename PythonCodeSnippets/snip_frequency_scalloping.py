@@ -1,5 +1,6 @@
 import numpy as np
 import matplotlib.pyplot as plt
+from scipy.signal.windows import flattop
 
 
 def ak_impulseplot(x, t=None, T=None, **kwargs):
@@ -92,7 +93,7 @@ if window_choice == 1:
 elif window_choice == 2:
     this_window = np.hanning(N)
 elif window_choice == 3:
-    this_window = np.flattopwin(N)
+    this_window = flattop(N)
 
 amplitude_scaling = np.sum(this_window)  # factor to mitigate scalloping
 xw = x * this_window  # multiply in time-domain
@@ -122,7 +123,7 @@ axs[1].stem(
     label="FFT Magnitude",
 )
 axs[1].set_xlabel("Frequency $\\Omega$ (rad) normalized by $\\pi$")
-axs[1].set_ylabel("FFT magnitude and impulse area scaled by $\\pi$")
+axs[1].set_ylabel("FFT magnitude and impulse area scaled by $2\\pi$")
 axs[1].grid(True)
 
 plt.show()

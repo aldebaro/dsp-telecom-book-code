@@ -20,4 +20,4 @@ B = np.array([
 bi = 7; # number of bits for integer part
 bf = 8; # number of bits for decimal part
 Bq = [FixedPoint(b,signed = True, m = bi,n = bf) for b in B] #quantize coefficients of B(z) using Q7.8
-Aq = [FixedPoint(a,signed = True, m = bi,n = bf) for a in B] #quantize coefficients of A(z) using Q7.8
+Aq = [FixedPoint(a,signed = True, m = bi,n = bf) for a in A] #quantize coefficients of A(z) using Q7.8

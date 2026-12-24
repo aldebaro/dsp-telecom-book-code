@@ -18,18 +18,18 @@ if True:
 
 else:
     [Bz, Az] = scp.bilinear(
-        [2 * zeta * wn, wn ^ 2], [1, 2 * zeta * wn, wn ^ 2], Fs
+        [2 * zeta * wn, wn**2], [1, 2 * zeta * wn, wn**2], Fs
     )  # compare
-    Bz2 = [4 * zeta * Wn + Wn ^ 2, 2 * Wn ^ 2, Wn * (Wn - 4 * zeta)]
+    Bz2 = [4 * zeta * Wn + Wn**2, 2 * Wn**2, Wn * (Wn - 4 * zeta)]
     # from textbook
     Az2 = [
-        4 + 4 * zeta * Wn + Wn ^ 2,
-        2 * Wn ^ 2 - 8,
-        4 - 4 * zeta * Wn + Wn ^ 2,
+        4 + 4 * zeta * Wn + Wn**2,
+        2 * Wn**2 - 8,
+        4 - 4 * zeta * Wn + Wn**2,
     ]  # from textbook
 
 # normalize as done by bilinear
 Bz2 = np.multiply(Bz2, 1 / Az2[0])
-print(Bz2)
 Az2 = np.multiply(Az2, 1 / Az2[0])
-print(Az2)
+print("Bz:", Bz, "Bz2:", Bz2)
+print("Az:", Az, "Az2:", Az2)
