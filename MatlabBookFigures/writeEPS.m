@@ -12,15 +12,57 @@ if nargin == 1
 end
 if nargin < 3
     %User did not specify an outputFolder.
-    %There are now three options for the relative position of the current
-    %folder with respect to the output folder Figures
-    outputFolder='../../Figures/';
-    doesFolderExist=exist(outputFolder,'dir');
-    if doesFolderExist == 0
-        outputFolder='../../../Figures/';
-        doesFolderExist=exist(outputFolder,'dir');
-        if doesFolderExist == 0        
-            outputFolder='../../latex/ak_dspbook/Figures/';
+    %Resolve the latex root reliably relative to writeEPS.m itself so this
+    %works from any working directory (including run() from Applications/).
+    scriptDir = fileparts(mfilename('fullpath'));
+    latexRoot = fullfile(scriptDir, '..', '..', 'latex');
+    appDir = [latexRoot '/ak_appendices/Figures/'];
+    telecomDir = [latexRoot '/ak_telecombook/Figures/'];
+    dspDir = [latexRoot '/ak_dspbook/Figures/'];
+
+    %1) If this figure already belongs to one of the three book/appendix
+    %   Figures folders, update it in place so duplicates are never created.
+    outputFolder = '';
+    existingDirs = {appDir, telecomDir, dspDir};
+    for k = 1:length(existingDirs)
+        if exist([existingDirs{k} outputFileName '.eps'], 'file')
+            outputFolder = existingDirs{k};
+            break;
+        end
+    end
+
+    %2) For brand-new figures, honor AK_BOOK_FIGURES_FOLDER (set by
+    %   generate_ak_dsp_book_figures / generate_ak_telecom_book_figures;
+    %   environment variables survive 'clear all' inside individual scripts).
+    if isempty(outputFolder)
+        envFolder = getenv('AK_BOOK_FIGURES_FOLDER');
+        if ~isempty(envFolder)
+            if exist(envFolder, 'dir')
+                outputFolder = envFolder;
+            elseif exist(fullfile(latexRoot, envFolder), 'dir')
+                outputFolder = fullfile(latexRoot, envFolder);
+            end
+            if ~isempty(outputFolder) && outputFolder(end) ~= '/' && outputFolder(end) ~= '\'
+                outputFolder = [outputFolder '/'];
+            end
+        end
+    end
+
+    %3) Final fallback to relative paths or dspDir.
+    if isempty(outputFolder)
+        candidates = { ...
+            '../../Figures/', ...
+            '../../../Figures/', ...
+            '../../latex/ak_dspbook/Figures/', ...
+            '../../../latex/ak_dspbook/Figures/', ...
+            dspDir ...
+        };
+        outputFolder = candidates{end};
+        for k = 1:length(candidates)
+            if exist(candidates{k}, 'dir')
+                outputFolder = candidates{k};
+                break;
+            end
         end
     end
 end
@@ -74,11 +116,28 @@ else
 end
 
 if exist(png_fullPathFileName,'file')
-    eval(['delete ' png_fullPathFileName])
+    delete(png_fullPathFileName)
     disp(['Deleting ' png_fullPathFileName]);
 end
 
 if exist(pdf_fullPathFileName,'file')
-    eval(['delete ' pdf_fullPathFileName])
+    delete(pdf_fullPathFileName)
     disp(['Deleting ' pdf_fullPathFileName]);
+end
+
+% Regenerate PDF alongside EPS so pdflatex in sibling book folders
+% (e.g., ../ak_appendices/Figures/) does not fail under restricted epstopdf.
+% Run from outputFolder with a bare filename because miktex-epstopdf
+% rejects parent ('..') and absolute paths in restricted mode.
+epsFileOnly = [outputFileName '.eps'];
+oldDir = pwd;
+try
+    cd(outputFolder);
+    [epstopdfStatus, ~] = system(['miktex-epstopdf "' epsFileOnly '"']);
+    if epstopdfStatus ~= 0
+        system(['epstopdf "' epsFileOnly '"']);
+    end
+    cd(oldDir);
+catch
+    cd(oldDir);
 end

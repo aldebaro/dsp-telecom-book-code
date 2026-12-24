@@ -123,7 +123,15 @@ position=[5 2];
 ak_makedatatip(h3,position)
 %AK - not sure why this image is not showing up when saved as EPS:
 %writeEPS('twoAbsVersusLagAsImage','none');
-print('../../FiguresNonScript/twoAbsVersusLagAsImage.png','-dpng')
+drawnow
+nonScriptFolder='../../FiguresNonScript/';
+if ~exist(nonScriptFolder,'dir')
+    nonScriptFolder='../../../FiguresNonScript/';
+    if ~exist(nonScriptFolder,'dir')
+        nonScriptFolder='../../latex/ak_dspbook/FiguresNonScript/';
+    end
+end
+print([nonScriptFolder 'twoAbsVersusLagAsImage.png'],'-dpng')
   
 
 %With a toeplitz matrix

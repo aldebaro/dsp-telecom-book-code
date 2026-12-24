@@ -136,9 +136,9 @@ clf
 mag = abs(X);
 phase = angle(X);
 subplot(211)
-%plot(f, 10*log10((mag.^2)/(1e-3))); %convert to dBm using definition
-plot(f, 20*log10(mag) + 30); %dBm in simpler equation
-ylabel('Magnitude (dBm)');
+%plot(f, 10*log10((mag.^2)/(2*1e-3))); %RMS power in dBm (1 Ohm)
+plot(f, 10*log10((mag.^2)/2) + 30); %average sinusoidal power in dBm (1 Ohm)
+ylabel('Power (dBm)');
 subplot(212)
 plot(f,phase); %plot graph
 ylabel('Phase (rad)');
