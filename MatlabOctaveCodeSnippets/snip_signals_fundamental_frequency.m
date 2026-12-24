@@ -1,11 +1,11 @@
 Fs=44100; %sampling frequency
 Ts=1/Fs; %sampling interval
 minF0Frequency=80; %minimum F0 frequency in Hz
-maxF0Frequency=300; %minimum F0 frequency in Hz
-minF0Period = 1/minF0Frequency; %correponding F0 (sec)
-maxF0Period = 1/maxF0Frequency; %correponding F0 (sec)
-Nbegin=round(maxF0Period/Ts);%number of lags for max freq.
-Nend=round(minF0Period/Ts); %number of lags for min freq.
+maxF0Frequency=300; %maximum F0 frequency in Hz
+maxF0Period = 1/minF0Frequency; %maximum F0 period (sec)
+minF0Period = 1/maxF0Frequency; %minimum F0 period (sec)
+Nbegin=round(minF0Period/Ts);%number of lags for max freq.
+Nend=round(maxF0Period/Ts); %number of lags for min freq.
 if 0 %record sound or test with 300 Hz cosine
     r = audiorecorder(Fs, 16, 1);%object audiorecorder
     disp('Started recording. Say a vowel a, e, i, o or u')

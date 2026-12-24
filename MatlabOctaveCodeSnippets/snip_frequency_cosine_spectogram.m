@@ -8,7 +8,7 @@ t1=t(N/2+1:end); %second time segment
 f0=1000; %cosine frequency (Hz)
 x0=500*cos(2*pi*f0*t0+0.3); %signal segment for first half
 f1=3500; %cosine frequency (Hz)
-x1=2*cos(2*pi*f1*t1+pi); %signal segment for first half
+x1=2*cos(2*pi*f1*t1+pi); %signal segment for second half
 z=[x0 x1]; %concatenation of 2 cosines
 [Z,f] = ak_spectrum(z, Fs); %spectrum for real-valued signals
 subplot(211)
