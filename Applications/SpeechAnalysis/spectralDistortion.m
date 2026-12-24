@@ -31,7 +31,7 @@ for i=1:M %do not use last frame, because it may use zero padding
     lastSample = firstSample + L - 1;
     x=target(firstSample:lastSample); %frame from target signal
     y=synthetic(firstSample:lastSample); %frame from the other signal
-    sd_all(i)=ak_spectralDistortion(x,y);
+    sd_all(i)=ak_spectralDistortion(x,y,Nfft);
     sdAR_all(i)=ak_ARSpectralDistortion(x,y,10,Nfft);
     sdARp_all(i)=ak_ARSpectralDistortion(x,y,10,Nfft,60,1);
     disp(['#' num2str(i) ': SD=' num2str(sd_all(i)) ', AR SD=' ...
@@ -47,8 +47,9 @@ SDARpmean = mean(sdARp_all);
 disp(['Averages: SD=' num2str(SDmean) ', AR SD=' num2str(SDARmean)...
     ' and AR SD with power=' num2str(SDARpmean)]);
 %Transparent quantization: mean <= 1 dB, no SD>4 dB and <=2% in [2,4]
-sdLargerThan4dB = 100*sum(sdAR_all>4)/M  %SD > 4 in %
-sdBetween2And4 = 100*(sum((sdAR_all>=2)&(sdAR_all<=4)))/M %in [2,4]
+numValid = length(sdAR_all);
+sdLargerThan4dB = 100*sum(sdAR_all>4)/numValid  %SD > 4 in %
+sdBetween2And4 = 100*(sum((sdAR_all>=2)&(sdAR_all<=4)))/numValid %in [2,4]
 clf, plot(sd_all), hold on, plot(sdAR_all, 'r') %plot averages
 plot(sdARp_all,'k'), legend('SD', 'AR SD', 'AR SD with power');
 xlabel('frame number'); ylabel('dB')

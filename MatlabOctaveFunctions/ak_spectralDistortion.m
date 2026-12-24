@@ -16,8 +16,8 @@ if nargin < 4 %thresholdIndB  avoids numerical
 end
 %% Deal with special cases:
 %Check if any or both signals have low power (maybe only dither):
-powerX = mean(x.^2);
-powerY = mean(y.^2);
+powerX = mean(abs(x).^2);
+powerY = mean(abs(y).^2);
 if powerX == 0 && powerY == 0
     distortion = 0;
     warning(['SD=0. Both signals have zero energy. Returning'])

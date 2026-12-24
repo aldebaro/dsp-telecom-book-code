@@ -16,6 +16,6 @@ figure(1), freqs(Bs,As) %plot the frequency response of H(s)
 [Bz,Az]=bilinear(Bs,As,Fs) %obtain H(z) from H(s) with given Fs
 %% Check some results:
 figure(2), freqz(Bz,Az) %plot DTFT of H(z). Check values at Wp and Wr
-s=1j*wp; Hs_at_wp=20*log10(abs(polyval(Bs,s)/polyval(As,s)))%cutoff
-z=exp(1j*Wp); H_at_Wp=20*log10(abs(polyval(Bz,z)/polyval(Az,z)))
-z=exp(1j*Wr); H_at_Wr=20*log10(abs(polyval(Bz,z)/polyval(Az,z)))
+s=1j*wp; Hs_at_wp=20*log10(abs(polyval(Bs,s)./polyval(As,s)))%cutoff
+z=exp(1j*Wp); H_at_Wp=20*log10(abs(polyval(Bz,z)./polyval(Az,z)))
+z=exp(1j*Wr); H_at_Wr=20*log10(abs(polyval(Bz,z)./polyval(Az,z)))

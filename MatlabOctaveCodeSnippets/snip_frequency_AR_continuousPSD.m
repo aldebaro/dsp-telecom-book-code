@@ -7,5 +7,5 @@ pwelch(y,[],noverlap,Nfft,Fs);% continuous-time PSD
 [H,w]=freqz(1,A,Nfft); %get frequency response of H(z)
 N0div2=Perror/Fs; %white noise PSD level is power / bandwidth
 Shat=N0div2*(abs(H).^2); %get PSD estimated via AR model
-Shat=[Shat(1); 2*Shat(2:end-1); Shat(end)]; %convert to unilateral
+Shat=[Shat(1); 2*Shat(2:end)]; %convert to unilateral (w < pi)
 hold on, plot(w*Fs/(2*pi),10*log10(Shat),'k') %compare in dB

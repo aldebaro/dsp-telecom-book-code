@@ -28,8 +28,8 @@ if nargin < 6
 end
 %% Deal with special cases:
 %Check if any or both signals have low power (maybe only dither):
-powerX = mean(x.^2);
-powerY = mean(y.^2);
+powerX = mean(abs(x).^2);
+powerY = mean(abs(y).^2);
 if powerX == 0 && powerY == 0
     distortion = 0;
     warning(['SD=0. Both signals have zero energy. Returning'])
@@ -54,10 +54,10 @@ if powerX ~= 0
     X=freqz(1,Ax,Nfft,'whole');
     if takeErrorPowerInAccount==1
         X=Pex*(abs(X).^2); %Calculate magnitude values of DTFTs
-    else %option adoped in papers such as [Paliwal & Atal, 1993]
-        X=abs(X).^2; %Efficiente Vector quantization..., IEEE
+    else %option adopted in papers such as [Paliwal & Atal, 1993]
+        X=abs(X).^2; %Efficient vector quantization..., IEEE
     end
-    logX=10*log10(X); %Convert to dB and use factor=20 to convert ...
+    logX=10*log10(X); %Convert power spectrum to dB
 else
     logX=-Inf*ones(Nfft,1); %column vector
 end
@@ -67,10 +67,10 @@ if powerY ~= 0
     Y=freqz(1,Ay,Nfft,'whole');
     if takeErrorPowerInAccount==1
         Y=Pey*(abs(Y).^2);
-    else %option adoped in papers such as [Paliwal & Atal, 1993]
-        Y=abs(Y).^2; %Efficiente Vector quantization..., IEEE
+    else %option adopted in papers such as [Paliwal & Atal, 1993]
+        Y=abs(Y).^2; %Efficient vector quantization..., IEEE
     end
-    logY=10*log10(Y); %DTFTs into power spectra using log(X^2)=2*log(X)
+    logY=10*log10(Y); %Convert power spectrum to dB
 else
     logY=-Inf*ones(Nfft,1); %column vector
 end

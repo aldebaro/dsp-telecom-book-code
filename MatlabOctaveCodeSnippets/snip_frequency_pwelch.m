@@ -7,4 +7,4 @@ x=sqrt(power_x) * randn(1,N); %Gaussian white noise
 %is because in Matlab it is num. samples while Octave is percent (%)
 disp(['Periodogram standard deviation=' num2str(std(Sk))])
 plot(2*pi*F,Sk) %periodogram with Fs=1 is discrete-time PSD
-hold on, plot(w,power_x*ones(1,length(w)),'r') %PSD theoretical value
+hold on, plot(2*pi*F,power_x*ones(1,length(F)),'r') %PSD theoretical value

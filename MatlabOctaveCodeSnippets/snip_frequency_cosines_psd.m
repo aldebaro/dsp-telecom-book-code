@@ -14,4 +14,4 @@ legend('via definition','via Matlab')
 xlabel('f (Hz)'), ylabel('S(f) (dBW/Hz)')
 %use w=W Fs to convert to f in Hz and show datatips (f=W*Fs/(2*pi))
 f1=W1*Fs/(2*pi); f2=W2*Fs/(2*pi); %frequencies in Hz
-datatip(h,f1,Sdef(k1)); datatip(h,f2,Sdef(k2));
+datatip(h,f1,10*log10(Sdef(k1+1))); datatip(h,f2,10*log10(Sdef(k2+1)));

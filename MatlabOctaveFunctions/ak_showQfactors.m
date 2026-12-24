@@ -17,7 +17,7 @@ end % end function ak_showQfactors
 function calculateQfactors(p) %p has the poles
 p=p(find(imag(p)>0)); %exclude real poles and complex conjugates
 N=length(p); %number of complex poles with non-zero imaginary parts
-for i=1:2:N
+for i=1:N
     pole = p(i);
     Q = abs(pole) / (2*(-real(pole)));
     disp(['Poles=' num2str(real(pole)) ' +/- j' ...
