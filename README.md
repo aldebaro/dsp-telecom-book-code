@@ -9,12 +9,12 @@ Besides DSP, there is also code for digital communications.
 
 Most of our teaching and research activities are now conducted in Python. While the printed version of the book emphasizes MATLAB due to its conciseness, equivalent Python implementations are readily available online or can be generated with modern AI/LLM tools. Accordingly, the primary emphasis has shifted to Jupyter notebooks in Python, which provide an effective and interactive environment for learning digital signal processing (DSP).
 
-After proper installation of required libraries, one can execute the examples with:
+After proper installation of required libraries, one can execute the examples with (assuming Windows):
 
-``
+```
 cd dsp-telecom-book-code
 python .\PythonCodeSnippets\snip_frequency_analysis.py
-``
+```
 
 # Extra Python code
 
