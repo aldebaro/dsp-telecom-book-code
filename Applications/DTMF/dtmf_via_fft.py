@@ -97,7 +97,7 @@ signal_length = len(signal)
 num_windows = int( (signal_length - window_length) / (window_shift)) + 1
  
 #detect the power in dB of each analysis window. The goal is to detect silence between DTMF tones
-window_power = np.zeros((num_windows,), np.float)
+window_power = np.zeros((num_windows,), float)
 for i in range(num_windows):
     signal_window = extract_block(signal, i, window_length, window_shift) #get one window for analysis
     energy = np.linalg.norm(signal_window) ** 2 #squared norm is the energy 
@@ -125,7 +125,7 @@ min_power = max_power - window_power_threshold #required minimum power in dB
 #into:
 #0 0 0 1 0 0 0    <= a single 1 represents the sequence of 3 1's above
 #assuming the fourth window has more power than the second and third.
-window_represents_DTMF = np.zeros((num_windows,), np.int) #initialize
+window_represents_DTMF = np.zeros((num_windows,), int) #initialize
 interval_best_index = -1 #initialize, best index for the current "run" of ones
 interval_max_power = -np.inf #initialize
 for window_index in range(num_windows):
