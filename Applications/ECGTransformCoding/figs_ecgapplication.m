@@ -33,25 +33,24 @@ x=x(1:length(x2));
 error = x-x2; %calculate the error
 abscissa=(1:length(x2))/sfreq;
 clf; %clear previous figure, if exists
-plot(abscissa,x,'-x',abscissa,x2,'-+',abscissa,error,'-o') %show plots
+h = plot(abscissa,x, abscissa,x2, abscissa,error); %show plots
+ak_styleCurves(h);
+grid on;
 legend('original','reconstructed','error');
 xlabel('Time (s)'); ylabel('Voltage (mV)');
 writeEPS('ecg_reconstructedsignal','font12Only');
 
 %rate distortion
 clf
-[h,signalPower]=ak_testBlockCodingRateDistortionCurve(4);
-set(h,'color','blue');
+[h1,signalPower]=ak_testBlockCodingRateDistortionCurve(4);
 hold on
-h=ak_testBlockCodingRateDistortionCurve(8);
-set(h,'color','black');
-h=ak_testBlockCodingRateDistortionCurve(32);
-set(h,'color','green');
-h=ak_testBlockCodingRateDistortionCurve(64);
-set(h,'color','red');
-h=ak_testBlockCodingRateDistortionCurve(128);
-set(h,'color','magent');
-makedatatip(h,[10]) %example value
+h2=ak_testBlockCodingRateDistortionCurve(8);
+h3=ak_testBlockCodingRateDistortionCurve(32);
+h4=ak_testBlockCodingRateDistortionCurve(64);
+h5=ak_testBlockCodingRateDistortionCurve(128);
+ak_styleCurves([h1 h2 h3 h4 h5]);
+grid on;
+makedatatip(h5,[10]) %example value
 legend('N=4','8','32','64','128');
 
 writeEPS('ecg_ratedistortion');

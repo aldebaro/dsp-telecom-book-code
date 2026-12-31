@@ -121,7 +121,12 @@ newt = linspace(t0/samplingFrequency,t1/samplingFrequency,length(t));
 newt = transpose(newt);
 
 if (nargout == 0)
-    imagesc(newt,f,b);axis xy; colormap(jet)
+    imagesc(newt,f,b);axis xy;
+    if strcmp(getenv('AK_BW_FIGURES'), '1')
+        colormap(flipud(gray(256)))
+    else
+        colormap(jet)
+    end
     xlabel('Time (seconds)'); ylabel('Frequency (Hz)');
 else
     %if nargout is 0, avoid having newb printed out because it is

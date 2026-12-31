@@ -18,11 +18,11 @@ python .\PythonCodeSnippets\snip_frequency_analysis.py
 
 # Extra Python code
 
-The following projects complement the code provided in this repository:
+The `lasse-py/` package (formerly maintained in the deprecated `lasseufpa/lasse-py` repo) is now incorporated directly inside this repository at `lasse-py/` (including the DSP modules under `lasse-py/lasse/dsp/`).
+
+The following project complements the code provided in this repository:
 
 https://github.com/aldebaro/dsp-projects - DSP projects
-
-https://github.com/lasseufpa/lasse-py - useful Python modules
 
 
 # Installation of Matlab / Octave code

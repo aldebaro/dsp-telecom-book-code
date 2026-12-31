@@ -30,8 +30,10 @@ if strcmp(finalFormatting, 'wider') %impose our format
     set(all_text, 'FontSize', myFontSize);
     linesHandle = findobj(h,'Type','line'); %check for lines
     for i=1:length(linesHandle)
-        set(linesHandle(i),'LineWidth',3);
-        set(linesHandle(i),'MarkerSize',myFontSize-2);
+        if ~strcmp(get(linesHandle(i),'Tag'), 'AK_STYLED')
+            set(linesHandle(i),'LineWidth',3);
+            set(linesHandle(i),'MarkerSize',myFontSize-2);
+        end
     end
     axesHandle = findobj(h,'Type','axes'); %check for axes
     for i=1:length(axesHandle)
@@ -68,8 +70,10 @@ elseif strcmp(finalFormatting, 'legendInLatex') %impose other format
     latexFontSize = 14;
     linesHandle = findobj(h,'Type','line'); %check for lines
     for i=1:length(linesHandle)
-        set(linesHandle(i),'LineWidth',3);
-        set(linesHandle(i),'MarkerSize',myFontSize-2);
+        if ~strcmp(get(linesHandle(i),'Tag'), 'AK_STYLED')
+            set(linesHandle(i),'LineWidth',3);
+            set(linesHandle(i),'MarkerSize',myFontSize-2);
+        end
     end
     axesHandle = findobj(h,'Type','axes'); %check for axes
     for i=1:length(axesHandle)
