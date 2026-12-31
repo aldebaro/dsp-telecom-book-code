@@ -1,2 +1,6 @@
+# Ignore specific file:
+/MatlabBookFigures/untranslated_figure_strings.txt
+
+# Files:
 *.asv
 *.pyc
