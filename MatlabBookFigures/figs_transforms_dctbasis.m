@@ -4,9 +4,9 @@ N=32;
 Ah=ak_dctmtx(N);
 A=Ah'; %the inverse is the Hermitian
 clf
-plot(0:N-1,A(:,1:3),'-x');
-hold on
-plot(0:N-1,A(:,N),'k-o');
+h = plot(0:N-1,A(:,[1 2 3 N]));
+ak_styleCurves(h);
+grid on;
 xlabel('n');
 
 % Create legend

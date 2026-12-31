@@ -42,14 +42,15 @@ Sdef = [Sdef(1); 2*Sdef(2:N/2); Sdef(N/2+1)]; %convert to unilateral
 [S,w] = periodogram(x,hamming(N),N,Fs); %using periodogram function
 Power_freq=(Fs/N)*sum(S) %estimate power (watts) in frequency domain
 Power_time=mean(x.^2) %estimate power (watts) in time domain
-h=plot(w,10*log10(Sdef),'-x'); hold on
-h2=plot(w,10*log10(S),'-ro'); %Periodogram (dB scale)
+h=plot(w,10*log10(Sdef)); hold on
+h2=plot(w,10*log10(S)); %Periodogram (dB scale)
+ak_styleCurves([h h2]); grid on;
 xlabel('f (Hz)'), ylabel('S(f) (dBW/Hz)')
 %use w=W Fs to convert to f in Hz and show datatips (f=W*Fs/(2*pi))
 f1=W1*Fs/(2*pi); f2=W2*Fs/(2*pi); %frequencies in Hz
 datatip(h,f1,Sdef(k1)); datatip(h,f2,Sdef(k2));
 df=Fs/N; %bin width in Hz
-plot([f2 f1], [10*log10(0.5/df) 10*log10(50/df)], 'kx', 'MarkerSize', 12)
+plot([f2 f1], [10*log10(0.5/df) 10*log10(50/df)], 'kd', 'MarkerFaceColor', 'k', 'MarkerSize', 9, 'Tag', 'AK_STYLED')
 legend('Rectangular','Hamming','True values')
 writeEPS('hamming_periodogram','font12Only')
 
@@ -64,15 +65,16 @@ Sdef = [Sdef(1); 2*Sdef(2:N/2); Sdef(N/2+1)]; %convert to unilateral
 [S,w] = periodogram(x,hamming(N),N,Fs); %using periodogram function
 Power_freq=(Fs/N)*sum(S) %estimate power (watts) in frequency domain
 Power_time=mean(x.^2) %estimate power (watts) in time domain
-h=plot(w,10*log10(Sdef),'-x'); hold on
-h2=plot(w,10*log10(S),'-ro'); %Periodogram (dB scale)
+h=plot(w,10*log10(Sdef)); hold on
+h2=plot(w,10*log10(S)); %Periodogram (dB scale)
+ak_styleCurves([h h2]); grid on;
 xlabel('f (Hz)'), ylabel('S(f) (dBW/Hz)')
 %use w=W Fs to convert to f in Hz and show datatips (f=W*Fs/(2*pi))
 %use w=W Fs to convert to f in Hz and show datatips (f=W*Fs/(2*pi))
 f1=W1*Fs/(2*pi); f2=W2*Fs/(2*pi); %frequencies in Hz
 datatip(h,f1,Sdef(floor(k1))); datatip(h,f2,Sdef(floor(k2)));
 df=Fs/N; %bin width in Hz
-plot([f2 f1], [10*log10(0.5/df) 10*log10(50/df)], 'kx', 'MarkerSize', 12)
+plot([f2 f1], [10*log10(0.5/df) 10*log10(50/df)], 'kd', 'MarkerFaceColor', 'k', 'MarkerSize', 9, 'Tag', 'AK_STYLED')
 legend('Rectangular','Hamming','True values')
 writeEPS('hamming_nonbincenter','font12Only')
 

@@ -1,27 +1,12 @@
 function figs_digicomm_isi
+% Note: compensatingFIRChannel, compensatingButterworthChannel,
+% groupDelayLinearPhase, and groupDelayNonLinearPhase were moved to
+% figs_systems_linearphase.m (DSP Book Chapter 3, linear/non-linear phase).
 
 clf
-h=fir1(10,0.8);
-epsName = 'compensatingFIRChannel';
-exampleOfISI(h, 1, epsName)
-
-[B,A]=butter(5,0.8);
-epsName = 'compensatingButterworthChannel';
-exampleOfISI(B, A, epsName)
-
 exampleOfISIForSimpleFilter;
 
 matchedFilterWithISI
-
-h=[0.3 -0.4 0.5 0.8 0.5 -0.4 0.3];
-epsName='groupDelayLinearPhase';
-ak_plotGroupDelay(h,1)
-writeEPS(epsName)
-
-h=[0.3 -0.4 0.5 0.8 -0.2 0.1 0.5];
-epsName='groupDelayNonLinearPhase';
-ak_plotGroupDelay(h,1)
-writeEPS(epsName)
 
 end
 
@@ -86,31 +71,5 @@ subplot(311), stem(0:N-1,x), axis(myAxis), ylabel('x[n]')
 subplot(312), stem(0:N,0.5*[0; x]), axis(myAxis),  ylabel('0.5 x[n-1]')
 subplot(313), stem(0:N-1,y), axis(myAxis),  ylabel('y[n]')
 xlabel('n');
-writeEPS(epsName);
-end
-
-function exampleOfISI(B, A, epsName)
-symbols = [1 -1 1 1 -1 -1]; %binary symbols
-L = 4; %oversampling
-N = L * length(symbols); %number of samples
-x=zeros(N,1); %allocate space
-x(1:L:end) = symbols; %create upsampled signal
-p=ones(1,L); %shaping pulse
-x=filter(p,1,x); %convolve p and x
-
-Px=mean(x.^2)
-
-y = filter(B,A,x); %pass x through the channel
-Py=mean(y.^2)
-%mimic perfect automatic gain control (AGC) and scale output
-factor = sqrt(Px/Py);
-y = factor*y;
-Py=mean(y.^2)
-
-myAxis = [0 N -1.5 1.5];
-subplot(411), stem(0:N-1,x), axis(myAxis), ylabel('x[n]')
-subplot(412), stem(0:N-1,y), axis(myAxis),  ylabel('y[n]')
-subplot(413), impz(B,A), ylabel('h[n]'), title([])
-subplot(414), grpdelay(B,A)
 writeEPS(epsName);
 end

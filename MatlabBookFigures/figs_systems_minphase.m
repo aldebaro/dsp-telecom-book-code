@@ -12,7 +12,8 @@ clf
 [D,w]=grpdelay(B,A); %group delay for original H(z)
 [Dmin,w]=grpdelay(Bmin,A); w=w/pi; %for minimum phase H(z)
 %w = w/pi;
-plot(w,D,w,Dmin,'--')
+h = plot(w,D,w,Dmin);
+ak_styleCurves(h);
 axis tight
 xlabel('Normalized Frequency (\times \pi rad/sample)');
 myaxis = axis; myaxis(2)=1; axis(myaxis);

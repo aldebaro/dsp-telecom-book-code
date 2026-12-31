@@ -4044,10 +4044,15 @@ N=512;
 [Hd, freqHz] = freqz (B, A, N, Fs);
 
 %plot
-plot(w/(2*pi),20*log10(abs(Hs)),'b') %show in Hz to be compatible
+s1 = ak_plotStyle(1);
+s2 = ak_plotStyle(2);
+s3 = ak_plotStyle(3);
+h1 = plot(w/(2*pi),20*log10(abs(Hs)), s1.args{:}); %show in Hz to be compatible
 hold on
-plot(Frequency_Hz,Gain_dB,'k-.');
-plot(freqHz,20*log10(abs(Hd)),'r--')
+h2 = plot(Frequency_Hz,Gain_dB, s3.args{:});
+h3 = plot(freqHz,20*log10(abs(Hd)), s2.args{:});
+ak_styleCurves([h1 h2 h3]);
+grid on;
 if 1
 	axis([0 5000 -100 0])
 else

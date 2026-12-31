@@ -28,12 +28,19 @@ y_matlab=filter(B,A,x);
 if nargout == 0
     clf
     n=0:length(y_my)-1;
-    plot(n,yq_my,'LineWidth',3); hold on, 
-    plot(n,y_my,'r-o',n,y_matlab,'k-x');
-    %plot(n,y_my,n,y_matlab);
-    legend('Quantized (myFilter)','Not quant. (myFilter)', ...
-        'Not quant. (Matlab`s filter)');
-    xlabel('n'), ylabel('Filter outputs y[n]')
+    % Dual color + B&W-safe styling via shared ak_plotStyle helper.
+    % Set env AK_BW_FIGURES=1 to force pure grayscale tones.
+    s1 = ak_plotStyle(1);
+    s2 = ak_plotStyle(2);
+    s3 = ak_plotStyle(3);
+    plot(n, yq_my, s1.args{:}); hold on
+    plot(n, y_my, s2.markerArgs{:});
+    plot(n, y_matlab, ':', 'Color', s3.color, 'LineWidth', 1.6, ...
+        'Marker', 'x', 'MarkerSize', 7, 'Tag', 'AK_STYLED');
+    grid on; box on;
+    legend('Quantized (myFilter)', 'Not quant. (myFilter)', ...
+        'Not quant. (Matlab''s filter)', 'Location', 'best');
+    xlabel('n'); ylabel('Filter outputs y[n]');
     writeEPS('roundoffErrors','font12Only')
 end
 end

@@ -26,18 +26,22 @@ writeEPS('butter_8_input_fft')
 clf
 %filtering
 y=conv(x,h);  %convolution y=x*h
-stem(0:length(x)-1,x);
+h1 = stem(0:length(x)-1,x);
 hold on
-stem(0:length(y)-1,y,'r','Marker','x');
+h2 = stem(0:length(y)-1,y);
+ak_styleCurves([h1 h2]);
+grid on;
 xlabel('n')
 legend('x[n]','y[n]')
 axis tight
 writeEPS('filtered_triangle','font12Only')
 clf
 y=filter(B,A,x); %now filter with filter
-stem(0:length(x)-1,x);
+h1 = stem(0:length(x)-1,x);
 hold on
-stem(0:length(y)-1,y,'r','Marker','x');
+h2 = stem(0:length(y)-1,y);
+ak_styleCurves([h1 h2]);
+grid on;
 xlabel('n')
 legend('x[n]','y[n]')
 axis([0 50 0 22])
@@ -56,9 +60,11 @@ y(1:meanGroupDelay)=[]; %compensate the filter delay
 y(length(x)+1:end)=[]; %eliminate convolution tail
 mse=mean( (x-y).^2 ) %calculate the mean squared error
 SNR=10*log10(mean(x.^2)/mse) %estimate the signal to noise ratio
-stem(0:length(x)-1,x); hold on
-stem(0:length(y)-1,y,'r','Marker','x');
-stem(0:length(y)-1,x-y,'k','Marker','+');
+h1 = stem(0:length(x)-1,x); hold on
+h2 = stem(0:length(y)-1,y);
+h3 = stem(0:length(y)-1,x-y);
+ak_styleCurves([h1 h2 h3]);
+grid on;
 legend('x[n]','y[n]','x[n]-y[n]')
 xlabel('n')
 axis([0 40 0 22])
@@ -98,8 +104,10 @@ for i=0:numBlocks-1
     [yb,Zi]=filter(B,A,xb); %filter not taking in account filter's memory
     y(startSample:endSample)=yb; %update vector y
 end
-stem(0:length(x)-1,x); hold on
-stem(0:length(y)-1,y,'r','Marker','x');
+h1 = stem(0:length(x)-1,x); hold on
+h2 = stem(0:length(y)-1,y);
+ak_styleCurves([h1 h2]);
+grid on;
 legend('x[n]','y[n]')
 xlabel('n')
 axis([0 40 0 22])

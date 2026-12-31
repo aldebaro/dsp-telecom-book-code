@@ -60,7 +60,9 @@ wolfer=sunspot(:,2); %second column
 %plot(year,wolfer); title('Sunspot Data') %plot raw data
 x=wolfer-mean(wolfer); %remove mean
 [R,lag]=xcorr(x); %calculate unnormalized autocorrelation
-plot(lag,R); hold on; %find 2nd peak:
+s1 = ak_plotStyle(1);
+s3 = ak_plotStyle(3);
+plot(lag,R, s1.args{:}); hold on; %find 2nd peak:
 indexForLag0 = find(lag==0)% or indexForRmax = find(R==max(R))
 maxR = R(indexForLag0); %known property of R(tau)
 previousR = maxR; %initialize previousR
@@ -81,7 +83,7 @@ if length(candidates2ndPeak)==2
 else
     index=candidates2ndPeak; %there is only 1 maximum. Assume it's lag=11
 end
-plot(lag(index),R(index),'r.', 'MarkerSize',25);
+plot(lag(index),R(index),'o','Color',s3.color,'MarkerFaceColor',s3.color,'MarkerSize',10,'Tag','AK_STYLED');
 text(lag(index)+10,R(index),['2nd peak at lag=11']);
 xlabel('lag (year)'); ylabel('Autocorrelation')
 axis([-100 100 -2e5 5e5])
@@ -156,7 +158,8 @@ signalPower=mean(x.^2);
 noisePower=signalPower/(10^(SNRdb/10));
 noise=sqrt(noisePower)*randn(size(y));
 y=y+noise;
-subplot(211); plot(t,x,t,y);
+subplot(211); h = plot(t,x,t,y);
+ak_styleCurves(h, 'Markers', 'off');
 [c,lags]=xcorr(x,y); %find crosscorrelation
 subplot(212); handlerPlot = plot(lags*Ts,c);
 %find the lag for maximum absolute crosscorrelation:

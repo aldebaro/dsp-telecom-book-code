@@ -2,14 +2,20 @@ close all
 [s,Fs]=readwav('WeWereAway.wav'); %read wav file
 Nfft = 1024; %number of FFT points
 
+isBW = strcmp(getenv('AK_BW_FIGURES'), '1');
+
 %% Fig 1
 M=64; %window length
-specgram(s,Nfft,Fs,hann(M),round(3/4*M)); colorbar
+specgram(s,Nfft,Fs,hann(M),round(3/4*M));
+if isBW, colormap(flipud(gray(256))); end
+colorbar
 title('Wideband spectrogram')
 writeEPS('widebandSpectrogram','font12Only')
 
 %% Fig 2
-M=256;specgram(s,Nfft,Fs,hann(M),round(3/4*M));colorbar
+M=256;specgram(s,Nfft,Fs,hann(M),round(3/4*M));
+if isBW, colormap(flipud(gray(256))); end
+colorbar
 title('Narrowband spectrogram')
 writeEPS('narrowbandSpectrogram','font12Only')
 
@@ -38,9 +44,20 @@ for i=1:numFrames %go over all frames
 end
 window = blackman(64); %window for the spectrogram
 specgram(s,Nfft,Fs,window,round(3/4*length(window)));
+if isBW, colormap(flipud(gray(256))); end
 ylabel('Frequency (Hz)'); xlabel('Time (sec)'); hold on;
 t = linspace(0, N / Fs, numFrames); %abscissa
 for i=1:numFormants %plot the formants
-    text(t,formants(:,i),num2str(i),'color','blue')
+    if isBW
+        % Subsample text labels in B&W so white pill halos stay crisp and never overlap
+        idxLabel = 1:4:numFrames;
+        plot(t, formants(:,i), '-', 'Color', [1 1 1], 'LineWidth', 1.8, 'Tag', 'AK_STYLED');
+        plot(t, formants(:,i), '-', 'Color', [0 0 0], 'LineWidth', 0.8, 'Tag', 'AK_STYLED');
+        text(t(idxLabel), formants(idxLabel,i), num2str(i), 'Color', 'k', ...
+            'FontSize', 8, 'FontWeight', 'bold', 'BackgroundColor', 'w', ...
+            'Margin', 0.1, 'HorizontalAlignment', 'center');
+    else
+        text(t,formants(:,i),num2str(i),'color','blue')
+    end
 end
 writeEPS('formantsAndSpectrogram','font12Only')

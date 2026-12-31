@@ -9,9 +9,9 @@ A=Ah'; %the inverse is the Hermitian
 
 %%%%%%%% first basis %%%%%%
 clf
-plot(0:N-1,A(:,1:4),'-x');
-hold on
-plot(0:N-1,A(:,N),'k-o');
+h = plot(0:N-1,A(:,[1 2 3 4 N]));
+ak_styleCurves(h);
+grid on;
 xlabel('n');
 
 % Create legend
@@ -22,10 +22,9 @@ writeEPS('firsthaarbasis','font12Only');
 
 %%%%%%%% last basis %%%%%%
 clf
-plot(0:N-1,A(:,1),'-x');
-hold on
-plot(0:N-1,A(:,17),'k-o');
-plot(0:N-1,A(:,N-3:N),'-o');
+h = plot(0:N-1,A(:,[1 17 N-3 N-2 N-1 N]));
+ak_styleCurves(h);
+grid on;
 xlabel('n');
 
 % Create legend

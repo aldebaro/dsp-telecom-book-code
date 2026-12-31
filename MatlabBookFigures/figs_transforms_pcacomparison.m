@@ -8,28 +8,34 @@ N=500;     %number of examples
 randn('state',3); %set seed to allow replicating result
 x=octave_mvnrnd(mu,C,N); %each row is a 2-d Gaussian vector
 
+s1 = ak_plotStyle(1);
+s2 = ak_plotStyle(2);
+s3 = ak_plotStyle(3);
+
 %plot data
-plot(x(:,1),x(:,2),'x')
+plot(x(:,1),x(:,2),'x','Color',[0.55 0.55 0.55],'MarkerSize',5,'Tag','AK_STYLED')
 axis([-4 10 -4 10])
 xlabel('x_1'); ylabel('x_2')
 set(gca,'DataAspectRatio',[1 1 1]) %relative magnitudes along each axis
 
 %find Gram-Schmidt basis
 [Ah_gs,A_gs]=ak_gram_schmidt(x); %vectors are organized in columns
-h=ak_drawvector(A_gs(1,1),A_gs(2,1))
-set(h,'color','red');
-h=ak_drawvector(A_gs(1,2),A_gs(2,2))
-set(h,'color','red');
-text(A_gs(1,1),A_gs(1,2),'Gram-Schmidt','FontSize',12,'FontWeight',...
-    'bold','color','red')
+h=ak_drawvector(A_gs(1,1),A_gs(2,1));
+set(h,'Color',s3.color,'LineStyle','--','LineWidth',2.0,'Tag','AK_STYLED');
+h=ak_drawvector(A_gs(1,2),A_gs(2,2));
+set(h,'Color',s3.color,'LineStyle','--','LineWidth',2.0,'Tag','AK_STYLED');
+text(A_gs(1,1),A_gs(1,2),'Gram-Schmidt (dashed)','FontSize',12,'FontWeight',...
+    'bold','Color',s3.color)
 
 %find PCA basis: columns of A
-[Ah,A,V] = ak_pcamtx(x)
-h=ak_drawvector(A(1,1),A(2,1))
-h=ak_drawvector(A(1,2),A(2,2))
+[Ah,A,V] = ak_pcamtx(x);
+h=ak_drawvector(A(1,1),A(2,1));
+set(h,'Color',s1.color,'LineStyle','-','LineWidth',2.2,'Tag','AK_STYLED');
+h=ak_drawvector(A(1,2),A(2,2));
+set(h,'Color',s1.color,'LineStyle','-','LineWidth',2.2,'Tag','AK_STYLED');
 
-text(-3,1,'PCA','FontSize',12,'FontWeight',...
-    'bold','color','black')
+text(-3,1,'PCA (solid)','FontSize',12,'FontWeight',...
+    'bold','Color',s1.color)
 
 writeEPS('compare_pca_gramschmidt','font12Only');
 
@@ -46,9 +52,10 @@ else
     y=Ah*transpose(x);
     %y=transpose(transpose(Ah)*transpose(x));
 end
-plot(x(:,1),x(:,2),'x') %obs: row vectors
+plot(x(:,1),x(:,2),'x','Color',s2.color,'MarkerSize',6,'Tag','AK_STYLED') %obs: row vectors
 hold on
-plot(y(1,:),y(2,:),'r+') %obs: column vectors
+plot(y(1,:),y(2,:),'o','Color',s1.color,'MarkerFaceColor','w','MarkerSize',5,'Tag','AK_STYLED') %obs: column vectors
+grid on;
 xlabel('x_1 for original data and y_1 for PCA'); 
 ylabel('x_2 for original data and y_2 for PCA'); 
 legend('original data','PCA transformed')
@@ -63,9 +70,10 @@ clf
 
 %y=transpose(transpose(A_gs)*transpose(x));
 y=Ah_gs*transpose(x);
-plot(x(:,1),x(:,2),'x') %obs: row vectors
+plot(x(:,1),x(:,2),'x','Color',s2.color,'MarkerSize',6,'Tag','AK_STYLED') %obs: row vectors
 hold on
-plot(y(1,:),y(2,:),'r+') %obs: column vectors
+plot(y(1,:),y(2,:),'o','Color',s1.color,'MarkerFaceColor','w','MarkerSize',5,'Tag','AK_STYLED') %obs: column vectors
+grid on;
 xlabel('x_1 for original data and y_1 for Gram-Schmidt'); 
 ylabel('x_2 for original data and y_2 for Gram-Schmidt'); 
 legend('original data','Gram-Schmidt transformed')

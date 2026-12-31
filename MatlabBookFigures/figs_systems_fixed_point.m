@@ -29,18 +29,18 @@ Bq=[  4.29687500e-002 -1.05468750e-001 7.42187500e-002 -9.37500000e-002 1.406250
 clf
 zplane(B,A);
 hold on
+s3 = ak_plotStyle(3);
 zerosBq = roots(Bq);
 polesBq = roots(Aq);
-plot(real(zerosBq),imag(zerosBq),'ro');
-plot(real(polesBq),imag(polesBq),'rx','MarkerSize',11);
+plot(real(zerosBq),imag(zerosBq),'s','Color',s3.color,'MarkerSize',8,'LineWidth',1.5,'Tag','AK_STYLED');
+plot(real(polesBq),imag(polesBq),'*','Color',s3.color,'MarkerSize',10,'LineWidth',1.5,'Tag','AK_STYLED');
 writeEPS('quantized_filter1_zp');
 
 clf
 [Hq,w]=freqz(Bq,Aq);
 [H,w]=freqz(B,A);
-plot(w,20*log10(abs(H)),'-x');
-hold on
-plot(w,20*log10(abs(Hq)),'--r');
+h = plot(w,20*log10(abs(H)), w,20*log10(abs(Hq)));
+ak_styleCurves(h);
 grid
 xlabel('\Omega (rad)');
 ylabel('|H(e^{j \Omega})| (dB)');
@@ -63,9 +63,8 @@ Bq=[  4.49829102e-002 -1.01959229e-001 7.64465332e-002 -9.01794434e-002 1.415100
 clf
 [Hq,w]=freqz(Bq,Aq);
 [H,w]=freqz(B,A);
-plot(w,20*log10(abs(H)),'-x');
-hold on
-plot(w,20*log10(abs(Hq)),'--r');
+h = plot(w,20*log10(abs(H)), w,20*log10(abs(Hq)));
+ak_styleCurves(h);
 grid
 xlabel('\Omega (rad)');
 ylabel('|H(e^{j \Omega})| (dB)');
@@ -92,9 +91,8 @@ Aq=[  1.00000000e+000 -8.42071533e+000 3.52041016e+001 -9.73892517e+001 1.996475
 clf
 [Hq,w]=freqz(Bq,Aq);
 [H,w]=freqz(B,A);
-plot(w,20*log10(abs(H)),'-x');
-hold on
-plot(w,20*log10(abs(Hq)),'--r');
+h = plot(w,20*log10(abs(H)), w,20*log10(abs(Hq)));
+ak_styleCurves(h);
 grid
 xlabel('\Omega (rad)');
 ylabel('|H(e^{j \Omega})| (dB)');
@@ -105,8 +103,9 @@ writeEPS('quantized_filter3');
 clf
 zplane(B,A);
 hold on
+s3 = ak_plotStyle(3);
 zerosBq = roots(Bq);
 polesBq = roots(Aq);
-plot(real(zerosBq),imag(zerosBq),'ro');
-plot(real(polesBq),imag(polesBq),'rx','MarkerSize',11);
+plot(real(zerosBq),imag(zerosBq),'s','Color',s3.color,'MarkerSize',8,'LineWidth',1.5,'Tag','AK_STYLED');
+plot(real(polesBq),imag(polesBq),'*','Color',s3.color,'MarkerSize',10,'LineWidth',1.5,'Tag','AK_STYLED');
 writeEPS('quantized_filter3_zp');

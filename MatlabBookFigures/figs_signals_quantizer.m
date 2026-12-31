@@ -17,18 +17,22 @@ M=2^b;
 numBins=100; %number of bins
 [partition,codebook] = lloyds(x,M); %design the quantizer
 [pdf_approximation,abcissa] = ak_normalize_histogram(x,numBins);
-plot(abcissa, pdf_approximation);
+s1 = ak_plotStyle(1);
+s2 = ak_plotStyle(2);
+s3 = ak_plotStyle(3);
+plot(abcissa, pdf_approximation, s1.args{:});
 hold on
 fxx = weight1*normpdf(linspace(abcissa(1),abcissa(end),numBins),mean1,sqrt(var1)) + ...
     (1-weight1)*normpdf(linspace(abcissa(1),abcissa(end),numBins),mean2,sqrt(var2));
-plot(abcissa, fxx);
+plot(abcissa, fxx, s2.args{:});
 for i=1:length(partition) %plot each partition boundary
-    plot([partition(i), partition(i)],[0, 1],'--','Color','b');
+    plot([partition(i), partition(i)],[0, 1],':','Color',s3.color,'LineWidth',1.2,'Tag','AK_STYLED');
 end
-plot(codebook,zeros(size(codebook)),'o','Color','k'); %quantization levels
+plot(codebook,zeros(size(codebook)),'o','Color',s1.color,'MarkerFaceColor',s1.color,'MarkerSize',6,'Tag','AK_STYLED'); %quantization levels
 myaxis=axis;
 myaxis(4)=max(pdf_approximation); %limit max value
 axis(myaxis) %set new axis
+grid on;
 legend('Estimated PDF','Theoretical PDF');
 xlabel('Input')
 ylabel('PDF likelihood')
@@ -74,17 +78,21 @@ M=2^b;
 numBins=100; %number of bins
 [partition,codebook] = lloyds(x,M); %design the quantizer
 [pdf_approximation,abcissa] = ak_normalize_histogram(x,numBins);
-plot(abcissa, pdf_approximation);
+s1 = ak_plotStyle(1);
+s2 = ak_plotStyle(2);
+s3 = ak_plotStyle(3);
+plot(abcissa, pdf_approximation, s1.args{:});
 hold on
 fxx = normpdf(linspace(abcissa(1),abcissa(end),numBins),0,sqrt(variance));
-plot(abcissa, fxx);
+plot(abcissa, fxx, s2.args{:});
 for i=1:length(partition) %plot each partition boundary
-    plot([partition(i), partition(i)],[0, 1],'--','Color','b');
+    plot([partition(i), partition(i)],[0, 1],':','Color',s3.color,'LineWidth',1.2,'Tag','AK_STYLED');
 end
-plot(codebook,zeros(size(codebook)),'o','Color','k'); %quantization levels
+plot(codebook,zeros(size(codebook)),'o','Color',s1.color,'MarkerFaceColor',s1.color,'MarkerSize',6,'Tag','AK_STYLED'); %quantization levels
 myaxis=axis;
 myaxis(4)=max(pdf_approximation); %limit max value
 axis(myaxis) %set new axis
+grid on;
 legend('Estimated PDF','Theoretical PDF');
 xlabel('Input')
 ylabel('PDF likelihood')
@@ -92,11 +100,12 @@ writeEPS('gaussian_quantization','font12Only');
 
 %% Float vs double precision
 clf
-N=300; delta_x=zeros(1,N); x=linspace(-8,8,N); %define range
-for i=1:N, delta_x(i) = eps(single(x(i))); end %use loop to be compatible with Octave
-semilogy(x,delta_x); hold on
-for i=1:N, delta_x(i) = eps(x(i)); end %use loop to be compatible with Octave
-semilogy(x,delta_x,'r:'); legend1 = legend('float','double');
+N=300; delta_x_s=zeros(1,N); delta_x_d=zeros(1,N); x=linspace(-8,8,N); %define range
+for i=1:N, delta_x_s(i) = eps(single(x(i))); end %use loop to be compatible with Octave
+for i=1:N, delta_x_d(i) = eps(x(i)); end %use loop to be compatible with Octave
+h = semilogy(x,delta_x_s, x,delta_x_d);
+ak_styleCurves(h);
+legend1 = legend('float','double');
 xlabel('x'), ylabel('\Delta(x)')
 set(legend1,'Position',[0.7158 0.7067 0.1714 0.1]);
 grid

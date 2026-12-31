@@ -12,13 +12,15 @@ end
 %% Plots
 clf
 subplot(121)
-semilogx(w/wn,20*log10(abs(Hs1)))
+h = semilogx(w/wn,20*log10(abs(Hs1)));
+ak_styleCurves(h); grid on;
 xlabel('\omega / \omega_n'); ylabel('|H(w)| (dB)')
 legend('\zeta=0.5','\zeta=0.707','\zeta=1','\zeta=2','Location',...
     'SouthWest')
 title('a) Zeros at infinite')
 subplot(122)
-semilogx(w/wn,20*log10(abs(Hs2)))
+h = semilogx(w/wn,20*log10(abs(Hs2)));
+ak_styleCurves(h); grid on;
 xlabel('\omega / \omega_n'); ylabel('|H(w)| (dB)')
 legend('\zeta=0.5','\zeta=0.707','\zeta=1','\zeta=2','Location',...
     'SouthWest')
@@ -35,7 +37,8 @@ for i=1:length(zeta)
     y(i,:)=step(sys,t);
     S = stepinfo(sys,'RiseTimeLimits',[0.05,0.95])
 end
-plot(t,y), xlabel('time (s)'), ylabel('\phi_o(t) (rad)')
+h = plot(t,y); ak_styleCurves(h); grid on;
+xlabel('time (s)'), ylabel('\phi_o(t) (rad)')
 title('Step response')
 axis([0 0.6 0 1.4])
 legend('\zeta=0.5','\zeta=0.707','\zeta=1','\zeta=2','Location',...
@@ -50,7 +53,7 @@ for i=1:length(zeta)
     sys = tf([2*zeta(i)*wn wn^2],[1 2*zeta(i)*wn wn^2]);
     y(i,:)=lsim(sys,ramp,t)
 end
-plot(t,y)
+h = plot(t,y); ak_styleCurves(h); grid on;
 xlabel('time (s)'), ylabel('\phi_o(t) (rad)')
 title('Ramp response')
 %axis([0 0. 0 1.4])
@@ -70,7 +73,7 @@ for i=1:length(zeta)
     sys = tf([1 0 0],[1 2*zeta(i)*wn wn^2]);
     y(i,:)=lsim(sys,ramp,t)
 end
-plot(t,y)
+h = plot(t,y); ak_styleCurves(h); grid on;
 xlabel('time (s)'), ylabel('\epsilon(t) (rad)')
 legend('\zeta=0.5','\zeta=0.707','\zeta=2','Location',...
     'NorthEast')

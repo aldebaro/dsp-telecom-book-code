@@ -32,7 +32,8 @@ stem(1:M,victories(:,1)); xlabel('n (month)'); ylabel('# victories'); grid
 close all
 figure1=figure %should have a better way for doing this
 
-plot(victories);
+h = plot(victories);
+ak_styleCurves(h); grid on;
 xlabel('n (month)'); ylabel('# victories');
     writeEPS('realizations');
 
@@ -123,6 +124,9 @@ position=[5 2];
 ak_makedatatip(h3,position)
 %AK - not sure why this image is not showing up when saved as EPS:
 %writeEPS('twoAbsVersusLagAsImage','none');
+if strcmp(getenv('AK_BW_FIGURES'), '1')
+    ak_applyBWFigureStyle(gcf);
+end
 drawnow
 nonScriptFolder='../../FiguresNonScript/';
 if ~exist(nonScriptFolder,'dir')

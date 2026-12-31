@@ -67,10 +67,71 @@ if nargin < 3
     end
 end
 
+isBW = strcmp(getenv('AK_BW_FIGURES'), '1');
+figLang = lower(strtrim(getenv('AK_FIG_LANG')));
+if strcmp(figLang, 'bp') || strcmp(figLang, 'pt-br') || strcmp(figLang, 'pt_br')
+    figLang = 'pt';
+end
+
+% Route figures into dedicated B&W or localized directories when AK_BW_FIGURES=1
+% or AK_FIG_LANG is non-English, leaving canonical EN color Figures/ untouched:
+%   - AK_BW_FIGURES=1, AK_FIG_LANG=''/'en' -> ak_dspbook_bw/Figures/
+%   - AK_BW_FIGURES=1, AK_FIG_LANG='pt'    -> ak_dspbook_pt_bw/Figures/
+%   - AK_BW_FIGURES=0, AK_FIG_LANG='pt'    -> ak_dspbook_pt/Figures/
+%   - Explicit AK_BW_FIGURES_FOLDER overrides target folder (relative to latex/ or abs)
+%   - Optional AK_BW_INPLACE=1 forces overwriting the resolved color folder in place.
+if (isBW || (~isempty(figLang) && ~strcmp(figLang, 'en'))) && ~strcmp(getenv('AK_BW_INPLACE'), '1')
+    scriptDirBW = fileparts(mfilename('fullpath'));
+    latexRootBW = fullfile(scriptDirBW, '..', '..', 'latex');
+    bwEnvFolder = getenv('AK_BW_FIGURES_FOLDER');
+    if ~isempty(bwEnvFolder)
+        if exist(bwEnvFolder, 'dir') || ~isempty(regexp(bwEnvFolder, '^[A-Za-z]:[/\\]|^/', 'once'))
+            outputFolder = bwEnvFolder;
+        else
+            outputFolder = fullfile(latexRootBW, bwEnvFolder);
+        end
+    else
+        bwLang = lower(strtrim(getenv('AK_BW_LANG')));
+        if isempty(bwLang)
+            bwLang = figLang;
+        end
+        if isBW
+            if strcmp(bwLang, 'pt') || strcmp(bwLang, 'bp') || strcmp(bwLang, 'pt-br')
+                outputFolder = fullfile(latexRootBW, 'ak_dspbook_pt_bw', 'Figures');
+            elseif strcmp(bwLang, 'telecom')
+                outputFolder = fullfile(latexRootBW, 'ak_telecombook_bw', 'Figures');
+            else
+                outputFolder = fullfile(latexRootBW, 'ak_dspbook_bw', 'Figures');
+            end
+        elseif strcmp(figLang, 'pt')
+            outputFolder = fullfile(latexRootBW, 'ak_dspbook_pt', 'Figures');
+        elseif ~isempty(figLang) && ~strcmp(figLang, 'en')
+            outputFolder = fullfile(latexRootBW, ['ak_dspbook_' figLang], 'Figures');
+        end
+    end
+    outputFolder = strrep(outputFolder, '\', '/');
+    if outputFolder(end) ~= '/'
+        outputFolder = [outputFolder '/'];
+    end
+    if ~exist(outputFolder, 'dir')
+        mkdir(outputFolder);
+    end
+end
+
 %drawnow %make sure figure is completed
 %% Make figure items larger, if requested
 if ~strcmp(finalFormatting, 'none')
     ak_increaseFigureItems(finalFormatting);
+end
+
+%% Apply global B&W print styling when AK_BW_FIGURES=1
+if isBW
+    ak_applyBWFigureStyle(gcf);
+end
+
+%% Translate figure text when AK_FIG_LANG is set (e.g. 'pt')
+if ~isempty(figLang) && ~strcmp(figLang, 'en')
+    ak_translateFigure(gcf, figLang);
 end
 
 %% Print the EPS file
@@ -94,7 +155,10 @@ if 1
     %If later you want to print the figure at its original size, set
     %PaperPositionMode back to 'manual'.
     set(gcf, 'PaperPositionMode', 'auto'); %this is done in export_fig
-    if 0
+    if isBW
+        % Pure monochrome/grayscale Level-2 EPS for B&W print editions
+        print(gcf,'-deps',fullPathFileName);
+    elseif 0
         print(gcf,'-depsc',fullPathFileName);
     else
         %to use CMYK, seee:

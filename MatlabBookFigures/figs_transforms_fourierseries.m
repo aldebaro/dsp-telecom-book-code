@@ -132,11 +132,17 @@ wk = k*2*pi/N2; %angular frequencies
 Xk_fft = fft(x); %use N-point DFT to sample DTFT
 Xk_theory=(sin(wk*N1/2)./sin(wk/2)).*exp(-j*wk*(N1-1)/2);
 Xk_theory(1) = N1; %take care of 0/0 (NaN) at k=0
-subplot(211); stem(2*pi*(0:N-1)/N,abs(Xk_fft));
-hold on, plot(wk,abs(Xk_theory),'r');
+s1 = ak_plotStyle(1);
+s2 = ak_plotStyle(2);
+subplot(211); h1 = stem(2*pi*(0:N-1)/N,abs(Xk_fft));
+ak_styleCurves(h1, 'StartIndex', 1);
+hold on, plot(wk,abs(Xk_theory), s2.args{:});
+grid on;
 ylabel('|X[k]|');
-subplot(212); stem(2*pi*(0:N-1)/N,angle(Xk_fft));
-hold on, plot(wk,angle(Xk_theory),'r');
+subplot(212); h2 = stem(2*pi*(0:N-1)/N,angle(Xk_fft));
+ak_styleCurves(h2, 'StartIndex', 1);
+hold on, plot(wk,angle(Xk_theory), s2.args{:});
+grid on;
 ylabel('phase X[k] (rad)');
 xlabel('\Omega (rad)');
 legend('DFT','DTFT')
@@ -145,16 +151,16 @@ writeEPS('dtft_via_dft','font12Only');
 clf
 n=0:N-1;
 subplot(211)
-stem(n,x);
+h1 = stem(n,x); ak_styleCurves(h1, 'StartIndex', 1);
 hold on
-stem(n-N,zeros(size(x)));
+h0 = stem(n-N,zeros(size(x))); ak_styleCurves(h0, 'StartIndex', 1);
 ak_add3dots
 subplot(212)
-stem(n,x);
+h1 = stem(n,x); ak_styleCurves(h1, 'StartIndex', 1);
 hold on
-stem(n+N,x,'r');
-stem(n-N,x,'r');
-stem([-N-2 -N-2 -N-1],[0 0 0]);
+h2 = stem(n+N,x); ak_styleCurves(h2, 'StartIndex', 3);
+h3 = stem(n-N,x); ak_styleCurves(h3, 'StartIndex', 3);
+stem([-N-2 -N-2 -N-1],[0 0 0],'Color',s1.color);
 xlabel('n');
 ak_add3dots
 writeEPS('pulse_and_repetition','font12Only');

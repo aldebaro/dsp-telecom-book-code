@@ -37,9 +37,11 @@ Fs = 1; %sampling frequency = BW = 1
 x=sqrt(power_x) * randn(1,N); %Gaussian white noise
 actualPower = mean(x.^2) %the actual obtained power 
 [Sk,F]=periodogram(x,[],[],Fs,'twosided'); %periodogram 
-subplot(212), plot(2*pi*F,Sk); %plot periodogram
+s1 = ak_plotStyle(1);
+s3 = ak_plotStyle(3);
+subplot(212), plot(2*pi*F,Sk,'Color',s1.color,'LineWidth',1.0,'Tag','AK_STYLED'); %plot periodogram
 Sx_th=power_x*ones(1,length(F)); %theoretical PSD
-hold on; h = plot(2*pi*F,Sx_th,'r:','lineWidth',3);
+hold on; h = plot(2*pi*F,Sx_th,'--','Color',s3.color,'LineWidth',2.4,'Tag','AK_STYLED');
 %myaxis = axis; myaxis(1)=0; myaxis(2)=2*pi; axis(myaxis);
 %legend('Periodogram','theoretical')
 mean(Sk) %in this case, it coincides with actualPower
@@ -55,9 +57,12 @@ writeEPS('periodogram','font12Only')
 clf
 %a)
 snip_frequency_pwelch  %estimates for PSD M=32 samples
+s1 = ak_plotStyle(1);
+s3 = ak_plotStyle(3);
 subplot(211)
-plot(2*pi*F,Sk) %scaled periodogram is discrete-time PSD
-hold on, plot(2*pi*F,power_x*ones(1,length(F)),'r') %PSD theoretical value
+plot(2*pi*F,Sk, s1.args{:}) %scaled periodogram is discrete-time PSD
+hold on, plot(2*pi*F,power_x*ones(1,length(F)),'--','Color',s3.color,'LineWidth',2.2,'Tag','AK_STYLED') %PSD theoretical value
+grid on;
 myaxis = axis; myaxis(1)=0; myaxis(2)=2*pi; myaxis(3)=0;
 axis(myaxis);
 ylabel('S(e^{j \Omega})');
@@ -69,8 +74,9 @@ Sx_th=power_x*ones(1,N); %PSD theoretical expression
 [Sk,F]=pwelch(x,hamming(Nfft),Nfft/2,Nfft,Fs,'twosided');
 disp(['Periodogram standard deviation=' num2str(std(Sk))])
 subplot(212)
-plot(2*pi*F,Sk); hold on %discrete-time PSD is periodogram scaled by 2*pi
-plot(2*pi*F,power_x*ones(1,length(F)),'r')
+plot(2*pi*F,Sk, s1.args{:}); hold on %discrete-time PSD is periodogram scaled by 2*pi
+plot(2*pi*F,power_x*ones(1,length(F)),'--','Color',s3.color,'LineWidth',2.2,'Tag','AK_STYLED')
+grid on;
 myaxis = axis; myaxis(1)=0; myaxis(2)=2*pi; myaxis(3)=0;
 axis(myaxis);
 xlabel('\Omega (rad)'); ylabel('S(e^{j \Omega})');
@@ -106,11 +112,14 @@ end
 %plot:
 %w=linspace(0,2*pi,length(Sy_dft)); %create abscissa
 w=linspace(0,2*pi,length(Sy_corr));
-plot(w,Sy_corr); hold on
+s1 = ak_plotStyle(1);
+s2 = ak_plotStyle(2);
+plot(w,Sy_corr, s1.args{:}); hold on
 myaxis = axis; myaxis(1)=0; myaxis(2)=2*pi; myaxis(3)=0;
 axis(myaxis);
 xlabel('\Omega (rad)'); ylabel('S_x(e^{j \Omega}) (W/rad)');
 w2=linspace(0,2*pi,length(H));
-plot(w2,Sy_th,'r:')
+plot(w2,Sy_th,'--','Color',s2.color,'LineWidth',2.0,'Tag','AK_STYLED')
+grid on;
 legend('PSD via xcorr','theoretical')
 writeEPS('psd_of_pulse_via_xcorr')

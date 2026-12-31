@@ -102,8 +102,9 @@ writeEPS('dftexamples4','font12Only')
 
 %leakage
 clf
-stem(n,x7); hold on
-stem(n+N,x7,'rx');
+h1 = stem(n,x7); hold on
+h2 = stem(n+N,x7);
+ak_styleCurves([h1 h2]);
 ak_add3dots
 xlabel('n'); ylabel('x[n]')
 writeEPS('leakage','font12Only')
@@ -114,7 +115,8 @@ N=2:200:2^13;
 dftCost = N.^2;
 fftCost = N.*log2(N);
 %plot(N,dftCost,N,fftCost);
-semilogy(N,dftCost,'x-',N,fftCost,'o-');
+h = semilogy(N,dftCost, N,fftCost);
+ak_styleCurves(h);
 legend1 = legend('DFT matrix mult.: O(N^2)','FFT cost: O(N log_2 N)');
 xlabel('Number (N) of points');
 ylabel('Estimate of computational cost (log scale)');

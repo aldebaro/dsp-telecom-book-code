@@ -178,8 +178,8 @@ bin=(2*pi)/(N+Npad);
 w=-pi:bin:pi-bin;
 n=0:N-1;
 
-%ak_plotSeveralCurves(n,allWin)
-plot(n,allWin)
+h = plot(n,allWin);
+ak_styleCurves(h);
 legend('Rectangular','Hamming','Hann','Kaiser','Flat top');
 grid
 xlabel('Time (n)');
@@ -199,14 +199,16 @@ for ii=1:numW
 end
 
 %ak_plotSeveralCurves(w,fftshift(20*log10(abs(allSpectra))));
-plot(w,20*log10(abs(allSpectra)));
+h = plot(w,20*log10(abs(allSpectra)));
+ak_styleCurves(h); grid on;
 legend('Rectangular','Hamming','Hann','Kaiser','Flat top');
 xlabel('\Omega (radians)');
 axis([-pi,pi,-100,40])
 ylabel('|W(e^{j \Omega})| (dB)');
 writeEPS('windowsFreqDomain')
 
-plot(w,(20*log10(abs(allSpectraNormalized))));
+h = plot(w,(20*log10(abs(allSpectraNormalized))));
+ak_styleCurves(h); grid on;
 xlabel('\Omega (radians)');
 %plot(w,fftshift(20*log10(abs(allSpectraNormalized(:,1)))),'-x');
 legend('Rectangular','Hamming','Hann','Kaiser','Flat top');
@@ -361,9 +363,9 @@ clf
 x2a=100*cos((2*pi*kstrong2/N)*n+pi/4);
 x2b=1*cos((2*pi*kweak/N)*n+pi/3);
 factor=max([max(abs(fft(x2a))) max(abs(fft(x2b)))]);
-plot(w,fftshift(20*log10(abs(fft(x2a)/factor))));
-hold on
-plot(w,fftshift(20*log10(abs(fft(x2b)/factor))),'r');
+h = plot(w,fftshift(20*log10(abs(fft(x2a)/factor))), ...
+    w,fftshift(20*log10(abs(fft(x2b)/factor))));
+ak_styleCurves(h, 'Markers', 'off'); grid on;
 %yl=sprintf('dB Magnitude (normalizing factor = %.2f dB)',20*log10(1/factor));
 title('Rectangular Window');
 legend('stronger','weaker')
@@ -378,9 +380,9 @@ x2b=1*cos((2*pi*kweak/N)*n+pi/3);
 x2a=x2a.*kaiser(N,7.85)';
 x2b=x2b.*kaiser(N,7.85)';
 factor=max([max(abs(fft(x2a))) max(abs(fft(x2b)))]);
-plot(w,fftshift(20*log10(abs(fft(x2a)/factor))));
-hold on
-plot(w,fftshift(20*log10(abs(fft(x2b)/factor))),'r');
+h = plot(w,fftshift(20*log10(abs(fft(x2a)/factor))), ...
+    w,fftshift(20*log10(abs(fft(x2b)/factor))));
+ak_styleCurves(h, 'Markers', 'off'); grid on;
 %yl=sprintf('dB Magnitude (normalizing factor = %.2f dB)',20*log10(1/factor));
 title('Kaiser Window');
 legend('stronger','weaker')
@@ -401,13 +403,25 @@ for k=0:N-1
     hn(k+1,:)=rectwin(N)'.*exp((i*2*pi*k*n)/N);
 end
 filter_response=abs(fft(hn,256));
-plot(w,fftshift(20*log10(filter_response/max(filter_response(:)))));
+hBank = plot(w,fftshift(20*log10(filter_response/max(filter_response(:)))));
+if strcmp(getenv('AK_BW_FIGURES'), '1')
+    set(hBank, 'Color', [0.58 0.58 0.58], 'LineStyle', '--', 'LineWidth', 1.0, 'Tag', 'AK_STYLED');
+else
+    set(hBank, 'LineWidth', 1.0, 'Tag', 'AK_STYLED');
+end
 axis([-pi pi -40 0]);
 title('DFT filter bank with rectangular window.');
 xlabel('\Omega (rads)');
 ylabel('Normalized dB Magnitude');
-plot([-pi:2*pi/N:pi-2*pi/N],-40*[ones(1,N)],'ko','markersize',12);
-plot(w,fftshift(20*log10(filter_response(:,7)/max(filter_response(:)))),'xr','LineWidth',3);
+plot([-pi:2*pi/N:pi-2*pi/N],-40*[ones(1,N)],'ko','markersize',10,'MarkerFaceColor','w','Tag','AK_STYLED');
+sHi = ak_plotStyle(1);
+hHi = plot(w,fftshift(20*log10(filter_response(:,7)/max(filter_response(:)))), ...
+    '-', 'Color', sHi.color, 'LineWidth', 2.6, 'Tag', 'AK_STYLED');
+if isprop(hHi, 'MarkerIndices')
+    set(hHi, 'Marker', 'o', 'MarkerSize', 6, 'MarkerFaceColor', 'w', ...
+        'MarkerIndices', round(linspace(1, length(w), 14)));
+end
+grid on;
 writeEPS('dftFilterBankRectangular','font12Only')
 
 % DFT as a filter bank. Using Kaiser window
@@ -423,13 +437,24 @@ for k=0:N-1
     filter_response(:,k+1)=fftshift(abs(fft(hn(:,k+1),256)));
     filter_response(:,k+1)=20*log10(filter_response(:,k+1)/max(filter_response(:)));
 end
-plot(w,filter_response);
+hBank = plot(w,filter_response);
+if strcmp(getenv('AK_BW_FIGURES'), '1')
+    set(hBank, 'Color', [0.58 0.58 0.58], 'LineStyle', '--', 'LineWidth', 1.0, 'Tag', 'AK_STYLED');
+else
+    set(hBank, 'LineWidth', 1.0, 'Tag', 'AK_STYLED');
+end
 axis([-pi pi -100 0]);
 title('DFT filter bank with Kaiser window.');
 xlabel('\Omega (rads)');
 ylabel('Normalized dB Magnitude');
-plot([-pi:2*pi/N:pi-2*pi/N],-100*[ones(1,N)],'ko','markersize',12);
-plot(w,filter_response(:,3),'rx','LineWidth',3);
+plot([-pi:2*pi/N:pi-2*pi/N],-100*[ones(1,N)],'ko','markersize',10,'MarkerFaceColor','w','Tag','AK_STYLED');
+sHi = ak_plotStyle(1);
+hHi = plot(w,filter_response(:,3), '-', 'Color', sHi.color, 'LineWidth', 2.6, 'Tag', 'AK_STYLED');
+if isprop(hHi, 'MarkerIndices')
+    set(hHi, 'Marker', 'o', 'MarkerSize', 6, 'MarkerFaceColor', 'w', ...
+        'MarkerIndices', round(linspace(1, length(w), 14)));
+end
+grid on;
 writeEPS('dftFilterBankKaiser','font12Only')
 
 window_choice = 1; %choose one among 3 possible windows
@@ -484,7 +509,9 @@ amplitude_error = A - 2*max_fft_amplitude;
 disp(['Amplitude error (Volts) = ' num2str(amplitude_error)])
 disp(['Amplitude error (%) = ' num2str(100*amplitude_error/A)])
 ak_impulseplot([A/2, A/2],[Wc,2*pi-Wc]/pi,[]); %plot cosine impulses
-hold on, stem([0:N-1]*(2*pi/N)/pi,abs(Xw_scaled_fft),'or')
+s2 = ak_plotStyle(2);
+hold on, hStem = stem([0:N-1]*(2*pi/N)/pi,abs(Xw_scaled_fft),'o', ...
+    'Color',s2.color,'MarkerFaceColor','w','LineWidth',1.4,'Tag','AK_STYLED');
 xlabel('Angular frequency \Omega (rad) normalized by \pi')
 ylabel('Spectrum magnitude'), grid
 legend('DTFT (impulse area divided by \pi)', 'FFT magnitude')

@@ -33,18 +33,14 @@ botPlot=subplot(212);
 hold on
 %myticks=[];
 M=3;
-mycolors=['b','r','k'];
-for m=0:M-1;
-for i=-4:4
-    Wc=M*1/4;
-    %myticks=[myticks 2*i-Wc 2*i+Wc];
-    %myticks=[myticks M*2*i];
-
-    W=2*m+[M*2*i-Wc M*2*i M*2*i+Wc ];
-    H=[          0  1 0    ];    
-    eval(['plot(W,(1/M)*H,''' mycolors(m+1) ''')'])
-    %pause
-end
+for m=0:M-1
+    sm = ak_plotStyle(m+1);
+    for i=-4:4
+        Wc=M*1/4;
+        W=2*m+[M*2*i-Wc M*2*i M*2*i+Wc ];
+        H=[          0  1 0    ];
+        plot(W,(1/M)*H, sm.args{:});
+    end
 end
 set(gca,'Xtick',myticks);
 ylabel('Y(e^{j \Omega})')

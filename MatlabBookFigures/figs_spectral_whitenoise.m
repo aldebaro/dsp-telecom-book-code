@@ -20,6 +20,8 @@ writeEPS('psdsWhiteNoise');
 close all, clear all
 %% generate some H(z) - case 1 - AR model (IIR)
 snip_frequency_PSD_estimation
+hLines = flipud(findobj(gca, 'Type', 'line'));
+ak_styleCurves(hLines); grid on;
 legend1 = legend('Welch''s','theoretical','AR estimate')
 set(legend1,'Position',[0.1515 0.7456 0.2321 0.1444]);
 xlabel('f (Hz)'); ylabel('PSDs (dB/Hz)')
@@ -60,8 +62,9 @@ Sy=N0.*(abs(Hw).^2); %PSD estimated via AR modeling
 [Py,f2]=pwelch(y,hamming(Nfft),[],Nfft,Fs); %Welch's
 [Hsystem,f3]=freqz(Bsystem,Asystem,Nfft,Fs); %DTFT
 Sy_theoretical=(Px/(Fs/2)).*(abs(Hsystem).^2);%theoretical
-plot(f2,10*log10(Py),f3,10*log10(Sy_theoretical),...
+h = plot(f2,10*log10(Py),f3,10*log10(Sy_theoretical),...
     f,10*log10(Sy));
+ak_styleCurves(h); grid on;
 legend1 = legend('Welch''s','theoretical','AR estimate')
 set(legend1,'Position',[0.1461 0.1384 0.2571 0.1587]);
 xlabel('f (Hz)'); ylabel('PSDs (dB/Hz)')

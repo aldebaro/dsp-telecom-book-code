@@ -95,9 +95,12 @@ Ts=1/Fs; %sampling period
 smallAngle=0.1; %avoid tangent going to +/- infinity
 
 %show mapping
+s1 = ak_plotStyle(1);
+s2 = ak_plotStyle(2);
+s3 = ak_plotStyle(3);
 wd=linspace(-pi+smallAngle,pi-smallAngle,1000);
 wa=2/Ts*tan(wd/2);
-plotHandler=plot(wd,wa)
+plotHandler=plot(wd,wa, s1.args{:});
 makedatatip(plotHandler, 900);
 xlabel('\Omega (rad)');
 ylabel('\omega (rad/s)');
@@ -105,13 +108,13 @@ hold on
 
 %subtract 2 pi
 wa=2/Ts*tan( (wd-2*pi) /2);
-plotHandler2=plot(wd-2*pi,wa,'r')
+plotHandler2=plot(wd-2*pi,wa, s2.args{:});
 makedatatip(plotHandler2, 900);
 
 %add 2 pi
 wa=2/Ts*tan( (wd+2*pi) /2);
 grid
-plotHandler3=plot(wd+2*pi,wa,'k')
+plotHandler3=plot(wd+2*pi,wa, s3.args{:});
 makedatatip(plotHandler3, 900);
 ak_add3dots
 
