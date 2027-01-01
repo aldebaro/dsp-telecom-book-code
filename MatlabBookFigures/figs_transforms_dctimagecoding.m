@@ -1,3 +1,4 @@
+%% Book figure [lenna_eye]: A zoom of the eye region of the Lenna image.
 myfigure=clf; %get a handler to manipulate the figure
 %load black & white 256 x 256 pixels of Lenna:
 fullPath='lenna_bw.gif' %file location

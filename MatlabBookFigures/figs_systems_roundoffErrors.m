@@ -26,6 +26,8 @@ y_my=myFilter(B,A,x,y,zeroReference); %note that x,y,etc are double's
 %3) no quantization, but using Matlab's filter:
 y_matlab=filter(B,A,x);
 if nargout == 0
+    % Book figure [roundoffErrors]: Example of filter outputs with floating-point double precision
+    %  and fixed-point using Q2.3 generated with Listing roundoffErrors.
     clf
     n=0:length(y_my)-1;
     % Dual color + B&W-safe styling via shared ak_plotStyle helper.

@@ -1,3 +1,6 @@
+%% Book figure [awgn_continuous_discrete]: PSD $S_x(f)$ of continuous-time white noise with
+%  $\no/2=3$ W/Hz (top) and its discrete-time counterpart $S_x(e^{j \dw})$ obtained with $\fs=200$
+%  Hz (bottom).
 clf
 N=4;
 N0over2 = 3; %power spectral density of white noise W/Hz
@@ -14,6 +17,8 @@ myaxis = axis; myaxis(1)=0; myaxis(2)=2*pi; axis(myaxis);
 xlabel('\Omega (rad)'); ylabel('S_x(e^{j \Omega})');
 writeEPS('awgn_continuous_discrete')
 
+%% Book figure [periodogram]: Periodograms of white noise with power equal to 600 W estimated with
+%  $N=300$ (top) and $N=3000$ (bottom) samples.
 clf
 subplot(211)
 randn('state',0); % reset seed for randn generator
@@ -54,6 +59,8 @@ datatip(h,0.994,600)
 myaxis = axis; myaxis(1)=0; myaxis(2)=2*pi; axis(myaxis);
 writeEPS('periodogram','font12Only')
 
+%% Book figure [welch_awgn_3000]: PSD of white noise $x[n]$ with power equal to 600 W estimated by
+%  Welch's method with $M=32$ (top) and $M=256$ (bottom) samples per segment.
 clf
 %a)
 snip_frequency_pwelch  %estimates for PSD M=32 samples
@@ -83,6 +90,8 @@ xlabel('\Omega (rad)'); ylabel('S(e^{j \Omega})');
 title('Welch with periodograms of M = 256 samples')
 writeEPS('welch_awgn_3000')
 
+%% Book figure [periodogram_of_pulse]: PSD of filtered white noise $x[n]$ estimated by Welch's
+%  method.
 clf
 snip_frequency_filtered_noise_PSD
 myaxis = axis; myaxis(1)=0; myaxis(2)=2*pi; myaxis(3)=0;
@@ -91,6 +100,8 @@ xlabel('\Omega (rad)'); ylabel('S_y(e^{j \Omega})');
 legend('PSD via Welch','Theoretical')
 writeEPS('periodogram_of_pulse')
 
+%% Book figure [psd_of_pulse_via_xcorr]: PSD of filtered white noise $x[n]$ estimated via the
+%  autocorrelation.
 clf
 snip_frequency_PSD_using_xcorr
 N = 3000; %total number of signal samples

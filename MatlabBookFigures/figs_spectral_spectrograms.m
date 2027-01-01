@@ -1,3 +1,4 @@
+%% Book figure [widebandSpectrogram]: Example of wideband spectrogram of a speech signal.
 close all
 [s,Fs]=readwav('WeWereAway.wav'); %read wav file
 Nfft = 1024; %number of FFT points
@@ -13,6 +14,7 @@ title('Wideband spectrogram')
 writeEPS('widebandSpectrogram','font12Only')
 
 %% Fig 2
+%% Book figure [narrowbandSpectrogram]: Example of narrowband spectrogram of a speech signal.
 M=256;specgram(s,Nfft,Fs,hann(M),round(3/4*M));
 if isBW, colormap(flipud(gray(256))); end
 colorbar
@@ -20,6 +22,8 @@ title('Narrowband spectrogram')
 writeEPS('narrowbandSpectrogram','font12Only')
 
 %% Fig 3
+%% Book figure [formantsAndSpectrogram]: Spectrogram and tracks of the first four formant
+%  frequencies estimated via LPC for a speech sentence ``We were away''.
 s = s - mean(s(:)); %extract any eventual DC level
 N = length(s); %number of samples in signal
 frame_duration = 160; %frame duration

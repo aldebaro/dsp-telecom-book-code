@@ -3,6 +3,8 @@
 %values of s in a grid
 % Use y as rows and x as columns for better visualization
 % that is: imaginary in rows and real part in columns.
+%% Book figure [s_mag]: Magnitude (in dB) of $X(s) = \frac{s-1}{s^3+4s^2+9s+10} =
+%  \frac{s-1}{(s+2)(s+1-j2)(s+1+j2)}$ (Eq. laplace_example).
 close all
 clf
 a=1; b=-2; c=-1+1j*2; %choose poles and zeros
@@ -30,6 +32,7 @@ view(best_view);
 writeEPS('s_mag')
 
 %% Plot phase
+%% Book figure [s_phase]: Phase (in rad) of Eq. laplace_example.
 mesh(svalues,svalues,unwrap(angle(Xs)));
 hold on;
 %show also pole and zero location
@@ -45,6 +48,8 @@ view(best_view);
 writeEPS('s_phase')
 
 %% Zero pole representation
+%% Book figure [s_polezero]: Three poles (marked with `x') and zero (marked with `o') of Eq.
+%  laplace_example.
 clf
 plot(a,0,'o','markersize',12,'linewidth',2);
 hold on
@@ -59,6 +64,9 @@ grid
 writeEPS('s_polezero')
 
 %% Superimpose the jw axis to magnitude
+%% Book figure [s_mag_and_jw]: Graph of the magnitude (in dB) of $X(s) = \frac{s-1}{s^3+4s^2+9s+10}
+%  = \frac{s-1}{(s+2)(s+1-j2)(s+1+j2)}$ (Fig. s_mag) with the identification of the corresponding
+%  values of the Fourier transform (magnitude).
 clf
 meshc(svalues,svalues,20*log10(abs(Xs)));
 hold on
@@ -74,6 +82,8 @@ view(best_view);
 writeEPS('s_mag_and_jw')
 
 %plot only the response at the jw axis
+%% Book figure [s_jw]: The values of the magnitude of the Fourier transform corresponding to Fig.
+%  s_mag_and_jw.
 clf
 plot3(real(s),imag(s),20*log10(abs(Xs_in_w)),'k','linewidth',2);
 %plot
@@ -86,6 +96,10 @@ grid
 writeEPS('s_jw')
 
 %plot the frequency response
+%% Book figure [s_freqresponse]: Two dimensional representation of Fig. s_jw obtained with the
+%  command freqs in MATLAB showing the peak at $\aw=2$ rad/s due to the respective pole. Because the
+%  signal $x(t)$ is real and $X(\aw)$ exhibits Hermitian symmetry, only the graphs for $\aw \ge 0$
+%  are shown.
 [B,A]=zp2tf(a,[b;c;conj(c)],1); %in column vectorrs
 freqs(B,A)  %calculate frequency response in rad/s
 writeEPS('s_freqresponse')

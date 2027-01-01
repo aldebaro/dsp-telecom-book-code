@@ -1,4 +1,8 @@
 %compare with bilinear without pre-warping
+%% Book figure [bilinear_freq_responses]: Frequency responses of $H_s(\aw_a)$ given by Eq.
+%  example_of_Hs, $H_z(e^{j\dw})$ obtained via bilinear with $\fs=10$ Hz and $H_z(e^{j\aw_d \ts})$
+%  (from top to bottom). Note that the intrinsic bilinear frequency warping converts $\aw_a=20$
+%  rad/s into $\aw_d=15.71$ rad/s.
 snip_systems_sampling %define Hs and Hz
 subplot(311);
 numPeriods = 2; %half of the number of periods to be plotted
@@ -36,6 +40,8 @@ ak_add3dots
 writeEPS('bilinear_freq_responses','font12Only')
 
 %% Figure to show D/C conversion
+%% Book figure [dc_conversion]: Result of converting $x[n]$ with spectrum $X(e^{j \dw})$ into
+%  $x_s(t)$ with $X_s(\aw)=X(e^{j \aw \ts})$ via a DT/S conversion using $\fs=10$ Hz.
 clf
 subplot(211);
 H=freqz(Hz_num, Hz_den,w,2*pi);
@@ -60,6 +66,8 @@ ak_add3dots
 writeEPS('dc_conversion','font12Only')
 
 %compare with bilinear with pre-warping
+%% Book figure [bilinear_responses_prewarped]: Version of Fig. bilinear_freq_responses for which
+%  bilinear used pre-warping for obtaining $\aw_a=\aw_d=20$ rad/s.
 clf
 snip_systems_sampling %define Hs and Hz
 %new redefine [Hz_num, Hz_den] using pre-warping:
@@ -89,6 +97,9 @@ ak_add3dots
 writeEPS('bilinear_responses_prewarped','font12Only')
 
 %%%%%%%%%%%%%%%%another figure
+%% Book figure [bilinear_freqs]: Relation imposed by the bilinear transformation between $\aw$
+%  (rad/s) and $\dw$ (rad) for $\fs = 100$ Hz. In this case, the frequency $\aw_0=540.4$ rad/s is
+%  mapped to $\dw_0=2.433 \pm k 2 \pi$ rad.
 clf
 Fs=100; %sampling frequency
 Ts=1/Fs; %sampling period
@@ -120,6 +131,9 @@ ak_add3dots
 
 writeEPS('bilinear_freqs')
 
+%% Book figure [bilinear_example_differentiator]: $|H(f)|$ corresponding to
+%  $H(s)=101(s-1)(s-1)/[(s+1)(s+1-j10)(s+1+j10)]$ of Eq. hs_for_bilinear, to illustrate the bilinear
+%  transformation.
 clf
 numGridPoints=800;
 zlim=2.5;
@@ -171,8 +185,14 @@ ak_unityCircleInZPlane(Hz_num, Hz_den)
 zlabel('')
 axis(myaxis);
 
+%% Book figure [impact_fs_on_bilinear]: Magnitude (in dB) for bilinear transformations of $H(s)$ in
+%  Eq. hs_for_bilinear for $\fs=1$ (top-left), 3 (top-right), 5 (bottom-left) and 7 Hz. The values
+%  that $H(z)$ assumes for the unit circle $|z|=1$ are indicated by the black contours. The
+%  corresponding 2-d frequency response magnitudes are depicted in Fig. fs_on_bilinear_freqz.
 writeEPS('impact_fs_on_bilinear')
 
+%% Book figure [fs_on_bilinear_freqz]: Frequency responses from $H(z)$ obtained via the bilinear
+%  transformation of $H(s)$ in Eq. hs_for_bilinear using $\fs=$ 1, 3, 5 and 7 Hz.
 clf;
 for i=1:4
     eval(['subplot(22' num2str(i) ')'])

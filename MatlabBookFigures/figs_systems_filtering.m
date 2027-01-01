@@ -1,3 +1,5 @@
+%% Book figure [butter_8_impulse_response]: Impulse response and group delay of IIR filter obtained
+%  with [B,A]=butter(8,0.3). The impulse response was truncated to 50 samples.
 clf
 x=[1:20,20:-1:1]; %input signal to be filtered, in Volts
 [B,A]=butter(8,0.3); %IIR filter
@@ -8,21 +10,27 @@ xlabel('n')
 ylabel('h[n]')
 %makedatatip(plotHandler,7) %does not work with stem
 writeEPS('butter_8_impulse_response')
+%% Book figure [butter_8_group_delay]: Impulse response and group delay of IIR filter obtained with
+%  [B,A]=butter(8,0.3). The impulse response was truncated to 50 samples.
 clf
 grpdelay(B,A); %plots the group delay of the filter
 axis tight
 writeEPS('butter_8_group_delay')
 %analyze input
+%% Book figure [butter_8_input_signal]: Input signal $x[n]$ and its FFT.
 clf
 stem(0:length(x)-1,x);
 xlabel('n'), ylabel('x[n]')
 axis([0 50 0 22])
 writeEPS('butter_8_input_signal')
+%% Book figure [butter_8_input_fft]: Input signal $x[n]$ and its FFT.
 clf
 X=fft(x)/length(x); %FFT of x, to be read in Volts
 stem(0:length(X)-1,abs(X))
 xlabel('k'), ylabel('|X[k]|')
 writeEPS('butter_8_input_fft')
+%% Book figure [filtered_triangle]: Input $x[n]$ and output $y[n]$ signals obtained via convolution
+%  with truncated $h[n]$.
 clf
 %filtering
 y=conv(x,h);  %convolution y=x*h
@@ -35,6 +43,8 @@ xlabel('n')
 legend('x[n]','y[n]')
 axis tight
 writeEPS('filtered_triangle','font12Only')
+%% Book figure [filtered_triangle_with_filter]: Input $x[n]$ and output $y[n]$ signals obtained via
+%  filter.
 clf
 y=filter(B,A,x); %now filter with filter
 h1 = stem(0:length(x)-1,x);
@@ -48,6 +58,8 @@ axis([0 50 0 22])
 writeEPS('filtered_triangle_with_filter','font12Only')
 
 
+%% Book figure [filtered_triangle_aligned]: Output $y[n]$ aligned with the input $x[n]$ and
+%  corresponding error $x[n]-y[n]$.
 clf
 clear all
 x=[1:20,20:-1:1]; %input signal to be filtered, in Volts
@@ -88,6 +100,8 @@ if 0 %example:
     axis([0 40 0 22])
 end
 
+%% Book figure [filtered_triangle_without_memory]: Filtering in blocks of $N=5$ samples but not
+%  updating the filter's memory.
 clf
 clear all
 x=[1:20,20:-1:1]; %input signal to be filtered, in Volts

@@ -26,4 +26,8 @@ ndxMax = find(max(abs(X_haar))==abs(X_haar));
 ndxMax = ndxMax(1)
 subplot(325); plot(0:N-1,A_haar(:,ndxMax),'-x'); xlabel('n'); ylabel('Best Haar basis');
 
+%% Book figure [dct_haar_impulse]: Signal $x[n]=\delta[n-11]$ analyzed by 32-point DCT and Haar
+%  transforms. The right column shows the transform coefficients (abscissa is $k$). The left column
+%  shows time-domain plots. Below the signal itself, one can visualize the ``best'' (the one
+%  corresponding to the coefficient with largest absolute value) basis functions for each transform.
 writeEPS('dct_haar_impulse','font12Only');

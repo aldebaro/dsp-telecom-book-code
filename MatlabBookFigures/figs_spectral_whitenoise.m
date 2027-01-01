@@ -17,6 +17,8 @@ subplot(212); pwelch(x); title('')
 ylabel('PSD (dB/rad)')
 writeEPS('psdsWhiteNoise');
 
+%% Book figure [arSpectrumMatched]: PSDs estimated from a realization $y[n]$ of an autoregressive
+%  process. The model adopted for the AR-based estimation matches the one used to generate $y[n]$.
 close all, clear all
 %% generate some H(z) - case 1 - AR model (IIR)
 snip_frequency_PSD_estimation
@@ -29,6 +31,8 @@ xlabel('f (Hz)'); ylabel('PSDs (dB/Hz)')
 writeEPS('arSpectrumMatched');
 
 %% generate some H(z) - case 2 - MA model (FIR)
+%% Book figure [arSpectrumUnmatched]: PSDs estimated from a realization $y[n]$ of a moving average
+%  process that does not match the model adopted for the AR-based estimation.
 clf, clear all
 f=[0 0.25 0.3 0.55 0.6 0.85 0.9 1]; %frequencies
 Amp=[1 1 0 0 1 1 0 0]; %amplitudes

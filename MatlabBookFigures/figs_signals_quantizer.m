@@ -1,4 +1,6 @@
 %% Non-uniform quantization of a mixture of Gaussians with Lloyd's algorithm
+%% Book figure [gaussian_mixture_quantization]: Results for the quantizer designed with the mixture
+%  of Eq. mixture_of_gaussians as input.
 clear all, clf
 N=100000; %number of random samples
 weight1=0.8; %weight from 0 to 1
@@ -38,6 +40,8 @@ xlabel('Input')
 ylabel('PDF likelihood')
 writeEPS('gaussian_mixture_quantization','font12Only');
 
+%% Book figure [gaussian_mixture_stairs]: Results for the quantizer designed with the mixture of Eq.
+%  mixture_of_gaussians as input.
 clf
 x=linspace(abcissa(1),abcissa(end),50000); 
 x_hat=ak_nonuniform_quantizer(x,codebook);
@@ -49,6 +53,8 @@ axis tight
 writeEPS('gaussian_mixture_stairs');
 
 %% Non-uniform quantization input-output for Gaussian
+%% Book figure [gauss_quantization]: Input/output mapping for the quantizer designed with a Gaussian
+%  input and outputs given by $\setM=\{-6.8, -4.2, -2.4, -0.8, 0.8, 2.4, 4.2, 6.8\}$.
 codebook=[-6.8, -4.2, -2.4, -0.8, 0.8, 2.4, 4.2, 6.8];
 x=linspace(-8,8,50000); 
 x_hat=ak_nonuniform_quantizer(x,codebook);
@@ -59,6 +65,8 @@ ylabel('Output')
 writeEPS('gauss_quantization');
 
 %% Non-uniform quantization input-output
+%% Book figure [nonuniform_quantization]: Input/output mapping for the non-uniform quantizer
+%  specified by $\setM = \{-4,-1,0,3 \}$.
 codebook=[-4,-1,0,3];
 x=linspace(-6,6,50000); 
 x_hat=ak_nonuniform_quantizer(x,codebook);
@@ -69,6 +77,9 @@ ylabel('Output')
 writeEPS('nonuniform_quantization');
 
 %% Non-uniform quantization with Lloyd's algorithm
+%% Book figure [gaussian_quantization]: Theoretical and estimated Gaussian probability density
+%  functions with thresholds represented by dashed lines and the output levels indicated with
+%  circles in the abscissa.
 clf
 N=1000000; %number of random samples
 b=3; %number of bits
@@ -99,6 +110,8 @@ ylabel('PDF likelihood')
 writeEPS('gaussian_quantization','font12Only');
 
 %% Float vs double precision
+%% Book figure [singleVsDoublePrecision]: Comparison of step sizes for IEEE 754 floating points with
+%  single and double precision in the range $[-8,8]$. Note as $\Delta(x)$ increases with $|x|$.
 clf
 N=300; delta_x_s=zeros(1,N); delta_x_d=zeros(1,N); x=linspace(-8,8,N); %define range
 for i=1:N, delta_x_s(i) = eps(single(x(i))); end %use loop to be compatible with Octave
@@ -112,6 +125,7 @@ grid
 writeEPS('singleVsDoublePrecision')
 
 %a 3-bits mid-tread quantizer
+%% Book figure [quantizerdelta1]: Input/output relation of a 3-bit quantizer with $\Delta=1$.
 close all
 figure1 = figure;
 maxX=5;
@@ -163,6 +177,7 @@ writeEPS('quantizerdelta1','font12Only');
 
 
 %another 3-bits mid-tread quantizer
+%% Book figure [quantizerdelta05]: Input/output relation of a 3-bit quantizer with $\Delta=0.5$.
 close all
 figure1 = figure;
 maxX=5;

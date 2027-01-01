@@ -67,6 +67,8 @@ if 0
 end
 
 %annotation(myfigure,'arrow',[0.5179 y(1)],[0.5133 y(2)],'LineWidth',3);
+%% Book figure [orthogonal_2d_vectors]: Rotation of a vector $\bx$ by an angle $\theta=\pi/2$
+%  radians using $\by=\bA\bx$ with $\bA$ given by Eq. mat_rotation.
 writeEPS('orthogonal_2d_vectors');
 
 %draw figure 3d with 3-d vectors

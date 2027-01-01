@@ -1,4 +1,7 @@
 % Create figure
+%% Book figure [ltidiagram]: Diagram of systems, emphasizing the linear and time-invariant (LTI)
+%  systems and the systems described by linear, constant-coefficient differential (or difference)
+%  equations (LCCDE).
 clf
 figure1 = figure(1);
 
@@ -37,6 +40,11 @@ annotation(figure1,'ellipse',[0.3075 0.4212 0.13016 0.13]);
 
 writeEPS('ltidiagram','none')
 
+%% Book figure [convolution_example]: Example of convolution between
+%  $x[n]=2\delta[n]-3\delta[n-1]+4\delta[n-2]$ and $h[n]=-2\delta[n]+\delta[n-1]+2\delta[n-2]$. The
+%  top-left and top-right plots are $x[n]$ and $y[n]$, respectively, and surround the $h[n]$ graph.
+%  The other plots are the three impulses of $x[n]$ (left) and the corresponding terms that compose
+%  $y[n]$ (right).
 clf
 close all
 %illustrate convolution
@@ -64,6 +72,8 @@ stem(nh+nx(2),x(2)*h); axis(myaxis);
 ylabel('-3h[n-1]')
 writeEPS('convolution_example')
 
+%% Book figure [continuous_discrete_conv]: Convolution of a pulse $p(t) = 4 \rect(5t-0.5)$ with
+%  itself, obtained with Listing snip_systems_continuous_discrete_conv.
 clf
 snip_systems_continuous_discrete_conv
 writeEPS('continuous_discrete_conv')

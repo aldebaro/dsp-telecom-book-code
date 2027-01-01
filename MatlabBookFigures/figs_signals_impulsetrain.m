@@ -1,3 +1,5 @@
+%% Book figure [discrete_cosine]: Example of a discrete-time cosine generated with Listing
+%  snip_signals_signal_generation.
 close all
 
 %generate example of signal
@@ -8,22 +10,31 @@ grid
 writeEPS('discrete_cosine');
 
 %generate plots of sinc
+%% Book figure [sinc_plot]: Graph of a continuous-time sinc function centered at $t=0.5$ s, obtained
+%  with Listing snip_signals_sinc.
 close all
 snip_signals_sinc
 grid; axis tight; xlabel('t (s)'); ylabel('x(t)')
 writeEPS('sinc_plot');
 
 %generate plots of rects
+%% Book figure [rect_plots]: Graphs of continuous and discrete-time signals obtained with the rect
+%  function in Listing snip_signals_rect.
 snip_signals_rect
 writeEPS('rect_plots');
 
 %signal with 3 rect functions
+%% Book figure [three_rects]: Graph of the signal described in Eq. three_rects.
 snip_signals_three_rects
 axis tight
 grid
 writeEPS('three_rects');
 
 %generate example of oversampled signal
+%% Book figure [oversampled_cosine]: Example of discrete-time cosines generated with sampling
+%  intervals of $125$ \mus (top) and 625 ns (bottom) to illustrate the better representation
+%  achieved by using a smaller sampling interval $\ts$, which corresponds to adopting a larger
+%  oversampling factor.
 snip_signals_oversampling
 subplot(211)
 ylabel('x(t)'), axis tight
@@ -33,12 +44,19 @@ ylabel('x_o(t)'), axis tight
 writeEPS('oversampled_cosine');
 
 %show reconstruction of a cosine
+%% Book figure [cosine_reconstruction_steps]: Sampling and sinc-based perfect reconstruction of a
+%  cosine as implemented in function ak_sinc_reconstruction.m.
 close all
 snip_signals_cosine_reconstruction
 figure(1)
 writeEPS('cosine_reconstruction_steps','font12Only');
+%% Book figure [cosine_reconstruction_parcels]: All individual parcels in dashed lines corresponding
+%  to each sinc and the summation as reconstructed signal (solid line) of Listing
+%  snip_signals_cosine_reconstruction.
 figure(2)
 writeEPS('cosine_reconstruction_parcels','font12Only');
+%% Book figure [sinc_reconstruction_steps]: Sampling and reconstruction of $x(t) = \sinc(t/0.2) -
+%  3\sinc((t-0.2)/0.2) + 3 \sinc((t-0.4)/0.2)$ using $\ts = 0.1$ s.
 close all
 
 %reconstruction of sincs
@@ -46,10 +64,14 @@ close all
 snip_signals_reconstruction_sinc
 figure(1)
 writeEPS('sinc_reconstruction_steps','font12Only');
+%% Book figure [sinc_reconstruction_parcels]: Sinc parcels used in the reconstruction of $x(t)$ of
+%  Fig. sinc_reconstruction_steps.
 figure(2)
 writeEPS('sinc_reconstruction_parcels','font12Only');
 
 %failed reconstruction of cosine
+%% Book figure [failed_cosine_reconstruction]: Example of failing to reconstruct the signal $x(t) =
+%  4\cos (2 \pi \times 2.5 t - 0.5 \pi)$ using $\fs = 2 f_{max} = 5$ Hz.
 close all
 snip_signals_failed_cosine_reconstruction
 figure(1)
@@ -66,14 +88,21 @@ axis(myaxis)
 writeEPS('failed_cosine_reconstruction','font12Only');
 
 %show failed reconstruction of rects
+%% Book figure [failed_reconstruction_steps]: Reconstruction of signal given by Eq. three_rects
+%  fails because the sampling theorem is not obeyed.
 close all
 snip_signals_reconstruction_failure
 figure(1)
 writeEPS('failed_reconstruction_steps','font12Only');
+%% Book figure [failed_reconstruction_parcels]: Sinc parcels used in the signal reconstructed as
+%  depicted in Fig. failed_reconstruction_steps.
 figure(2)
 writeEPS('failed_reconstruction_parcels','font12Only');
 
 %show a single sinc parcel when reconstructing a cosine
+%% Book figure [cosine_reconstruction_single_parcel]: Single sinc parcel from Fig.
+%  cosine_reconstruction_parcels corresponding to the sinc centered at $t=-0.8$ s as dashed line and
+%  the reconstructed signal as a solid line.
 close all
 snip_signals_cosine_reconstruction
 [x_reconstructed, x_parcels, t_oversampled, ...
@@ -92,6 +121,7 @@ hold off
 axis tight
 %ak_changeFigureSize(1.5, 1.5) %expand figure
 writeEPS('cosine_reconstruction_single_parcel','font12Only');
+%% Book figure [timereversal]: Representation of signals related by $y[n]=x[-n]$.
 close all
 
 %generate example of y[n]=x[-n]
@@ -105,6 +135,7 @@ xlabel('n');
 writeEPS('timereversal');
 
 %generate impulse train
+%% Book figure [impulsetrain]: An impulse train with unitary areas and $\ts = 125$ \mus.
 clf
 Ts=125e-6;
 N=6;
@@ -116,6 +147,8 @@ ak_add3dots
 writeEPS('impulsetrain');
 
 %some random signal
+%% Book figure [analogsignal]: Example of analog signal. Note the abscissa is continuous and the
+%  amplitude is not quantized, assuming an infinite number of possible values.
 clf
 randn('state',0);
 y=randn(1,50);
@@ -129,6 +162,10 @@ grid
 writeEPS('analogsignal');
 
 %digital version of the analog signal
+%% Book figure [digitalsignal]: Example of digital signal obtained by digitizing the analog signal
+%  in Fig. analogsignal. Note both the abscissa (dimensionless indices) and amplitude of the digital
+%  signal are discrete. In this case, the quantized amplitudes assume $M=10$ possible values from
+%  $\setM=\{-3,-2,\ldots,5,6\}$.
 n=0:length(y)-1;
 stem(n,round(y)) %use round to quantize with quantization step = 1
 grid
@@ -138,6 +175,10 @@ ak_add3dots
 writeEPS('digitalsignal','font12Only');
 
 %sampled signal
+%% Book figure [sampledanalog]: Example of a sampled signal obtained from Fig. analogsignal. Note
+%  that the abscissa is continuous, while the amplitudes of the impulses go to infinity.
+%  Conventionally, the impulse height is used to indicate the impulse area and the contour created
+%  by the arrowheads resembles the original analog signal.
 clf
 ak_impulseplot(y,t,[]);
 hold on
@@ -146,6 +187,8 @@ ak_add3dots
 writeEPS('sampledanalog','font12Only');
 
 %discrete-time signal
+%% Book figure [discrete_timesignal]: Example of discrete-time signal $x[n]$. Note the abscissa is
+%  discrete, but the amplitude (ordinate) is not quantized.
 clf
 stem(n,y) %do NOT use round
 grid
@@ -155,6 +198,8 @@ ak_add3dots
 writeEPS('discrete_timesignal','font12Only');
 
 %show an undersampled signal
+%% Book figure [undersampled]: Example of a sampled signal obtained with a sampling frequency
+%  smaller than required to accurately represent the original signal (shown in dotted lines).
 clf
 newt=t(1:4:end);
 newy=y(1:4:end);
@@ -169,6 +214,9 @@ writeEPS('undersampled');
 %
 
 %% Illustrate ZOH
+%% Book figure [zoh_reconstruction]: Example of ZOH reconstruction using the signals of Example
+%  sd_conversion with $\ts=0.2$ s. In this case, $x[n] = 0.5\delta[n] -2.8\delta[n-1] +
+%  1.3\delta[n-2]+ 3.5\delta[n-3] -1.7\delta[n-4] + 1.1\delta[n-5] + 4\delta[n-6]$.
 close all
 clf
 subplot(131)
@@ -202,6 +250,9 @@ writeEPS('zoh_reconstruction');
 
 
 %% Illustrate perfect sinc reconstruction
+%% Book figure [sinc_reconstruction]: Example of D/A of signal
+%  $x_q[n]=\delta[n]-3\delta[n-1]+3\delta[n-2]$ (with quantized amplitudes) with DT/S (in this case
+%  the discrete-time signal is digital) using $\ts=0.2$ s and reconstruction using sinc functions.
 close all
 clf
 max_n = 4; %n varies from -max_n to max_n
@@ -234,6 +285,9 @@ xlabel('Time (s)')
 writeEPS('sinc_reconstruction','font12Only');
 
 %% Show the parcels (each sinc) in sinc reconstruction
+%% Book figure [sum_sinc_reconstruction]: Identification of the individual scaled sinc functions
+%  (dashed lines) after DT/S with $\ts=0.2$ s and signal reconstruction of
+%  $x_q[n]=\delta[n]-3\delta[n-1]+3\delta[n-2]$ in Fig. sinc_reconstruction.
 clf
 ak_sinc_interpolation(xn,Ts,0,max_n*Ts);
 writeEPS('sum_sinc_reconstruction','font12Only');

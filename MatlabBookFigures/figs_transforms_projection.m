@@ -25,6 +25,11 @@ sum(error_yx.*x) %this inner product should be zero
 
 %first figure
 %create figure using the ak_drawvector function
+%% Book figure [projection_using_innerprod]: The perpendicular line for obtaining the projection
+%  $\bp_{xy}$ of a vector $\bx$ onto $\by$ in $\Re^2$. Note that $\theta = \cos^{-1}(\langle
+%  \bx,\by\rangle/(\lVert\bx\rVert \lVert\by\rVert)$ is the angle between $\bx$ and $\by$ and the
+%  inner product $\langle\bx,\by\rangle = \lVert\bp_{xy}\rVert \lVert\by\rVert =
+%  \lVert\bp_{yx}\rVert \lVert\bx\rVert$.
 close all
 axis([0 5 0 3.5])
 %set(gca,'DataAspectRatio',[1 1 1]) %relative magnitudes along each axis
@@ -51,6 +56,8 @@ writeEPS('projection_using_innerprod');
 
 %second figure, plot vectors
 %create figure using the ak_drawvector function
+%% Book figure [projection_vectors]: Projections of a vector $\bx$ and $\by$ onto each other. Note
+%  the errors are orthogonal to the directions of the respective projections.
 clf
 close all
 axis([0 5 0 3.5])

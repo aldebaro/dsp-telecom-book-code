@@ -7,6 +7,8 @@ function figs_systems_linearphase
 %   - compensatingFIRChannel
 %   - compensatingButterworthChannel
 
+%% Book figure [ex_linear_phase]: Effect of adding a linear phase $e^{-j 2\pi N_0 k/ N}$ ($N_0=4$
+%  and $N=50$) to the DTFS of $x[n]$ resulting in a delayed version $y[n]=x[n-4]$ .
 close all
 N=50; N1=15; %is the period and N1 the duty cicle
 N0=4; %system delay
@@ -32,6 +34,8 @@ max(abs(imag(yn))) %debugging purpose: check Hermitian symmetry
 writeEPS('ex_linear_phase','font12Only');
 
 %other case:
+%% Book figure [ex_nonlinear_phase]: Effect of adding the specified nonlinear phase (top) to the
+%  pulse in Fig. ex_linear_phase, which leads to a distorted signal (bottom).
 clf
 summedPhase = -2*[0 ones(1,N/2-1) 0 -ones(1,N/2-1)]; %in rad
 Yk=Xk.*exp(1j*summedPhase);
@@ -47,22 +51,30 @@ max(abs(imag(yn))) %debugging purpose: check Hermitian symmetry
 writeEPS('ex_nonlinear_phase','font12Only');
 
 % Group delay of linear-phase and non-linear-phase FIR filters
+%% Book figure [groupDelayLinearPhase]: Group delay and phase for a channel represented by a
+%  symmetric FIR with linear phase and constant group delay of 3 samples.
 clf
 h=[0.3 -0.4 0.5 0.8 0.5 -0.4 0.3];
 ak_plotGroupDelay(h,1)
 writeEPS('groupDelayLinearPhase');
 
+%% Book figure [groupDelayNonLinearPhase]: Group delay and phase for a channel represented by a non-
+%  symmetric FIR h=[0.3 -0.4 0.5 0.8 -0.2 0.1 0.5] with non-linear phase.
 clf
 h=[0.3 -0.4 0.5 0.8 -0.2 0.1 0.5];
 ak_plotGroupDelay(h,1)
 writeEPS('groupDelayNonLinearPhase');
 
 % ISI comparison: linear-phase FIR vs. non-linear-phase Butterworth IIR
+%% Book figure [compensatingFIRChannel]: Linear phase FIR channel obtained with h=fir1(10,0.8). The
+%  output signal was scaled to have the same power as the input.
 clf
 h=fir1(10,0.8);
 plotISIExample(h, 1);
 writeEPS('compensatingFIRChannel');
 
+%% Book figure [compensatingButterworthChannel]: IIR channel obtained with [B,A]=butter(5,0.8). The
+%  output signal was scaled to have the same power as the input.
 clf
 [B,A]=butter(5,0.8);
 plotISIExample(B, A);

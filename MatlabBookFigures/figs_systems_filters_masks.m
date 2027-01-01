@@ -1,3 +1,7 @@
+%% Book figure [freqs_of_interest]: Magnitude of the frequency response of a practical analog filter
+%  in linear scale ($|H(f)|$, top) and in dB ($20\log_{10}|H(f)|$), which should be compared to the
+%  ideal case of Fig. low_highpass_specs. Three frequencies are of interest: passband ($f_p=100$
+%  Hz), cutoff ($f_c=158.5$ Hz) and stopband ($f_r = 500$ Hz) frequencies.
 close all
 Wp=2*pi*100;
 Ws=2*pi*400;
@@ -30,6 +34,9 @@ writeEPS('freqs_of_interest');
 
 
 %plot frequency response, show H(f) for one pole in s=-2
+%% Book figure [freq_response_onepole]: Frequency response of $H(\aw) = \frac{1}{j \aw + 2}$
+%  represented in polar form: magnitude (top) and phase (bottom). The data tips indicate the values
+%  for $\aw= \pm 4$ rad/s.
 B=1;
 A=[1 2];
 fmax=3; %maximum frequency of w (in Hz)
@@ -48,6 +55,9 @@ xlabel('frequency (rad/s)');
 makedatatip(hphasePlot,[ndxW1 ndxW2])
 writeEPS('freq_response_onepole');
 
+%% Book figure [freq_response_onepole_discrete]: Frequency response of $H(e^{j\dw}) = \frac{1}{1 -
+%  0.7e^{-j\dw}}$ represented in polar form: magnitude (top) and phase (bottom). The data tips
+%  indicate the values for $\dw=\pi/2$ rad.
 clf
 %plot frequency response, show H(f) for one pole in s=-2
 B=1;
@@ -73,10 +83,16 @@ grid
 ak_add3dots
 writeEPS('freq_response_onepole_discrete');
 
+%% Book figure [freqz_onepole_discrete]: Version of Fig. freq_response_onepole_discrete obtained
+%  with the command freqz(1,[1 -0.7]).
 clf
 freqz(B,A);
 writeEPS('freqz_onepole_discrete');
 
+%% Book figure [freq_response_butter6ord]: Poles (left) and magnitude $|H(\aw)|$ (right) for the
+%  sixth-order Butterworth filter of Listing showQfactors. The top plots are obtained with the pair
+%  of poles with the smallest $Q$, the middle plots with four poles and the bottom plots with all
+%  six poles.
 clf
 %plots the contribution of each pole to H(f)
 N=6;
@@ -103,6 +119,9 @@ ylabel('|H(\omega)|')
 xlabel('\omega (rad/s)')
 writeEPS('freq_response_butter6ord');
 
+%% Book figure [freq_response_cheby16ord]: Similar to Fig. freq_response_butter6ord, but with a
+%  sixth-order Chebyshev Type 1 filter. Note the poles are closer to the $j \aw$ axis than for the
+%  Butterworth filter and there are ripples in the passband (one peak for each pole).
 clf
 %also plots the contribution of each pole to H(f)
 N=6;
@@ -126,6 +145,10 @@ xlabel('\omega (rad/s)')
 ylabel('|H(\omega)|')
 writeEPS('freq_response_cheby16ord');
 
+%% Book figure [freq_response_ellip6ord]: Zero-pole plot (top) and magnitude in dB (bottom) for the
+%  sixth-order elliptic filter of Listing showQfactors. This filter has zeros at $\aw = \pm
+%  104.6303$, $\pm 116.8868$, $\pm 242.7541$ rad/s, each one imposing a ``valley'' in the magnitude
+%  response, as the one indicated for $\aw = 104.6303$.
 close all
 figure1=figure(1)
 N=6;

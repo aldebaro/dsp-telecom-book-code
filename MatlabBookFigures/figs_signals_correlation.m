@@ -1,6 +1,9 @@
 %%%%%%%%%%%%%%%%%%%%%%%
 %Autocorrelation of cosine
 %%%%%%%%%%%%%%%%%%%%%%%
+%% Book figure [cosineAutocorrelation]: A sinusoid of period N=8 samples and its autocorrelation,
+%  which is also periodic every 8 lags. The cosine corresponding to $R_x[\ell]$ has amplitude
+%  $A^2/2=4^2/2=8$.
 close all; clear all
 numSamples = 48; %number of samples
 n=0:numSamples-1; %indices
@@ -12,6 +15,9 @@ subplot(212); stem(l,R); xlabel('Lag l'); ylabel('Autocorrelation R_x[l]');
 writeEPS('cosineAutocorrelation','font12Only');
 
 %Illustrate finite duration effects
+%% Book figure [autocorrelationFiniteDurationEffects]: The a) unbiased and b) raw (unscaled)
+%  autocorrelations for the sinusoid of Fig. cosineAutocorrelation with a new period of N=15
+%  samples.
 clf
 numSamples = 48; %number of samples
 n=0:numSamples-1; %indices
@@ -32,10 +38,14 @@ Fs=20; %sampling frequency in Hz
 x=A*sin(2*pi*f/Fs*n); %generate discrete-time sine
 randn('state', 0); %Set randn to its default initial state
 noise=sqrt(noisePower)*randn(size(x)); %generate noise
+%% Book figure [noisePlusSine]: Sinusoid of amplitude 4 V immersed in AWGN of power 25 W. The bottom
+%  graph is a zoom showing the first 100 samples.
 clf, subplot(211), plot(x+noise) %plot noise
 maxSample=100; %determine the zoom range
 subplot(212),stem(x(1:maxSample)+noise(1:maxSample)) %zoom
 writeEPS('noisePlusSine','font12Only');
+%% Book figure [xcorrNoisePlusSine]: Bottom graph: autocorrelation of the sine plus noise in Fig.
+%  noisePlusSine, top: autocorrelation of the sine and middle: autocorrelation of the noise.
 maxLags = 20; %maximum lag for xcorr calculation
 [Rx,lags]=xcorr(x,maxLags,'unbiased'); %signal only
 [Rz,lags]=xcorr(noise,maxLags,'unbiased'); %noise only
@@ -53,6 +63,7 @@ writeEPS('xcorrNoisePlusSine','font12Only');
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %sunspot figure
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Book figure [sunspotautocorrelation]: Autocorrelation of the sunspot data.
 clf
 load sunspot.dat; %the data file
 year=sunspot(:,1); %first column
@@ -93,6 +104,8 @@ writeEPS('sunspotautocorrelation');
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %F0 estimation
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Book figure [sinusoidautocorrelation]: Autocorrelation of a cosine of 300 Hz. The autocorrelation
+%  is also periodic. The period in terms of lags is 1/300 s.
 clf
 Fs=44100; %sampling frequency
 Ts=1/Fs; %sampling interval
@@ -140,6 +153,10 @@ writeEPS('sinusoidautocorrelation');
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %delay estimation via crosscorrelation
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Book figure [delayestimation]: First graph shows signals $x(t)$ and $y(t) = x(t-0.25) + \nu(t)$
+%  (contaminated by AWGN at an SNR of 10 dB). The signal $y(t)$ can be identified by a smaller
+%  amplitude in the beginning, where its samples are due to noise only. The second graph shows their
+%  cross-correlation $R_{XY}(\tau)$ indicating the delay of $-0.25$ s.
 clf
 Fs=8000; %sampling frequency
 Ts=1/Fs; %sampling interval

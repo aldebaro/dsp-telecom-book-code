@@ -2,24 +2,36 @@ f0=50; %50 Hz
 T0=1/f0;
 t=linspace(0,3*T0,1000);
 
+%% Book figure [complexexponential0]: Fourier series basis functions for analyzing signals with
+%  period $T_0 = 1/50$ seconds. Because the basis functions are complex-valued signals, the plots
+%  show their real (top) and imaginary (bottom) parts.
 b0=exp(0*t);
 subplot(211); plot(t,real(b0));
 subplot(212); plot(t,imag(b0));
 xlabel('t (seconds)')
 writeEPS('complexexponential0')
 
+%% Book figure [complexexponential1]: Fourier series basis functions for analyzing signals with
+%  period $T_0 = 1/50$ seconds. Because the basis functions are complex-valued signals, the plots
+%  show their real (top) and imaginary (bottom) parts.
 b1=exp(j*2*pi*f0*t);
 subplot(211); plot(t,real(b1));
 subplot(212); plot(t,imag(b1));
 xlabel('t (seconds)')
 writeEPS('complexexponential1')
 
+%% Book figure [complexexponential2]: Fourier series basis functions for analyzing signals with
+%  period $T_0 = 1/50$ seconds. Because the basis functions are complex-valued signals, the plots
+%  show their real (top) and imaginary (bottom) parts.
 b2=exp(j*2*pi*2*f0*t);
 subplot(211); plot(t,real(b2));
 subplot(212); plot(t,imag(b2));
 xlabel('t (seconds)')
 writeEPS('complexexponential2')
 
+%% Book figure [complexexponential3]: Fourier series basis functions for analyzing signals with
+%  period $T_0 = 1/50$ seconds. Because the basis functions are complex-valued signals, the plots
+%  show their real (top) and imaginary (bottom) parts.
 b3=exp(-j*2*pi*2*f0*t);
 subplot(211); plot(t,real(b3));
 subplot(212); plot(t,imag(b3));
@@ -27,6 +39,9 @@ xlabel('t (seconds)')
 writeEPS('complexexponential3')
 
 %DTFS explanation
+%% Book figure [dtfs_example]: DTFS / DFT of $x[n] = 10 \cos (\frac{\pi}{6} n + \pi/3)$ calculated
+%  with $N=12$. The plot on top is the magnitude obtained with abs(X) and the bottom is the phase
+%  obtained with angle(X) (note some random phases when the magnitude is close to zero).
 N=12; %period in samples
 Ah=ak_fftmtx(N,2); %DFT matrix with normalization as in DTFS
 n=0:N-1; %abscissa
@@ -42,6 +57,10 @@ text(11,-2,'-\pi/3')
 xlabel('k'); ylabel('Phase of X[k] (rad)')
 writeEPS('dtfs_example')
 
+%% Book figure [fftshift_example]: Alternative representation of the DTFS / DFT of $x[n] = 10 \cos
+%  (\frac{\pi}{6} n + \pi/3)$ using fftshift. Compare with Fig. dtfs_example and note that the
+%  current plots clearly indicates that when $x[n]$ is real, the magnitude and phase are even and
+%  odd functions, respectively.
 k=-N/2:N/2-1;
 X(abs(X)<1e-12)=0;
 X=fftshift(X);
@@ -54,6 +73,8 @@ text(-1,-1.5,'-\pi/3')
 xlabel('k'); ylabel('Phase of X[k] (rad)')
 writeEPS('fftshift_example')
 
+%% Book figure [complete_dtfs]: Complete representation of the DTFS / DFT of $x[n] = 10 \cos
+%  (\frac{\pi}{6} n + \pi/3)$ indicating the periodicity $X[k]=X[k+N]$.
 X = [X; X; X];
 k = -18:17;
 subplot(211); stem(k,abs(X)); ylabel('|X[k]| (V)')
@@ -65,6 +86,8 @@ writeEPS('complete_dtfs')
 %x(t)=4 + 10\cos(2 \pi 50 t + 2) + 4\sin(2 \pi 150 t - 1)$
 %coefficients are $c_0 = 4$, $c_1=5e^{j2}$, $c_3=2e^{-j(1+\pi/2)}$,
 %$c_{-1}=5e^{-j2}$, $c_{-3}=2e^{j(1+\pi/2)}$. 
+%% Book figure [simplespectrum]: Spectrum of $x(t)=4 + 10\cos(2 \pi 50 t + 2) + 4\sin(2 \pi 150 t -
+%  1)$.
 clf
 c0=4;
 c1=5*exp(j*2);
@@ -79,6 +102,8 @@ ak_add3dots
 xlabel('k')
 writeEPS('simplespectrum')
 
+%% Book figure [unilateralsimplespectrum]: Unilateral spectrum of (real) signal $x(t)=4 + 10\cos(2
+%  \pi 50 t + 2) + 4\sin(2 \pi 150 t - 1)$.
 clf
 c0=4;
 c1=2*5*exp(j*2);
@@ -94,6 +119,11 @@ xlabel('k')
 writeEPS('unilateralsimplespectrum')
 
 %conversion continuous => discrete 
+%% Book figure [continuousdiscretespectra]: Spectrum $X(f)$ (top) and $X(e^{j\dw})$ when $\fs=60$
+%  Hz. The two indicated points are related by $\aw=\dw \fs$ and the frequency $f=6.238$ Hz is
+%  mapped into $\dw = 0.6532$ rad. Notice three of the infinite number of replicas of $X(f)$
+%  centered at $\dw \in \{-2\pi, 0, 2\pi\}$. In this case there was no aliasing because the sampling
+%  theorem was obeyed.
 clf
 %spectrum in continuous-time 
 x1=[zeros(1,40) 3 3 (3:10) 10];
@@ -122,6 +152,8 @@ writeEPS('continuousdiscretespectra')
 
 %calculating the DTFT via DFT
 clear all
+%% Book figure [dtft_via_dft]: DTFT of an aperiodic pulse with $N_1=5$ non-zero samples and DTFT
+%  estimates obtained via a DFT of $N=20$ points.
 clf
 N=20; %DFT size
 N1=5; %num. non-zero samples in the (aperiodic) pulse
@@ -165,6 +197,7 @@ xlabel('n');
 ak_add3dots
 writeEPS('pulse_and_repetition','font12Only');
 
+%% Book figure [N256dtft_via_dft]: A version of Fig. dtft_via_dft using a DFT of $N=256$ points.
 clf
 M=5; %num. non-zero samples in a period
 x=[ones(1,M) zeros(1,32-M)]; %signal x[n]
@@ -178,10 +211,13 @@ ylabel('phase (rad)');
 xlabel('k');
 writeEPS('N256dtft_via_dft','font12Only');
 
+%% Book figure [dtft_via_freqz]: A version of Fig. dtft_via_dft using freqz with 512 points
+%  representing only the positive part of the spectrum.
 clf
 freqz(x)
 writeEPS('dtft_via_freqz');
 
+%% Book figure [replicate_freqz]: Reproducing the graphs generated by freqz in Fig. dtft_via_freqz.
 clf
 N=512;
 Xk_fft = fft(x,2*N); %want only positive freqs.

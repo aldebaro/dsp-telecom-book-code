@@ -1,3 +1,5 @@
+%% Book figure [sumOfCosinesPeriodogramMSS]: Periodogram and MS spectrum for a sum of sinusoids.
+%  Both are in dB scale.
 clear all, close all
 snip_frequency_not_bin_cent_cos
 subplot(211), makedatatip(h,round([k1;k2]+1))
@@ -10,6 +12,8 @@ xlabel('\Omega (rad)'), ylabel('S[k]')
 axis([0 pi -40 40])
 writeEPS('sumOfCosinesPeriodogramMSS')
 
+%% Book figure [cosinePeriodograms]: Discrete-time PSD of $x[n]=10\cos((2\pi/8) n)$ in linear scale
+%  estimated with periodograms.
 clear all, close all
 snip_frequency_periodogram %generate the signals
 writeEPS('cosinePeriodograms','font12Only')
@@ -22,15 +26,21 @@ snip_frequency_normalized_periodogram %execute script
 %df = Fs/N; %FFT bin width
 %[P,f]=periodogram(x,rectWindow,N,Fs); %periodogram 
 %Power=sum(P)*df %calculate again, to compare with Power
+%% Book figure [cosinePeriodogramFs8000]: Periodogram of $x[n]=10\cos((2\pi/64) n)$ in dBW/Hz
+%  estimated by periodogram.m with a $1024$-point FFT and assuming $\fs=8$ kHz.
 clf, %redo figure
 h=plot(f/1000,10*log10(P)); grid, makedatatip(h,17) %linear scale
 xlabel('Frequency (kHz)'), ylabel('S(f) (dBW/Hz)'), %graph in Hz
 writeEPS('cosinePeriodogramFs8000','font12Only')
 
+%% Book figure [twocosinesPeriodogram]: Periodogram of two bin-centered sinusoids at 250 and 500 Hz,
+%  calculated via MATLAB and its definition.
 clear all, close all
 snip_frequency_cosines_psd
 writeEPS('twocosinesPeriodogram','font12Only')
 
+%% Book figure [hamming_periodogram]: Periodograms of two bin-centered sinusoids at 250 and 500 Hz,
+%  calculated with the rectangular and Hamming windows.
 clear all, close all
 N=128; n=(0:N-1)'; %number of samples and column vector
 Fs=2000; %bandwidth in Hertz, equivalent to sampling frequency
@@ -54,6 +64,8 @@ plot([f2 f1], [10*log10(0.5/df) 10*log10(50/df)], 'kd', 'MarkerFaceColor', 'k', 
 legend('Rectangular','Hamming','True values')
 writeEPS('hamming_periodogram','font12Only')
 
+%% Book figure [hamming_nonbincenter]: Periodograms of two non-bin-centered sinusoids at f1=507.8125
+%  and f2=257.8125 Hz calculated with the rectangular and Hamming windows.
 clear all, close all
 N=128; n=(0:N-1)'; %number of samples and column vector
 Fs=2000; %bandwidth in Hertz, equivalent to sampling frequency
@@ -78,6 +90,9 @@ plot([f2 f1], [10*log10(0.5/df) 10*log10(50/df)], 'kd', 'MarkerFaceColor', 'k', 
 legend('Rectangular','Hamming','True values')
 writeEPS('hamming_nonbincenter','font12Only')
 
+%% Book figure [cosineOnAWGN]: Periodograms of a cosine contaminated by AWGN at an SNR of $-3$ dB
+%  with an FFT of $N=1024$ points (top plot) and 16384 (bottom). In this case the SNR cannot be
+%  inferred directly from the noise level.
 clear all, close all
 randn('state',0); % reset seed for randn generator
 N=1024; A=4; %# of samples and cosine amplitude of A Volts
@@ -118,6 +133,9 @@ title('16384-points FFT')
 writeEPS('cosineOnAWGN','font12Only')
 
 %% Spectrum of sum of cosines
+%% Book figure [simplefreqcomponents]: Spectrum magnitude in volts (top) and phase in radians
+%  (bottom) of the signal composed of two cosines, as indicated in Eq. simple_signal. The magnitude
+%  of the component at 3500 Hz is relatively small and does not show up.
 clf
 Fs=8000; %sampling frequency (Hz)
 Ts=1/Fs; %sampling interval (seconds)
@@ -133,6 +151,8 @@ ak_spectrum(x, Fs);
 writeEPS('simplefreqcomponents','font12Only')
 
 %% Spectrum now using dBm
+%% Book figure [simplefreqcomponentsdBm]: Power spectrum in dBm (top) and phase in radians (bottom)
+%  of the signal composed of two cosines, as indicated in Eq. simple_signal.
 clf
 [X, f] = ak_spectrum(x, Fs);
 mag = abs(X);
@@ -149,6 +169,8 @@ xlabel('Frequency (Hz)');
 writeEPS('simplefreqcomponentsdBm','font12Only')
 
 %% PSD and spectrogram
+%% Book figure [newCosinesSpectrogram]: PSD (top) and spectrogram (bottom) of the signal composed of
+%  two cosines, as indicated in Eq. simple_signal.
 subplot(211), ak_psd(x, Fs, 'onesided'); %PSD for real-valued signals
 xlabel('Frequency (Hz)'); ylabel('PSD (dBm / Hz)')
 axis([0 Fs/2 -20 100])
@@ -156,11 +178,15 @@ subplot(212), ak_specgram(x, Fs), colorbar %spectrogram
 writeEPS('newCosinesSpectrogram','font12Only')
 
 %% Different components each half of the signal
+%% Book figure [cosinesSpectrum]: Power spectrum (dBm) and phase spectrum (rad) of a signal formed
+%  by concatenating two cosine waveforms with different frequencies, amplitudes, and phases.
 clf
 snip_frequency_cosine_spectogram
 writeEPS('cosinesSpectrum','font12Only')
 
 %% PSD and spectrogram
+%% Book figure [cosinesSpectrogram]: PSD (top) and spectrogram (bottom) of a signal formed by
+%  concatenating two cosine waveforms with different frequencies, amplitudes, and phases.
 subplot(211), ak_psd(z, Fs, 'onesided'); %PSD for real-valued signals
 xlabel('Frequency (Hz)'); ylabel('PSD (dBm / Hz)')
 axis([0 Fs/2 -20 100])

@@ -1,5 +1,7 @@
 %% Create figure
 figure1 = figure(1);
+%% Book figure [signals]: Signal classification including sampled signals (the quantized sampled
+%  signal $x_{s,q}(t)$ is discussed in Section sec:addaprocesses).
 clf
  
 %% Create ellipse

@@ -80,6 +80,9 @@ for i=1:length(phoneNumber)
     dtmfSignal(firstSample:lastSample)=tones(:,phoneNumber(i));
 end
 
+%% Book figure [dtmf_spectrogram]: All twelve DTMF symbols, each formed by the sum of one low-
+%  frequency component (697, 770, 852, or 941 Hz) and one high-frequency component (1209, 1336, or
+%  1477 Hz).
 clf
 filterBWInHz=40; %equivalent FFT bandwidth in Hz
 samplingFrequency=8000; %sampling frequenci in Hz
@@ -109,6 +112,7 @@ for i=1:length(phoneNumber)
     lastSample = firstSample+N-1;
     dtmfSignal(firstSample:lastSample)=tones(:,phoneNumber(i));
 end
+%% Book figure [dtmf_spectrogram_exercise]: Eight DTMF symbols, each one with a 100 ms duration.
 clf
 ak_specgram(dtmfSignal,samplingFrequency,filterBWInHz,windowShiftInms,thresholdIndB)
 set(gca,'ytick',[lfg,hfg])

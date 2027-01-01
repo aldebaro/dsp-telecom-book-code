@@ -1,3 +1,5 @@
+%% Book figure [downsampling_example]: Original spectrum $Z(e^{j\dw})$ (top) and the result
+%  $Y(e^{j\dw})$ (bottom) of downsampling it by $M=3$.
 close all
 %figure(1);
 

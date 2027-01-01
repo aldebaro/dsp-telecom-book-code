@@ -1,22 +1,32 @@
 function figs_transforms_dtfs_pulse
+%% Book figure [dtfs_pulse]: Three periods of each signal: pulse train $x[n]$ with $N=20$ and
+%  $N_1=10$ and amplitude assumed to be in volts (a), the magnitude (b) and phase (c) of its DTFS.
 close all
 
 N=20; N1=10; %is the period and N1 the duty cicle
 plotPulseDTFSWithPhase(N, N1);
 writeEPS('dtfs_pulse','font12Only');
 
+%% Book figure [dtfs_pulse_duty_1]: Behavior when $N_1$ of Fig. dtfs_pulse is decreased from $N_1=4$
+%  to 1.
 N=20; N1=1; %is the period and N1 the duty cicle
 plotPulseDTFS(N, N1);
 writeEPS('dtfs_pulse_duty_1','font12Only');
 
+%% Book figure [dtfs_pulse_duty_2]: Behavior when $N_1$ of Fig. dtfs_pulse is decreased from $N_1=4$
+%  to 1.
 N=20; N1=2; %is the period and N1 the duty cicle
 plotPulseDTFS(N, N1);
 writeEPS('dtfs_pulse_duty_2','font12Only');
 
+%% Book figure [dtfs_pulse_duty_3]: Behavior when $N_1$ of Fig. dtfs_pulse is decreased from $N_1=4$
+%  to 1.
 N=20; N1=3; %is the period and N1 the duty cicle
 plotPulseDTFS(N, N1);
 writeEPS('dtfs_pulse_duty_3','font12Only');
 
+%% Book figure [dtfs_pulse_duty_4]: Behavior when $N_1$ of Fig. dtfs_pulse is decreased from $N_1=4$
+%  to 1.
 N=20; N1=4; %is the period and N1 the duty cicle
 plotPulseDTFS(N, N1);
 writeEPS('dtfs_pulse_duty_4','font12Only');

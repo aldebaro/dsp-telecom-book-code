@@ -1,3 +1,8 @@
+%% Book figure [qfactor_resonator]: Magnitudes of frequency responses for two resonators with $H(s)$
+%  as in Eq. resonator. The top plot corresponds to poles $p=-300 \pm j4000$ with $Q\approx 6.6854$
+%  and $|H(\aw)|_{\aw=4000}=16.52$ dB. The bottom plot corresponds to $p=-3 \pm j4000$ with
+%  $Q\approx 666.67$ and $|H(\aw)|_{\aw=4000}=56.48$ dB. The two data tips indicate approximately
+%  3-dB frequencies.
 close all
 clf
 p1=-300+j*4000; p2=-300-j*4000; %define a pole and its complex conjugate

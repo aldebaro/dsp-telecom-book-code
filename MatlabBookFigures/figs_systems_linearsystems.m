@@ -1,5 +1,7 @@
 %generate a 3-d representation of the system H(z)=3 - 2z^(-1).
 clear all
+%% Book figure [linear_systems]: A 3-d representation of the system $H(z)=3 - 2z^{-1}$. When
+%  $x[n]=x[n-1]=0$, then $y[n]=3x[n]-2x[n-1]=0$, as required for all linear systems.
 close all
 clf
 randn('state',0) %set seed

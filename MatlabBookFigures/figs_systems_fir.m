@@ -1,3 +1,5 @@
+%% Book figure [fir_first_band_important]: Frequency response of filters obtained with firls. In
+%  (a), the first passband had a larger weight than the second, while in (b) it was the opposite.
 clf
 f=[0 0.25 0.3 0.55 0.6 0.85 0.9 1]; %frequencies
 A=[1 1 0 0 1 1 0 0]; %amplitudes
@@ -14,6 +16,8 @@ plot([f(5),f(6)],[0,0],'--','Color',s3.color,'LineWidth',2.4,'Tag','AK_STYLED')
 axis([0 1 -30 10])
 writeEPS('fir_first_band_important')
 
+%% Book figure [fir_second_band_important]: Frequency response of filters obtained with firls. In
+%  (a), the first passband had a larger weight than the second, while in (b) it was the opposite.
 clf
 weights=[1 1 1000 1];
 B=firls(M,f,A,weights);
@@ -27,6 +31,8 @@ axis([0 1 -30 10])
 writeEPS('fir_second_band_important')
 
 %Shows distinct symmetries
+%% Book figure [fir_symmetries]: Impulse and frequency responses for the four types of symmetric FIR
+%  filters exemplified in Listing snip_systems_FIR_types.
 close all
 snip_systems_FIR_types
 subplot(421);

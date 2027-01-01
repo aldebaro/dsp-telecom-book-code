@@ -2,6 +2,10 @@
 
 %Low pass, multiple feedback, Butterworth, second order, %passband frequency at 1 kHz, attenuation of 1 dB.
 %Two resistors of 12 KOhm, 1 of 5.6KOhm, 1 C de 10 nF e outro %de 39 nF, with one ampop.
+%% Book figure [comparing_filters]: Comparison of two analog filters with their digital counterpart
+%  of Eq. butter_digital. The ``ideal'' analog curve corresponds to Eq. butter_analog, while the
+%  ``10% tolerance'' curve illustrates the effect of standard commercial component tolerances on a
+%  realization of the topology in Fig. analog_filter.
 clf
 
 Frequency_Hz=[

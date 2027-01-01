@@ -1,4 +1,6 @@
 %8-th order bandpass filter
+%% Book figure [quantized_filter1_zp]: Zeros and poles for the original and quantized filters
+%  discussed in Fig. quantized_filter1.
 clf
 Apass=5; %maximum ripple at passband
 Astop=40; %minimum attenuation at stopband
@@ -36,6 +38,8 @@ plot(real(zerosBq),imag(zerosBq),'s','Color',s3.color,'MarkerSize',8,'LineWidth'
 plot(real(polesBq),imag(polesBq),'*','Color',s3.color,'MarkerSize',10,'LineWidth',1.5,'Tag','AK_STYLED');
 writeEPS('quantized_filter1_zp');
 
+%% Book figure [quantized_filter1]: The original magnitude response of the eighth-order filter and
+%  its 16-bit-per-coefficient Q7.8 quantized version ($b_i=7$ and $b_f=8$).
 clf
 [Hq,w]=freqz(Bq,Aq);
 [H,w]=freqz(B,A);
@@ -49,6 +53,8 @@ axis tight
 writeEPS('quantized_filter1');
 
 %second case, more bits
+%% Book figure [quantized_filter2]: Magnitude of quantized filter with Q10.15 using 26 bits
+%  ($b_i=10$ and $b_f=15$) and the original filter of order 8 in Fig. quantized_filter1.
 clf
 if 0
     is=10; % number of bits for integer part
@@ -88,6 +94,8 @@ end
 Bq=[  3.50952148e-003 -1.31225586e-002 1.76086426e-002 -1.65100098e-002 2.35595703e-002 -2.07824707e-002 2.56347656e-003 -3.05175781e-005 -2.59399414e-003 2.07519531e-002 -2.35900879e-002 1.64794922e-002 -1.76391602e-002 1.30920410e-002 -3.54003906e-003];
 Aq=[  1.00000000e+000 -8.42071533e+000 3.52041016e+001 -9.73892517e+001 1.99647552e+002 -3.20799896e+002 4.16225616e+002 -4.42569916e+002 3.87353180e+002 -2.77711517e+002 1.60621155e+002 -7.27270508e+001 2.43822937e+001 -5.41464233e+000 5.99670410e-001];
 
+%% Book figure [quantized_filter3]: Magnitude responses for original filter of order 14 and its
+%  quantized version with $b=26$ bits ($b_i=10$ and $b_f=15$).
 clf
 [Hq,w]=freqz(Bq,Aq);
 [H,w]=freqz(B,A);
@@ -100,6 +108,9 @@ legend('Original','Quantized');
 axis tight
 writeEPS('quantized_filter3');
 
+%% Book figure [quantized_filter3_zp]: Zeros and poles for the corresponding filter in Fig.
+%  quantized_filter3. Note the occurrence of poles outside the unit circle, which make the quantized
+%  filter unstable.
 clf
 zplane(B,A);
 hold on

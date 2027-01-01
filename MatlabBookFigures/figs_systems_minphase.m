@@ -1,3 +1,5 @@
+%% Book figure [minphase_example]: Frequency responses of $H_{non}(z)$ and its minimum-phase
+%  counterpart $H_{min}(z)$.
 snip_systems_minphase
 axis tight
 xlabel('Normalized Frequency (\times \pi rad/sample)');
@@ -8,6 +10,8 @@ myaxis = axis; myaxis(2)=1; axis(myaxis);
 writeEPS('minphase_example')
 
 %group delay
+%% Book figure [minphase_groupdelay]: Group delay for the non-minimum and minimum phase systems of
+%  Fig. minphase_example.
 clf
 [D,w]=grpdelay(B,A); %group delay for original H(z)
 [Dmin,w]=grpdelay(Bmin,A); w=w/pi; %for minimum phase H(z)

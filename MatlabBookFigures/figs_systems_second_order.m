@@ -10,6 +10,8 @@ for i=1:length(zeta)
     Hs2(i,:) = (2*zeta(i)*wn*s+wn^2)./(s.^2+2*zeta(i)*wn*s+wn^2); %another 2nd order
 end
 %% Plots
+%% Book figure [secondOrderSys]: Magnitude of the frequency response for the SOS expressed by Eq.
+%  secondOrder1 and Eq. secondOrder4.
 clf
 subplot(121)
 h = semilogx(w/wn,20*log10(abs(Hs1)));

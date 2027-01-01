@@ -12,6 +12,12 @@ maxHfMagnitude = max(HfdB);
 thresholdPlot = 160; %dB
 minHfMagnitude = max(maxHfMagnitude-thresholdPlot,min(HfdB));
 %% Plot
+%% Book figure [digi_comm_enbw]: Double-sided DTFT magnitude in dB of a fourth-order Butterworth
+%  filter with cutoff frequency of 50 Hz and the equivalent ideal filter. The plot title reports the
+%  double-sided ENBW returned by Matlab's enbw ($102.4$ Hz, twice the one-sided ENBW of $51.2$ Hz in
+%  Eq. enbw); note that the dashed reference lines in Listing figs_digicomm_enbw are drawn at $\pm
+%  102.4$ Hz using that double-sided value, whereas the ideal lowpass rectangle of equal noise power
+%  spans $[-ENBW, +ENBW] = [-51.2, +51.2]$ Hz.
 clf
 s1 = ak_plotStyle(1);
 s3 = ak_plotStyle(3);

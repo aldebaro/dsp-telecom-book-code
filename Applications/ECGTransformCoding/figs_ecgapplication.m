@@ -4,6 +4,7 @@
 %run changes the current directory to be the one in which the script
 %file resides, executes the script, and sets the current directory back
 %to what it was.
+%% Book figure [ecg_signal]: A segment of one channel of the original ECG data.
 clf
 PATH='./ecg_data'; %directory of interest (where the files are)
 FILENAME='12531_04'; %file name
@@ -18,6 +19,9 @@ sfreq,bitres,gain,zerovalue
 delta = (1/gain(1)) * (10^-3) %quantization step in Volts
 
 
+%% Book figure [ecg_reconstructedsignal]: Original and reconstructed ECG signals with DCT of $N=32$
+%  points and discarding 26 (high-frequency) coefficients. Therefore, the error is predominant in
+%  high-frequency regions as indicated in the plot.
 clf
 x=M(1:250,1);
 N=32;
@@ -41,6 +45,9 @@ xlabel('Time (s)'); ylabel('Voltage (mV)');
 writeEPS('ecg_reconstructedsignal','font12Only');
 
 %rate distortion
+%% Book figure [ecg_ratedistortion]: Performance of five DCT-based ECG coding schemes. The number of
+%  points is varied $N \in \{4,8,32,64,128\}$ and $K=1,2,\ldots,N-1$. The larger $N$, the better the
+%  coding performance but the higher the computational cost.
 clf
 [h1,signalPower]=ak_testBlockCodingRateDistortionCurve(4);
 hold on

@@ -1,4 +1,7 @@
 function figs_signals_correlationcoeff
+%% Book figure [examplecorrelations]: Scatter plot of customer age versus purchased units for three
+%  products. These two variables present positive correlation for product B, negative for C and are
+%  uncorrelated for product A.
 clf
 randn('seed',1);
 subplot(311)

@@ -1,6 +1,9 @@
 function figs_transforms_dft
 
 %using orthonormal DFT
+%% Book figure [dftexamples]: Five cosine signals $x_i[n]=10 \cos(\dw_i n)$ with frequencies $\dw_i
+%  = 0$, $2 \pi / 32$, $4 \pi /32$, $\pi$, $31 \pi /16$ for $i=0,1,2,16,31$, and the real part of
+%  their DTFS using $N=32$ points.
 clf
 N=32;
 [Ah,A]=ak_fftmtx(N,2); %DTFS as in fft/N
@@ -65,6 +68,8 @@ if 0
 end
 
 %more complex example
+%% Book figure [dftexamples3]: Analysis with DFT of 32 points of $x[n]$ composed by three sinusoids
+%  and a DC level. From top to bottom: $x[n]$, real, imaginary, magnitude and phase of $X[k]$.
 clf
 clear all
 N=32; %number of DFT-points
@@ -87,6 +92,8 @@ set(gcf, 'Position',x);
 writeEPS('dftexamples3','font12Only')
 
 %non-periodic signal example
+%% Book figure [dftexamples4]: Spectrum of a signal $x[n]=4 \cos((2\pi/6)n)$ with period of 6
+%  samples obtained with a 16-point DFT, which created spurious components.
 close all
 clf
 N=16;
@@ -101,6 +108,9 @@ xlabel('k')
 writeEPS('dftexamples4','font12Only')
 
 %leakage
+%% Book figure [leakage]: Explicitly repeating the block of $N$ cosine samples from Fig.
+%  dftexamples4 to indicate that spurious components are a manifest of the lack of a perfect cosine
+%  in time-domain.
 clf
 h1 = stem(n,x7); hold on
 h2 = stem(n+N,x7);
@@ -110,6 +120,9 @@ xlabel('n'); ylabel('x[n]')
 writeEPS('leakage','font12Only')
 
 %DFT cost
+%% Book figure [dftfftcost]: Computational cost of the DFT calculated via matrix multiplication
+%  versus an FFT algorithm. Note that $N=4096$ is used in standards such as VDSL2, for example, and
+%  it is clearly unreasonable to use matrix multiplication.
 clf
 N=2:200:2^13;
 dftCost = N.^2;
@@ -129,26 +142,40 @@ writeEPS('dftfftcost');
 if 0 %I am disabling function calls below because rsmak is in
     %Matlab's splines toolbox and not in Octave. Will not use it
 
+    % Book figure [circledivided3]: The angles corresponding to powers $W_N^k$ on the unit circle,
+    %  for $N=3,4,5,6$.
     showUnityCircle(3, -1)
     writeEPS('circledivided3');
 
+    % Book figure [circledivided4]: The angles corresponding to powers $W_N^k$ on the unit circle,
+    %  for $N=3,4,5,6$.
     showUnityCircle(4, -1)
     writeEPS('circledivided4');
 
+    % Book figure [circledivided5]: The angles corresponding to powers $W_N^k$ on the unit circle,
+    %  for $N=3,4,5,6$.
     showUnityCircle(5, -1)
     writeEPS('circledivided5');
 
+    % Book figure [circledivided6]: The angles corresponding to powers $W_N^k$ on the unit circle,
+    %  for $N=3,4,5,6$.
     showUnityCircle(6, -1)
     writeEPS('circledivided6');
 end
 
 %% Show DFT angles (angular frequencies) walking counter clockwise
 % instead of following the twiddle factor convention (clockwise)
+%% Book figure [dftcirclecounter4]: Angles $\dw_k=0, \pi/2, \pi$ and $3\pi/2$ rad (or, equivalently,
+%  discrete-time angular frequencies) used by a DFT of $N=4$ points when $k$ varies from $k=0$ to 3,
+%  respectively.
 outputFolder = '../../latex/ak_dspbook/Figures/';
 N=4;
 showUnityCircle(N, 1) % instead of showUnityCircle(N, -1)
 writeEPS('dftcirclecounter4', 'wider', outputFolder);
 
+%% Book figure [dftcirclecounter5]: Angles $\dw_k=0, 2\pi/5, 4\pi/5, 6\pi/5$ and $8\pi/5$ rad (that
+%  in degrees corresponds to $\degree{0}$, $\degree{72}$, $\degree{144}$, $\degree{-144}$,
+%  $\degree{-72}$) used by a DFT of $N=5$ points when $k$ varies from $k=0$ to 4, respectively.
 N=5;
 showUnityCircle(N, 1) % instead of showUnityCircle(N, -1)
 writeEPS('dftcirclecounter5', 'wider', outputFolder);

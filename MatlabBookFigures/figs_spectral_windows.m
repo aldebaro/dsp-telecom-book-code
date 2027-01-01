@@ -2,6 +2,8 @@
 % Assume pwd is something like 
 % C:\ak_bootor\dsp-telecom-book-code\MatlabOctaveFunctions
 function figs_spectral_windows()
+%% Book figure [leakage_example]: Spectrum leakage when a cosine $x[n]=3 \cos(\dw_c n)$, with
+%  $\dw_c=1$ rad, is windowed with a rectangular window $w[n]$ of duration $N=14$ samples.
 outputFolder = '../../latex/ak_dspbook/Figures/';
 W0 = 1; % signal angular frequency in rad
 A = 3; % signal amplitude in V
@@ -41,6 +43,8 @@ whereToPlace='southeast'; ak_makedatatip(h,[-W0, Xw(W0_index)], whereToPlace)
 xlabel('\Omega (rad)'), ylabel('|X_w(e^{j\Omega})|')
 writeEPS('leakage_example','none',outputFolder)
 
+%% Book figure [leakage_example2]: Spectrum leakage when the cosine $x[n]=3 \cos(n)$ of Fig.
+%  leakage_example is now windowed with a rectangular window $w[n]$ of duration $N=50$ samples.
 N = 50; % window duration in samples
 M = 10000; % samples to represent infinite duration signal
 subplot(311)
@@ -77,6 +81,8 @@ whereToPlace='southeast'; ak_makedatatip(h,[-W0, Xw(W0_index)], whereToPlace)
 xlabel('\Omega (rad)'), ylabel('|X_w(e^{j\Omega})|')
 writeEPS('leakage_example2','none',outputFolder)
 
+%% Book figure [leakage_example3]: Spectrum leakage when the cosine $x[n]=3 \cos(n)$ of Fig.
+%  leakage_example is now windowed with a rectangular window $w[n]$ of duration $N=1000$ samples.
 N = 1000; % window duration in samples
 M = 10000; % samples to represent infinite duration signal
 subplot(311)
@@ -115,14 +121,22 @@ writeEPS('leakage_example3','none',outputFolder)
 
 %% Plots illustrating combined effect of leakage and picket-fence
 outputFolder = '../../latex/ak_dspbook/Figures/';
+%% Book figure [leak_picket_ex1]: Comparison of DTFT and DFT/FFT for bin-centered
+%  $x[n]=6\cos((\alpha 2 \pi /\nfft) n)$, with $\alpha=2$ and $\nfft=8$ using a rectangular window.
 clf
 snip_frequency_fftCosineExample(8,2)
 writeEPS('leak_picket_ex1','none',outputFolder)
 
+%% Book figure [leak_picket_ex2]: Version of Fig. leak_picket_ex1 for a (worst-case) not bin-
+%  centered $x[n]=6\cos((\alpha 2 \pi /\nfft) n)$, with $\alpha=2.5$ and $\nfft=8$ using a
+%  rectangular window.
 clf
 snip_frequency_fftCosineExample(8,2.5)
 writeEPS('leak_picket_ex2','none',outputFolder)
 
+%% Book figure [leak_picket_ex3]: Comparison of DTFT and DFT/FFT for a constant signal
+%  $x[n]=6\cos((\alpha 2 \pi /N) n) = A$, with $\alpha=0$ (centered at DC) and $N=8$, using a
+%  rectangular window.
 clf
 snip_frequency_fftCosineExample(8,0)
 writeEPS('leak_picket_ex3','none',outputFolder)
@@ -131,6 +145,9 @@ clf
 snip_frequency_fftCosineExample(32, 8.3)
 writeEPS('leak_picket_ex4','none',outputFolder)
 
+%% Book figure [leak_picket_ex5]: Top plots are obtained from the periodic but not bin-centered
+%  $x[n]=6\cos((\alpha 2 \pi /\nfft) n)$, with $\alpha=2.5$ and its DTFT and FFT with a rectangular
+%  window and $N=\nfft=10$. Bottom plots correspond to the non-periodic $x[n]$ with $\alpha=\pi$.
 clf
 subplot(221)
 N=10;
@@ -151,6 +168,8 @@ subplot(224)
 snip_frequency_fftCosineExample(N, alpha)
 writeEPS('leak_picket_ex5','none',outputFolder)
 
+%% Book figure [leak_picket_ex6]: Comparison of DTFT and DFT for $x[n]=6\cos((\alpha 2 \pi /N) n)$
+%  with $\alpha=50$ (left) and $\alpha=30.5$ (right), with $N=256$ using a rectangular window.
 clf
 subplot(121)
 N=256;
@@ -163,6 +182,8 @@ ylabel('')
 writeEPS('leak_picket_ex6','none',outputFolder)
 
 %% Windows
+%% Book figure [windowsTimeDomain]: Selected windows $w[n]$ of duration $N=32$ samples in time-
+%  domain.
 clf
 numW = 5; %number of windows
 N=32;
@@ -188,6 +209,8 @@ axis([0,N-1,-0.2,1.2])
 writeEPS('windowsTimeDomain')
 
 % Frequency Analysis
+%% Book figure [windowsFreqDomain]: The DTFTs $W(e^{j \dw})$ of the windows in Fig.
+%  windowsTimeDomain.
 close all
 allSpectra = fft(allWin,N+Npad); %non-normalized
 allSpectraNormalized = zeros(size(allSpectra)); %normalized by the DC value
@@ -207,6 +230,8 @@ axis([-pi,pi,-100,40])
 ylabel('|W(e^{j \Omega})| (dB)');
 writeEPS('windowsFreqDomain')
 
+%% Book figure [windowsFreqDomainNormalized]: The DTFT of windows in Fig. windowsTimeDomain with
+%  their values normalized such that $|W(e^{j \dw})|=1$ for $\dw=0$ rad.
 h = plot(w,(20*log10(abs(allSpectraNormalized))));
 ak_styleCurves(h); grid on;
 xlabel('\Omega (radians)');
@@ -344,6 +369,8 @@ ylabel('Kaiser')
 axis([-pi pi -80 0]);
 %pause
 
+%% Book figure [windowsHarmonicAnalysis]: Comparison of spectra obtained with four windows in case
+%  both sinusoids are bin-centered (left plots) and not (right plots).
 subplot(428)
 x=x2.*kaiser(N,7.85)';
 factor=max(abs(fft(x)));
@@ -359,6 +386,8 @@ writeEPS('windowsHarmonicAnalysis','font12Only')
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Additional comparisons for the non bin-centered case
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Book figure [windowsRectangularNotCentered]: Individual spectra of the two sinusoids
+%  superimposed, obtained using the rectangular window.
 clf
 x2a=100*cos((2*pi*kstrong2/N)*n+pi/4);
 x2b=1*cos((2*pi*kweak/N)*n+pi/3);
@@ -374,6 +403,8 @@ ylabel('Normalized magnitude (dB)')
 axis([-pi pi -80 0]);
 writeEPS('windowsRectangularNotCentered')
 
+%% Book figure [windowsKaiserNotCentered]: Individual spectra of the two sinusoids superimposed
+%  obtained using the Kaiser window.
 clf
 x2a=100*cos((2*pi*kstrong2/N)*n+pi/4);
 x2b=1*cos((2*pi*kweak/N)*n+pi/3);
@@ -393,6 +424,9 @@ writeEPS('windowsKaiserNotCentered')
 
 %% Filter banks %%%%%%%%%%%%%%%
 % DFT as a filter bank. Using Rectangular window
+%% Book figure [dftFilterBankRectangular]: DFT filter bank with rectangular window of $\nfft=8$
+%  samples. The circles mark the DFT bin centers. The filter for $k=6$ (centered at $\dw = -\pi/2$
+%  rad) is emphasized.
 clf
 w=linspace(-pi,pi,256);
 N=8;
@@ -425,6 +459,8 @@ grid on;
 writeEPS('dftFilterBankRectangular','font12Only')
 
 % DFT as a filter bank. Using Kaiser window
+%% Book figure [dftFilterBankKaiser]: DFT filter bank with Kaiser window of $\nfft=8$ samples. The
+%  filter for $k=2$ (centered at $\dw = \pi/2$ rad) is emphasized.
 clf
 w=linspace(-pi,pi,256);
 N=8;
@@ -457,26 +493,41 @@ end
 grid on;
 writeEPS('dftFilterBankKaiser','font12Only')
 
+%% Book figure [scalloping_rect_centered]: Comparison of DTFT and DFT/FFT of a bin-centered signal
+%  $x[n]=6\cos((\alpha 2 \pi /\nfft) n)$, with $\alpha=8$ and $\nfft=32$, using a rectangular
+%  window.
 window_choice = 1; %choose one among 3 possible windows
 alpha=8; %specifies the cosine frequency
 plot_fft_with_impulses(window_choice, alpha)
 writeEPS('scalloping_rect_centered','font12Only')
 
+%% Book figure [scalloping_flattop_centered]: Comparison of DTFT and DFT/FFT of a bin-centered
+%  signal $x[n]=6\cos((\alpha 2 \pi /\nfft) n)$, with $\alpha=8$ and $\nfft=32$, using a flat-top
+%  window.
 window_choice = 3; %choose one among 3 possible windows
 alpha=8; %specifies the cosine frequency
 plot_fft_with_impulses(window_choice, alpha)
 writeEPS('scalloping_flattop_centered','font12Only')
 
+%% Book figure [scalloping_rect_noncentered]: Comparison of DTFT and DFT/FFT of a non-bin-centered
+%  signal $x[n]=6\cos((\alpha 2 \pi /\nfft) n)$, with $\alpha=8.5$ and $\nfft=32$, using a
+%  rectangular window.
 window_choice = 1; %choose one among 3 possible windows
 alpha=8.5; %specifies the cosine frequency
 plot_fft_with_impulses(window_choice, alpha)
 writeEPS('scalloping_rect_noncentered','font12Only')
 
+%% Book figure [scalloping_hann_noncentered]: Comparison of DTFT and DFT/FFT of a non-bin-centered
+%  signal $x[n]=6\cos((\alpha 2 \pi /\nfft) n)$, with $\alpha=8.5$ and $\nfft=32$, using a Hann
+%  window.
 window_choice = 2; %choose one among 3 possible windows
 alpha=8.5; %specifies the cosine frequency
 plot_fft_with_impulses(window_choice, alpha)
 writeEPS('scalloping_hann_noncentered','font12Only')
 
+%% Book figure [scalloping_flattop_noncentered]: Comparison of DTFT and DFT/FFT of a non-bin-
+%  centered signal $x[n]=6\cos((\alpha 2 \pi /\nfft) n)$, with $\alpha=8.5$ and $\nfft=32$, using a
+%  flat-top window.
 window_choice = 3; %choose one among 3 possible windows
 alpha=8.5; %specifies the cosine frequency
 plot_fft_with_impulses(window_choice, alpha)

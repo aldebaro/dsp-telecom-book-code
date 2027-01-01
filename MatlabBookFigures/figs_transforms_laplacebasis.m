@@ -1,4 +1,8 @@
 clear all
+%% Book figure [laplace_basis]: Real part of $e^{st} = e^{(\sigma + j 10 \pi)t}$ for $\sigma = 0.3$
+%  (left) and $\sigma = -0.3$ (right), equivalently the analysis kernel $e^{(-\sigma' + j 10 \pi)t}$
+%  with $\sigma' = -0.3$ and $\sigma' = 0.3$. The complex exponential $e^{j 10 \pi t}$ corresponds
+%  to a frequency of 5 Hz and the amplitude envelope is imposed by $e^{\sigma t}$.
 clf
 sigma = 0.3; w = 2*pi*5; %frequency of 5 Hz
 s=sigma+j*w; %define the complex variable s
