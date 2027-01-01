@@ -21,7 +21,7 @@ sumMagOverFreq=sum(abs(S)); %for each cycle, sum all magnitudes
 indMax=find(sumMagOverFreq == max(sumMagOverFreq),1);
 WEstimated=alphas(indMax)/2; %estimated frequency from cycle of peak
 periodEstimated=round(2*pi/WEstimated); %period in samples
-phaseEstimated=mean(angle(S(:,indMax)))/2;%half averaged peak's phase
+phaseEstimated=angle(sum(S(:,indMax)))/2; %average phasors, not angles
 phaseOffset=wrapToPi(Phc) - wrapToPi(phaseEstimated); %force [-pi,pi]
 disp(['Period:  Correct=' num2str(P) ', Estimated=' ...
     num2str(periodEstimated) ' (samples)'])
@@ -30,7 +30,9 @@ disp(['Cycle:  Correct=' num2str(Wc) ', Estimated=' ...
 disp(['Phase:  Correct=' num2str(Phc) ', Estimated=' ...
     num2str(phaseEstimated) '(rad). Error=' num2str(phaseOffset)])
 %% Plots graphs
-Wfrequencies = pi*spectralObject.f; %get all frequencies in rad
+Wfrequencies = 2*pi*spectralObject.f; %f is in cycles/sample
+Wfrequencies = fftshift(Wfrequencies); S = fftshift(S,1);
+Wfrequencies(Wfrequencies>=pi) = Wfrequencies(Wfrequencies>=pi)-2*pi;
 subplot(211), mesh(alphas,Wfrequencies,abs(S)); %plot magnitude
 xlabel('cycle \alpha'); ylabel('\Omega');zlabel('|S(\alpha,\Omega)|')
 phaseOfPeakCycle=zeros(size(S));

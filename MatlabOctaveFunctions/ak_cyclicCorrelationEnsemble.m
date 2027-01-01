@@ -1,48 +1,39 @@
-function [Cxx,alphas,lags] = ak_cyclicCorrelationEnsemble(X, ...
-    alphaFFTLength)
-%function [Cxx,alphas,lags] = ak_cyclicCorrelationEnsemble(X, ...
-%   alphaFFTLength)
-%Uses ensemble statistics. It does not assumes it is ergodic
-%in the autocorrelation.
-%Also called cyclic autocorrelation function (ACF)
-[numSamplesOverTime,numRealizations]=size(X);
-
-if nargin < 2
-    alphaFFTLength=numSamplesOverTime;
-elseif alphaFFTLength < numSamplesOverTime
-    disp(['Warning: alphaFFTLength < numSamplesOverTime. ' ...
-        'Truncating signal'])
-    numSamplesOverTime = alphaFFTLength; %calculate only samples that
-    %will be used
-elseif alphaFFTLength > numSamplesOverTime
-    disp(['Warning: alphaFFTLength > numSamplesOverTime. ' ...
-        ' Using zero-padding (output values will be scaled)'])
+function [Cxx,alphas,lags]=ak_cyclicCorrelationEnsemble(X,alphaFFTLength,maxLag)
+% function [Cxx,alphas,lags]=ak_cyclicCorrelationEnsemble(X, ...
+%   alphaFFTLength,maxLag)
+%Cyclic autocorrelation using ensemble averages (does not assume
+%ergodicity). Convention (Giannakis, conjugate correlation):
+%  R[n,l] = E{ x[n] x*[n+l] }
+%  Cxx(alpha,l) = (1/L) sum_n R[n,l] exp(-j alpha n)
+%For each lag, L=alphaFFTLength consecutive instants n are used, or all
+%available ones if there are fewer. For a process with period P, choose
+%alphaFFTLength as a multiple of P and have at least
+%alphaFFTLength+maxLag rows in X, to avoid leakage at all lags.
+%Inputs:  X - each column is a realization; row 1 is n=0
+%         alphaFFTLength - cycle grid size (default: number of rows)
+%         maxLag - default: min(alphaFFTLength,number of rows)-1
+%Outputs: Cxx - cycles (rows) x lags (columns); alphas in rad, in [-pi,pi)
+if isrow(X), X=X(:); end
+numSamples=size(X,1);
+if nargin<2, alphaFFTLength=numSamples; end
+if nargin<3, maxLag=min(alphaFFTLength,numSamples)-1; end
+if maxLag>=numSamples
+    error('maxLag must be smaller than the number of time samples')
 end
-
-%Rxx will have dimension numSamplesOverTime x numSamplesOverTime:
-[Rxx,n1,n2]=ak_correlationEnsemble(X,numSamplesOverTime);
-[newRxx,n,lags]=ak_correlationMatrixAsLags(Rxx,n1,n2);
-%newRxx[n,lags] has the rows n=n1 of Rxx and the columns of newRxx
-%are the lags=n2-n1. For example, newRxx(1,1) is the earliest time
-%instant n=n1(1) with the smallest lag value.
-
-%Calculate FFT for each column (lag), over time n, to find alpha:
-Cxx=(1/alphaFFTLength)*fft(newRxx,alphaFFTLength);
-%Cxx[alpha, lag] stores cycles per row and lags per column
-%First row of Cxx has the DC values of each. Use fftshift to have
-%the first row as the most negative cycle
-Cxx = fftshift(Cxx,1); %Can later recover DC at first row with the...
-%command Cxx = ifftshift(Cxx,1)
-
-%Define alphas (cycles)
-deltaAlpha=2/alphaFFTLength;
-if rem(alphaFFTLength,2)==0 %even number
-    alphas=pi*(-1:deltaAlpha:1-deltaAlpha);
-else %odd number
-    alphas=pi*(-1+deltaAlpha/2:deltaAlpha:1-deltaAlpha/2);
+lags=-maxLag:maxLag;
+Cxx=zeros(alphaFFTLength,length(lags));
+for i=1:length(lags)
+    l=lags(i);
+    first=max(0,-l); %first n such that n+l exists
+    L=min(alphaFFTLength,numSamples-abs(l));
+    n=(first:first+L-1).';
+    R=mean(X(n+1,:).*conj(X(n+l+1,:)),2); %R[n,l]
+    folded=accumarray(mod(n,alphaFFTLength)+1,R,[alphaFFTLength 1]);
+    Cxx(:,i)=fft(folded)/L;
 end
-
-if nargout < 1
+Cxx=fftshift(Cxx,1);
+alphas=2*pi*(-floor(alphaFFTLength/2):ceil(alphaFFTLength/2)-1)/alphaFFTLength;
+if nargout==0
     mesh(lags,alphas,abs(Cxx));
-    xlabel('lag'); ylabel('cycle \alpha'); zlabel('|Cx|')
+    xlabel('lag l'); ylabel('cycle \alpha'); zlabel('|C_x|')
 end

@@ -51,7 +51,7 @@ annotation(figure1,'line',[0.7754 0.7771],[0.11 0.9205],'LineStyle','--',...
     writeEPS('marked_realizations');
 
 %estimate joint pdf (probability density function) through histograms
-%% Book figure [joint_pdf]: Example of a joint pdf of the continuous random variables $\calX[4]$ and
+%% Book figure [joint_pdf]: Estimated joint PMF of the discrete random variables $\calX[4]$ and
 %  $\calX[6]$.
 clf
 [n,bin]=hist(victories(4,:));
@@ -235,6 +235,6 @@ hold off
 
 %% Compare the result of phase randomization to obtain a WSS process
 %% Book figure [phaseRandomization]: Autocorrelation matrices for the a) WSS process obtained by
-%  phase randomization of the b) WSC process.
+%  phase randomization of the b) WSCS process.
 snip_appprobability_phaseRandomization
 writeEPS('phaseRandomization');

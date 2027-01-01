@@ -43,27 +43,15 @@ writeEPS('modulatedNoise2')
 
 %% Cyclic correlation
 %% Book figure [modulatedNoise3]: Cyclostationary analysis of the modulated white Gaussian noise.
-[nlength,lagslength]=size(newRxx);
-%control alpha resolution
-if 0 
-    fftLengthAlpha=2^nextpow2(4*nlength); %zero padding
-else
-    fftLengthAlpha=nlength; %do not zero pad to get numbers right
-end
-deltaAlphaNormalized=2/fftLengthAlpha;
-alphas=(-1:deltaAlphaNormalized:1-deltaAlphaNormalized);
-Cxx=(1/fftLengthAlpha)*fft(newRxx,fftLengthAlpha);
-mesh(alphas,lags,transpose(abs(fftshift(Cxx,1)))); 
-%mesh(transpose(abs(Sxx))); 
-xlabel('cycle \alpha');ylabel('lag l');zlabel('|C_X[\alpha_k,l]|'); 
+maxLag=maxTime-1;
+[Cxx,alphas,lags]=ak_cyclicCorrelationEnsemble(X,maxTime,maxLag);
+mesh(alphas,lags,transpose(abs(Cxx)));
+xlabel('cycle \alpha (rad)');ylabel('lag l');zlabel('|C_X[\alpha_k,l]|');
 writeEPS('modulatedNoise3')
 
 %% Cyclic spectrum
 %% Book figure [modulatedNoise4]: Cyclostationary analysis of the modulated white Gaussian noise.
-[alphalength,lagslength]=size(Cxx);
-Sxx = (1/lagslength)*fft(Cxx,lagslength,2);
-deltaFNormalized=2/lagslength;
-f=(-1:deltaFNormalized:1-deltaFNormalized);
-mesh(alphas,f,transpose(abs(fftshift(Sxx,1)))); 
-xlabel('cycle \alpha');ylabel('frequency f');zlabel('|S_X[\alpha_k,f]|'); 
+[Sxx,alphas,omegas]=ak_cyclicSpectrum(X,maxLag,maxTime);
+mesh(alphas,omegas,transpose(abs(Sxx)));
+xlabel('cycle \alpha (rad)');ylabel('frequency \omega (rad)');zlabel('|S_X(\alpha_k,\omega)|');
 writeEPS('modulatedNoise4')

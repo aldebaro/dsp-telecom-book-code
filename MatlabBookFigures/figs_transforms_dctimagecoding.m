@@ -11,8 +11,17 @@ x=double(x); %cast x to be double instead of integer
 lenaImage(x1,y1:y2)=1; lenaImage(x2,y1:y2)=1;
 lenaImage(x1:x2,y1)=1; lenaImage(x1:x2,y2)=1;
 imagesc(lenaImage) %show the image
+colormap(myfigure, map); %set positive grayscale colormap on figure & axes
+colormap(gca, map);
+if strcmp(getenv('AK_BW_FIGURES'), '1')
+    arrowColor = [0 0 0];
+    arrowWidth = 1.8;
+else
+    arrowColor = [1 0 0];
+    arrowWidth = 1;
+end
 annotation(myfigure,'arrow',[0.5393 0.5908],... % Create arrow
-    [0.7371 0.5407],'LineWidth',1,'Color',[1 0 0]);
+    [0.7371 0.5407],'LineWidth',arrowWidth,'Color',arrowColor);
 axis equal %correct the aspect ratio
 %Some calculations to practice:
 X=octave_dct2(x); %calculate forward DCT

@@ -19,33 +19,43 @@ hasImage = ~isempty(findall(fig, 'Type', 'image'));
 hasSurface = ~isempty(findall(fig, 'Type', 'surface'));
 
 if hasImage || hasSurface
-    % Check figure-level colormap first
-    figCmap = get(fig, 'Colormap');
-    if ~isAlreadyGrayscale(figCmap)
-        if hasSurface && ~hasImage
-            % Mid-to-light grayscale ramp so overlaid black 3D curves pop
-            ramp = linspace(0.86, 0.28, 256)';
-            colormap(fig, [ramp, ramp, ramp]);
-        else
-            % Inverted grayscale: white background (low) -> black peaks (high)
-            % Saves print ink and maximizes contrast for spectrograms/heatmaps
-            colormap(fig, flipud(gray(256)));
-        end
-    end
-    % Also check per-axes colormaps (MATLAB R2014b+)
+    % Check per-axes colormaps FIRST (MATLAB R2014b+):
+    % Calling colormap(fig, ...) overwrites child axes colormaps even when an
+    % axes already had an explicit grayscale colormap (e.g. lenna_eye via
+    % colormap(map) while fig.Colormap remained parula!).
+    hasPerAxesCmap = false;
     for a = 1:length(allAxes)
         ax = allAxes(a);
         if isprop(ax, 'Colormap')
+            hasPerAxesCmap = true;
+            axHasSurf = ~isempty(findall(ax, 'Type', 'surface'));
+            axHasImg  = ~isempty(findall(ax, 'Type', 'image'));
+            if ~(axHasImg || axHasSurf)
+                continue;
+            end
             axCmap = get(ax, 'Colormap');
             if ~isAlreadyGrayscale(axCmap)
-                axHasSurf = ~isempty(findall(ax, 'Type', 'surface'));
-                axHasImg  = ~isempty(findall(ax, 'Type', 'image'));
                 if axHasSurf && ~axHasImg
+                    % Mid-to-light grayscale ramp so overlaid black 3D curves pop
                     ramp = linspace(0.86, 0.28, 256)';
                     set(ax, 'Colormap', [ramp, ramp, ramp]);
-                elseif axHasImg || axHasSurf
+                else
+                    % Inverted grayscale: white background (low) -> black peaks (high)
+                    % Saves print ink and maximizes contrast for spectrograms/heatmaps
                     set(ax, 'Colormap', flipud(gray(256)));
                 end
+            end
+        end
+    end
+    % Fallback for Octave / older MATLAB without per-axes Colormap property
+    if ~hasPerAxesCmap
+        figCmap = get(fig, 'Colormap');
+        if ~isAlreadyGrayscale(figCmap)
+            if hasSurface && ~hasImage
+                ramp = linspace(0.86, 0.28, 256)';
+                colormap(fig, [ramp, ramp, ramp]);
+            else
+                colormap(fig, flipud(gray(256)));
             end
         end
     end
