@@ -87,4 +87,11 @@ writeEPS('z_circle')
 %plot the frequency response
 [B,A]=zp2tf(a,[b;c;conj(c)],1); %in column vectorrs
 freqz(B,A,'whole')
+subplot(211);
+% first option:
+xlabel('Normalized frequency $f_N$ ($\mathrm{rad}/\pi$)', 'Interpreter', 'latex');
+subplot(212);
+% second option (complete caption in latex):
+xlabel('$\mathrm{Normalized\ frequency}\ f_N\ (\mathrm{rad}/\pi)$', ...
+       'Interpreter', 'latex');
 writeEPS('z_freqresponse')
