@@ -156,8 +156,11 @@ if 1
     %PaperPositionMode back to 'manual'.
     set(gcf, 'PaperPositionMode', 'auto'); %this is done in export_fig
     if isBW
-        % Pure monochrome/grayscale Level-2 EPS for B&W print editions
-        print(gcf,'-deps',fullPathFileName);
+        % True 256-level grayscale EPS for B&W print editions:
+        % ak_applyBWFigureStyle already mapped all colors/colormaps to neutral gray
+        % (R=G=B). Use -depsc (NOT -deps, which forces all vector strokes/meshes to
+        % 1-bit solid black 0 setgray!). PDF conversion below enforces DeviceGray.
+        print(gcf,'-depsc',fullPathFileName);
     elseif 0
         print(gcf,'-depsc',fullPathFileName);
     else
@@ -193,13 +196,32 @@ end
 % (e.g., ../ak_appendices/Figures/) does not fail under restricted epstopdf.
 % Run from outputFolder with a bare filename because miktex-epstopdf
 % rejects parent ('..') and absolute paths in restricted mode.
+% For B&W editions (isBW), enforce strict DeviceGray color space (256 gray
+% levels, 0% color ink) via Ghostscript for POD preflight (KDP / Clube de Autores).
 epsFileOnly = [outputFileName '.eps'];
+pdfFileOnly = [outputFileName '.pdf'];
 oldDir = pwd;
 try
     cd(outputFolder);
-    [epstopdfStatus, ~] = system(['miktex-epstopdf "' epsFileOnly '"']);
-    if epstopdfStatus ~= 0
-        system(['epstopdf "' epsFileOnly '"']);
+    if isBW
+        gsFlags = ['-q -dNOPAUSE -dBATCH -dSAFER -dEPSCrop ' ...
+                   '-sDEVICE=pdfwrite -sProcessColorModel=DeviceGray ' ...
+                   '-sColorConversionStrategy=Gray -sOutputFile="' pdfFileOnly '" "' epsFileOnly '"'];
+        [gsStatus, ~] = system(['mgs ' gsFlags]);
+        if gsStatus ~= 0
+            [gsStatus, ~] = system(['gs ' gsFlags]);
+        end
+        if gsStatus ~= 0
+            [epstopdfStatus, ~] = system(['miktex-epstopdf "' epsFileOnly '"']);
+            if epstopdfStatus ~= 0
+                system(['epstopdf "' epsFileOnly '"']);
+            end
+        end
+    else
+        [epstopdfStatus, ~] = system(['miktex-epstopdf "' epsFileOnly '"']);
+        if epstopdfStatus ~= 0
+            system(['epstopdf "' epsFileOnly '"']);
+        end
     end
     cd(oldDir);
 catch

@@ -88,7 +88,7 @@ figs_app_impulse
 figs_app_plot_qvalues
 figs_app_probability
 figs_app_probability_modulated_noise
-figs_app_random_processes_taxonomy
+% figs_app_random_processes_taxonomy % replaced by manual FiguresNonScript/randomProcessesTaxonomy
 
 %applications
 %If scriptname contains the full pathname to the script file, then
