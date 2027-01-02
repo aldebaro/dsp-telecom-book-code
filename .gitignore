@@ -1,5 +1,8 @@
 # Ignore specific file:
 /MatlabBookFigures/untranslated_figure_strings.txt
+/build/
+__pycache__/
+*.py[cod]
 
 # Files:
 *.asv
