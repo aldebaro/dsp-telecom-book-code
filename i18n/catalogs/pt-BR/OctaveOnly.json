@@ -1,0 +1,826 @@
+{
+  "schema_version": 1,
+  "language": "pt-BR",
+  "folder": "OctaveOnly",
+  "files": {
+    "OctaveOnly/ak_coefficient_quantization.m": {
+      "code_language": "matlab",
+      "source_encoding": "utf-8",
+      "source_file_sha256": "ece5f88d13fb9172",
+      "entries": [
+        {
+          "id": "OctaveOnly/ak_coefficient_quantization.m#0",
+          "kind": "comment",
+          "line": 2,
+          "end_line": 2,
+          "source": "design digital Bandpass Elliptic filter",
+          "source_sha256": "db029d518c06874a",
+          "translation": "projetar filtro digital elíptico passa-faixa",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/ak_coefficient_quantization.m#1",
+          "kind": "comment",
+          "line": 3,
+          "end_line": 3,
+          "source": "maximum ripple at passband",
+          "source_sha256": "375e199bcab019db",
+          "translation": "ondulação (ripple) máxima na banda passante",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/ak_coefficient_quantization.m#2",
+          "kind": "comment",
+          "line": 4,
+          "end_line": 4,
+          "source": "minimum attenuation at stopband",
+          "source_sha256": "32a3faaa96afc5d9",
+          "translation": "atenuação mínima na banda de rejeição",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/ak_coefficient_quantization.m#3",
+          "kind": "comment",
+          "line": 5,
+          "end_line": 5,
+          "source": "sampling frequency",
+          "source_sha256": "5b2aa7da8ad0f71f",
+          "translation": "frequência de amostragem",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/ak_coefficient_quantization.m#4",
+          "kind": "comment",
+          "line": 11,
+          "end_line": 11,
+          "source": "find order",
+          "source_sha256": "117d9d012cb9442c",
+          "translation": "encontrar a ordem",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/ak_coefficient_quantization.m#5",
+          "kind": "comment",
+          "line": 12,
+          "end_line": 12,
+          "source": "design digital Elliptic filter",
+          "source_sha256": "f5ec3c0fbd69f37b",
+          "translation": "projetar filtro digital elíptico",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/ak_coefficient_quantization.m#6",
+          "kind": "comment",
+          "line": 13,
+          "end_line": 13,
+          "source": "convert zp to transfer function",
+          "source_sha256": "c71cef2d3ad3af9a",
+          "translation": "converter zp para função de transferência",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/ak_coefficient_quantization.m#7",
+          "kind": "comment",
+          "line": 15,
+          "end_line": 15,
+          "source": "[B, A] = bilinear(Bs, As, 2);",
+          "source_sha256": "143a065d6cdd1e6c",
+          "translation": "",
+          "status": "skip"
+        },
+        {
+          "id": "OctaveOnly/ak_coefficient_quantization.m#8",
+          "kind": "comment",
+          "line": 17,
+          "end_line": 17,
+          "source": "study the quantization of filter coefficients",
+          "source_sha256": "2b81b648235fb8c7",
+          "translation": "estuda a quantização dos coeficientes do filtro",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/ak_coefficient_quantization.m#9",
+          "kind": "comment",
+          "line": 18,
+          "end_line": 18,
+          "source": "the number b of bits is b = is + ds + 1",
+          "source_sha256": "6b0aabb77d265480",
+          "translation": "o número b de bits é b = is + ds + 1",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/ak_coefficient_quantization.m#10",
+          "kind": "comment",
+          "line": 19,
+          "end_line": 19,
+          "source": "number of bits for integer part",
+          "source_sha256": "d229cfe84dc01f45",
+          "translation": "número de bits para a parte inteira",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/ak_coefficient_quantization.m#11",
+          "kind": "comment",
+          "line": 20,
+          "end_line": 20,
+          "source": "number of bits for decimal part",
+          "source_sha256": "94f4d2050b30863c",
+          "translation": "número de bits para a parte decimal",
+          "status": "approved"
+        }
+      ]
+    },
+    "OctaveOnly/akfixed.m": {
+      "code_language": "matlab",
+      "source_encoding": "utf-8",
+      "source_file_sha256": "00de6d42ea2e4046",
+      "entries": [
+        {
+          "id": "OctaveOnly/akfixed.m#0",
+          "kind": "comment",
+          "line": 2,
+          "end_line": 2,
+          "source": "count number of fixed point operations, for later complexity analysis",
+          "source_sha256": "649d1219483a2cc5",
+          "translation": "contar o número de operações de ponto fixo, para análise de complexidade posterior",
+          "status": "approved"
+        }
+      ]
+    },
+    "OctaveOnly/analog_filter.m": {
+      "code_language": "matlab",
+      "source_encoding": "utf-8",
+      "source_file_sha256": "a1513b6103751ba8",
+      "entries": [
+        {
+          "id": "OctaveOnly/analog_filter.m#0",
+          "kind": "comment",
+          "line": 1,
+          "end_line": 1,
+          "source": "Used FilterPro from Texas Instruments\\footnote{\\url%{http://focus.ti.com/docs/toolsw/folders/print/filterpro.html}%}.",
+          "source_sha256": "4621ed51aed3d0a1",
+          "translation": "Usado o FilterPro da Texas Instruments\\footnote{\\url%{http://focus.ti.com/docs/toolsw/folders/print/filterpro.html}%}.",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/analog_filter.m#1",
+          "kind": "comment",
+          "line": 3,
+          "end_line": 3,
+          "source": "Low pass, multiple feedback, Butterworth, second order, %passband frequency at 1 kHz, attenuation of 1 dB.",
+          "source_sha256": "7c6fd23c6871a65f",
+          "translation": "Passa-baixas, realimentação múltipla, Butterworth, segunda ordem, %frequência de banda passante em 1 kHz, atenuação de 1 dB.",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/analog_filter.m#2",
+          "kind": "comment",
+          "line": 4,
+          "end_line": 4,
+          "source": "Two resistors of 12 KOhm, 1 of 5.6KOhm, 1 C de 10 nF e outro %de 39 nF, with one ampop.",
+          "source_sha256": "40d93f3f9cc47a7f",
+          "translation": "Dois resistores de 12 KOhm, 1 de 5.6KOhm, 1 C de 10 nF e outro %de 39 nF, com um ampop.",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/analog_filter.m#3",
+          "kind": "comment",
+          "line": 1010,
+          "end_line": 1010,
+          "source": "dB = 20*log10(Glinear)",
+          "source_sha256": "4e17ae1a69f58a59",
+          "translation": "",
+          "status": "skip"
+        }
+      ]
+    },
+    "OctaveOnly/snip_systems_filtering_precision.m": {
+      "code_language": "matlab",
+      "source_encoding": "utf-8",
+      "source_file_sha256": "aa1ebd46c1c5b44b",
+      "entries": [
+        {
+          "id": "OctaveOnly/snip_systems_filtering_precision.m#0",
+          "kind": "comment",
+          "line": 1,
+          "end_line": 1,
+          "source": "number of samples",
+          "source_sha256": "74195e80f585b27e",
+          "translation": "número de amostras",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/snip_systems_filtering_precision.m#1",
+          "kind": "comment",
+          "line": 2,
+          "end_line": 2,
+          "source": "gerante random samples",
+          "source_sha256": "6a6cf512b0e63a9b",
+          "translation": "gerar amostras aleatórias",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/snip_systems_filtering_precision.m#2",
+          "kind": "comment",
+          "line": 3,
+          "end_line": 3,
+          "source": "filter order",
+          "source_sha256": "ec1f2e7e840c389e",
+          "translation": "ordem do filtro",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/snip_systems_filtering_precision.m#3",
+          "kind": "comment",
+          "line": 4,
+          "end_line": 4,
+          "source": "design IIR filter",
+          "source_sha256": "09a5a4ed0c9c1ae6",
+          "translation": "projetar filtro IIR",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/snip_systems_filtering_precision.m#4",
+          "kind": "comment",
+          "line": 5,
+          "end_line": 5,
+          "source": "Define fixed-point elements:",
+          "source_sha256": "866c36e6952e2903",
+          "translation": "Definir elementos em ponto fixo:",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/snip_systems_filtering_precision.m#5",
+          "kind": "comment",
+          "line": 6,
+          "end_line": 6,
+          "source": "number of bits for integer part",
+          "source_sha256": "d229cfe84dc01f45",
+          "translation": "número de bits para a parte inteira",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/snip_systems_filtering_precision.m#6",
+          "kind": "comment",
+          "line": 7,
+          "end_line": 7,
+          "source": "number of bits for fractional part",
+          "source_sha256": "034a21976489615c",
+          "translation": "número de bits para a parte fracionária",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/snip_systems_filtering_precision.m#7",
+          "kind": "comment",
+          "line": 8,
+          "end_line": 8,
+          "source": "quantize the input",
+          "source_sha256": "a82a9aaed38a322e",
+          "translation": "quantizar a entrada",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/snip_systems_filtering_precision.m#8",
+          "kind": "comment",
+          "line": 9,
+          "end_line": 9,
+          "source": "quantize the filter's numerator",
+          "source_sha256": "97d7b2df77973196",
+          "translation": "quantizar o numerador do filtro",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/snip_systems_filtering_precision.m#9",
+          "kind": "comment",
+          "line": 10,
+          "end_line": 10,
+          "source": "quantize the filter's denominator",
+          "source_sha256": "b85248a2a4517bf7",
+          "translation": "quantizar o denominador do filtro",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/snip_systems_filtering_precision.m#10",
+          "kind": "comment",
+          "line": 11,
+          "end_line": 11,
+          "source": "output with (\"infinite\") double precision",
+          "source_sha256": "88375b1fce2e0dba",
+          "translation": "saída com precisão dupla (\"infinita\")",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/snip_systems_filtering_precision.m#11",
+          "kind": "comment",
+          "line": 12,
+          "end_line": 12,
+          "source": "quantized: only filter coefficients",
+          "source_sha256": "13a1d0f71ffad4d0",
+          "translation": "quantizado: apenas coeficientes do filtro",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/snip_systems_filtering_precision.m#12",
+          "kind": "comment",
+          "line": 13,
+          "end_line": 13,
+          "source": "quantized: input and coeffficients",
+          "source_sha256": "6d159762e3016f49",
+          "translation": "quantizado: entrada e coeficientes",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/snip_systems_filtering_precision.m#13",
+          "kind": "comment",
+          "line": 14,
+          "end_line": 14,
+          "source": "quantized: only input",
+          "source_sha256": "9522e3dbf229ffef",
+          "translation": "quantizado: apenas entrada",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/snip_systems_filtering_precision.m#14",
+          "kind": "comment",
+          "line": 15,
+          "end_line": 15,
+          "source": "quantized: input, output and coefficients",
+          "source_sha256": "c1469b0b9a2dc68e",
+          "translation": "quantizado: entrada, saída e coeficientes",
+          "status": "approved"
+        }
+      ]
+    },
+    "OctaveOnly/snip_systems_Octave_coef_quant.m": {
+      "code_language": "matlab",
+      "source_encoding": "utf-8",
+      "source_file_sha256": "ab6d710b6da6d9e3",
+      "entries": [
+        {
+          "id": "OctaveOnly/snip_systems_Octave_coef_quant.m#0",
+          "kind": "comment",
+          "line": 1,
+          "end_line": 1,
+          "source": "number of bits for integer part",
+          "source_sha256": "d229cfe84dc01f45",
+          "translation": "número de bits para a parte inteira",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/snip_systems_Octave_coef_quant.m#1",
+          "kind": "comment",
+          "line": 2,
+          "end_line": 2,
+          "source": "number of bits for decimal part",
+          "source_sha256": "94f4d2050b30863c",
+          "translation": "número de bits para a parte decimal",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/snip_systems_Octave_coef_quant.m#2",
+          "kind": "comment",
+          "line": 3,
+          "end_line": 3,
+          "source": "quantize coefficients of B(z) using Q7.8",
+          "source_sha256": "d49d23f67196f2cb",
+          "translation": "quantizar coeficientes de B(z) usando Q7.8",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/snip_systems_Octave_coef_quant.m#3",
+          "kind": "comment",
+          "line": 4,
+          "end_line": 4,
+          "source": "quantize coefficients of A(z) using Q7.8",
+          "source_sha256": "0e77ef16854f2d90",
+          "translation": "quantizar coeficientes de A(z) usando Q7.8",
+          "status": "approved"
+        }
+      ]
+    },
+    "OctaveOnly/testfixed.m": {
+      "code_language": "matlab",
+      "source_encoding": "utf-8",
+      "source_file_sha256": "932bdc0c65d029ba",
+      "entries": [
+        {
+          "id": "OctaveOnly/testfixed.m#0",
+          "kind": "comment",
+          "line": 2,
+          "end_line": 2,
+          "source": "function [y_cq_iq_pq, y_my, y_matlab]=testfixed",
+          "source_sha256": "7e74cbe422b4a665",
+          "translation": "",
+          "status": "skip"
+        },
+        {
+          "id": "OctaveOnly/testfixed.m#1",
+          "kind": "comment",
+          "line": 3,
+          "end_line": 3,
+          "source": "reset seed of randn",
+          "source_sha256": "5719910c78e48edc",
+          "translation": "reiniciar a semente de randn",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/testfixed.m#2",
+          "kind": "comment",
+          "line": 4,
+          "end_line": 4,
+          "source": "number of samples",
+          "source_sha256": "74195e80f585b27e",
+          "translation": "número de amostras",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/testfixed.m#3",
+          "kind": "comment",
+          "line": 5,
+          "end_line": 5,
+          "source": "generate N random samples",
+          "source_sha256": "89ad9b9999a99aff",
+          "translation": "gerar N amostras aleatórias",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/testfixed.m#4",
+          "kind": "comment",
+          "line": 6,
+          "end_line": 6,
+          "source": "pre-allocate space for output",
+          "source_sha256": "b1309985f0af1dc9",
+          "translation": "pré-alocar espaço para a saída",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/testfixed.m#5",
+          "kind": "comment",
+          "line": 7,
+          "end_line": 7,
+          "source": "filter order",
+          "source_sha256": "ec1f2e7e840c389e",
+          "translation": "ordem do filtro",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/testfixed.m#6",
+          "kind": "comment",
+          "line": 8,
+          "end_line": 8,
+          "source": "design IIR filter",
+          "source_sha256": "09a5a4ed0c9c1ae6",
+          "translation": "projetar filtro IIR",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/testfixed.m#7",
+          "kind": "comment",
+          "line": 9,
+          "end_line": 9,
+          "source": "number of bits for integer part",
+          "source_sha256": "d229cfe84dc01f45",
+          "translation": "número de bits para a parte inteira",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/testfixed.m#8",
+          "kind": "comment",
+          "line": 10,
+          "end_line": 10,
+          "source": "number of bits for decimal part",
+          "source_sha256": "94f4d2050b30863c",
+          "translation": "número de bits para a parte decimal",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/testfixed.m#9",
+          "kind": "comment",
+          "line": 11,
+          "end_line": 11,
+          "source": "create variables with fixed-point",
+          "source_sha256": "b2a05eacad5b3a9a",
+          "translation": "criar variáveis em ponto fixo",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/testfixed.m#10",
+          "kind": "comment",
+          "line": 15,
+          "end_line": 15,
+          "source": "accumulat. has double precision",
+          "source_sha256": "9a6c22b6f23d4f30",
+          "translation": "acumul. tem precisão dupla",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/testfixed.m#11",
+          "kind": "comment",
+          "line": 16,
+          "end_line": 16,
+          "source": "Cannot make acc=0 if acc is FixedPoint",
+          "source_sha256": "eba5c06f1f06afa9",
+          "translation": "Não é possível definir acc=0 se acc for FixedPoint",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/testfixed.m#12",
+          "kind": "comment",
+          "line": 17,
+          "end_line": 17,
+          "source": "everything quantized: coeffs, input, internal processing:",
+          "source_sha256": "61b10d68d7e9c0a0",
+          "translation": "tudo quantizado: coeficientes, entrada, processamento interno:",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/testfixed.m#13",
+          "kind": "comment",
+          "line": 19,
+          "end_line": 19,
+          "source": "1) no quantization using myFilter:",
+          "source_sha256": "88c6f344fb81ab12",
+          "translation": "1) sem quantização usando myFilter:",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/testfixed.m#14",
+          "kind": "comment",
+          "line": 22,
+          "end_line": 22,
+          "source": "2) no quantization using Matlab's filter:",
+          "source_sha256": "7aa66d3c451072dc",
+          "translation": "2) sem quantização usando filter do Matlab:",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/testfixed.m#15",
+          "kind": "comment",
+          "line": 28,
+          "end_line": 28,
+          "source": "plot(n,y_my,n,y_matlab);",
+          "source_sha256": "ba018b9fc685355f",
+          "translation": "",
+          "status": "skip"
+        },
+        {
+          "id": "OctaveOnly/testfixed.m#16",
+          "kind": "comment",
+          "line": 35,
+          "end_line": 35,
+          "source": "Note: this code does not treat the transient in first samples. ",
+          "source_sha256": "e4c46c98d4eb44cf",
+          "translation": "Nota: este código não trata o transitório nas primeiras amostras. ",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/testfixed.m#17",
+          "kind": "comment",
+          "line": 36,
+          "end_line": 36,
+          "source": "Will assume 0 values. Could assume N >= M",
+          "source_sha256": "01522e9dbbba170d",
+          "translation": "Assumirá valores 0. Poderia assumir N >= M",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/testfixed.m#18",
+          "kind": "comment",
+          "line": 37,
+          "end_line": 37,
+          "source": "after transient",
+          "source_sha256": "ea962c774cac1166",
+          "translation": "após o transitório",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/testfixed.m#19",
+          "kind": "comment",
+          "line": 38,
+          "end_line": 38,
+          "source": "resets accumulator",
+          "source_sha256": "f6c44dbe4c46a91f",
+          "translation": "reinicia o acumulador",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/testfixed.m#20",
+          "kind": "comment",
+          "line": 40,
+          "end_line": 40,
+          "source": "implements numerator",
+          "source_sha256": "6085bf17c7d20a1a",
+          "translation": "implementa o numerador",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/testfixed.m#21",
+          "kind": "comment",
+          "line": 42,
+          "end_line": 42,
+          "source": "Note, the code assumes A(1) = 1",
+          "source_sha256": "86ff14d6bc4f35a2",
+          "translation": "Note que o código assume A(1) = 1",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/testfixed.m#22",
+          "kind": "comment",
+          "line": 43,
+          "end_line": 43,
+          "source": "implements denominator",
+          "source_sha256": "38f41b411ed97233",
+          "translation": "implementa o denominador",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/testfixed.m#23",
+          "kind": "comment",
+          "line": 45,
+          "end_line": 45,
+          "source": "update the output",
+          "source_sha256": "3b224bbed3ce1c46",
+          "translation": "atualizar a saída",
+          "status": "approved"
+        }
+      ]
+    },
+    "OctaveOnly/testfixed2.m": {
+      "code_language": "matlab",
+      "source_encoding": "utf-8",
+      "source_file_sha256": "d875b6f81f077f91",
+      "entries": [
+        {
+          "id": "OctaveOnly/testfixed2.m#0",
+          "kind": "comment",
+          "line": 1,
+          "end_line": 1,
+          "source": "reset seed of randn",
+          "source_sha256": "5719910c78e48edc",
+          "translation": "reiniciar a semente de randn",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/testfixed2.m#1",
+          "kind": "comment",
+          "line": 2,
+          "end_line": 2,
+          "source": "number of samples",
+          "source_sha256": "74195e80f585b27e",
+          "translation": "número de amostras",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/testfixed2.m#2",
+          "kind": "comment",
+          "line": 3,
+          "end_line": 3,
+          "source": "gerante random samples",
+          "source_sha256": "6a6cf512b0e63a9b",
+          "translation": "gerar amostras aleatórias",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/testfixed2.m#3",
+          "kind": "comment",
+          "line": 4,
+          "end_line": 4,
+          "source": "filter order",
+          "source_sha256": "ec1f2e7e840c389e",
+          "translation": "ordem do filtro",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/testfixed2.m#4",
+          "kind": "comment",
+          "line": 5,
+          "end_line": 5,
+          "source": "design IIR filter",
+          "source_sha256": "09a5a4ed0c9c1ae6",
+          "translation": "projetar filtro IIR",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/testfixed2.m#5",
+          "kind": "comment",
+          "line": 6,
+          "end_line": 6,
+          "source": "Define fixed-point elements",
+          "source_sha256": "de79a264798ee073",
+          "translation": "Definir elementos em ponto fixo",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/testfixed2.m#6",
+          "kind": "comment",
+          "line": 7,
+          "end_line": 7,
+          "source": "number of bits for integer part",
+          "source_sha256": "d229cfe84dc01f45",
+          "translation": "número de bits para a parte inteira",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/testfixed2.m#7",
+          "kind": "comment",
+          "line": 8,
+          "end_line": 8,
+          "source": "number of bits for decimal part",
+          "source_sha256": "94f4d2050b30863c",
+          "translation": "número de bits para a parte decimal",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/testfixed2.m#8",
+          "kind": "comment",
+          "line": 9,
+          "end_line": 9,
+          "source": "quantize the input",
+          "source_sha256": "a82a9aaed38a322e",
+          "translation": "quantizar a entrada",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/testfixed2.m#9",
+          "kind": "comment",
+          "line": 10,
+          "end_line": 10,
+          "source": "quantize the filter's numerator",
+          "source_sha256": "97d7b2df77973196",
+          "translation": "quantizar o numerador do filtro",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/testfixed2.m#10",
+          "kind": "comment",
+          "line": 11,
+          "end_line": 11,
+          "source": "quantize the filter's denominator",
+          "source_sha256": "b85248a2a4517bf7",
+          "translation": "quantizar o denominador do filtro",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/testfixed2.m#11",
+          "kind": "comment",
+          "line": 12,
+          "end_line": 12,
+          "source": "output with infinite precision",
+          "source_sha256": "a46553d8d60056f1",
+          "translation": "saída com precisão infinita",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/testfixed2.m#12",
+          "kind": "comment",
+          "line": 13,
+          "end_line": 13,
+          "source": "output with quantized coefficients but not input",
+          "source_sha256": "14127bb2620535a2",
+          "translation": "saída com coeficientes quantizados, mas não a entrada",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/testfixed2.m#13",
+          "kind": "comment",
+          "line": 14,
+          "end_line": 14,
+          "source": "output with quantized coefficients and input",
+          "source_sha256": "709a9b2a53e2812a",
+          "translation": "saída com coeficientes e entrada quantizados",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/testfixed2.m#14",
+          "kind": "comment",
+          "line": 15,
+          "end_line": 15,
+          "source": "output with quantized input only",
+          "source_sha256": "8d43baecf7da6283",
+          "translation": "saída apenas com entrada quantizada",
+          "status": "approved"
+        },
+        {
+          "id": "OctaveOnly/testfixed2.m#15",
+          "kind": "comment",
+          "line": 28,
+          "end_line": 28,
+          "source": "writeEPS('octave_fixed1')",
+          "source_sha256": "d5bccf44f0584ec9",
+          "translation": "",
+          "status": "skip"
+        },
+        {
+          "id": "OctaveOnly/testfixed2.m#16",
+          "kind": "comment",
+          "line": 29,
+          "end_line": 29,
+          "source": "plot(y_cn_iq,'r')",
+          "source_sha256": "61108c93e376f30c",
+          "translation": "",
+          "status": "skip"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "language": "pt-BR",
+  "folder": "_root",
+  "files": {
+    "ak_setPath.m": {
+      "code_language": "matlab",
+      "source_encoding": "utf-8",
+      "source_file_sha256": "b5c4ab93f416eb38",
+      "entries": [
+        {
+          "id": "ak_setPath.m#0",
+          "kind": "comment",
+          "line": 1,
+          "end_line": 1,
+          "source": "Before using the code, it is important to set the PATH such that",
+          "source_sha256": "6ab74c49892ac4f6",
+          "translation": "Antes de usar o código, é importante definir o PATH de modo que",
+          "status": "approved"
+        },
+        {
+          "id": "ak_setPath.m#1",
+          "kind": "comment",
+          "line": 2,
+          "end_line": 2,
+          "source": "Matlab/Octave can find the files.",
+          "source_sha256": "afaf8c02df017948",
+          "translation": "O MATLAB/Octave consegue encontrar os arquivos.",
+          "status": "approved"
+        },
+        {
+          "id": "ak_setPath.m#2",
+          "kind": "comment",
+          "line": 3,
+          "end_line": 3,
+          "source": "Assuming you are at the folder Code that contains the subfolders of",
+          "source_sha256": "0b91bfbd2f30417d",
+          "translation": "Assumindo que você está na pasta Code que contém as subpastas de",
+          "status": "approved"
+        },
+        {
+          "id": "ak_setPath.m#3",
+          "kind": "comment",
+          "line": 4,
+          "end_line": 4,
+          "source": "interest, then go to Matlab / Octave and run this script",
+          "source_sha256": "9f6fe2090ebd03eb",
+          "translation": "interesse, então vá para o Matlab / Octave e execute este script",
+          "status": "approved"
+        },
+        {
+          "id": "ak_setPath.m#4",
+          "kind": "comment",
+          "line": 11,
+          "end_line": 11,
+          "source": "It is more elegant to choose the one below, but it does not hurt",
+          "source_sha256": "ec6c31c48ec214c0",
+          "translation": "É mais elegante escolher o de baixo, mas não faz mal",
+          "status": "approved"
+        },
+        {
+          "id": "ak_setPath.m#5",
+          "kind": "comment",
+          "line": 12,
+          "end_line": 12,
+          "source": "to include both:",
+          "source_sha256": "996b2139b90f4cc7",
+          "translation": "para incluir ambos:",
+          "status": "approved"
+        },
+        {
+          "id": "ak_setPath.m#6",
+          "kind": "comment",
+          "line": 15,
+          "end_line": 15,
+          "source": "to save the path",
+          "source_sha256": "34ef016b5d025aa5",
+          "translation": "para salvar o caminho",
+          "status": "approved"
+        }
+      ]
+    }
+  }
+}

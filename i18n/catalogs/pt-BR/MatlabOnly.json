@@ -1,0 +1,1766 @@
+{
+  "schema_version": 1,
+  "language": "pt-BR",
+  "folder": "MatlabOnly",
+  "files": {
+    "MatlabOnly/ak_changeFigureSize.m": {
+      "code_language": "matlab",
+      "source_encoding": "utf-8",
+      "source_file_sha256": "3911920d823d839d",
+      "entries": [
+        {
+          "id": "MatlabOnly/ak_changeFigureSize.m#0",
+          "kind": "comment",
+          "line": 2,
+          "end_line": 2,
+          "source": "function ak_changeFigureSize(width_factor, height_factor)",
+          "source_sha256": "67cdd5beb6fdd059",
+          "translation": "",
+          "status": "skip"
+        },
+        {
+          "id": "MatlabOnly/ak_changeFigureSize.m#1",
+          "kind": "comment",
+          "line": 3,
+          "end_line": 3,
+          "source": "Change figure size by the factors width_factor and height_factor,",
+          "source_sha256": "b4cec836100b42ad",
+          "translation": "Altera o tamanho da figura pelos fatores width_factor e height_factor,",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/ak_changeFigureSize.m#2",
+          "kind": "comment",
+          "line": 4,
+          "end_line": 4,
+          "source": "and position figure in center of screen.",
+          "source_sha256": "661caf3fbf8e0f60",
+          "translation": "e posicionar a figura no centro da tela.",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/ak_changeFigureSize.m#3",
+          "kind": "comment",
+          "line": 6,
+          "end_line": 6,
+          "source": "From https://www.cs.cornell.edu/courses/cs100m/2007fa/Graphics/Position.pdf",
+          "source_sha256": "d17531cf09535dac",
+          "translation": "De https://www.cs.cornell.edu/courses/cs100m/2007fa/Graphics/Position.pdf",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/ak_changeFigureSize.m#4",
+          "kind": "comment",
+          "line": 7,
+          "end_line": 7,
+          "source": "set(gcf,'position',[a b H W])",
+          "source_sha256": "886160a5b6cb7c46",
+          "translation": "",
+          "status": "skip"
+        },
+        {
+          "id": "MatlabOnly/ak_changeFigureSize.m#5",
+          "kind": "comment",
+          "line": 8,
+          "end_line": 8,
+          "source": "places the lower left corner of an H-by-W figure window at (a, b).",
+          "source_sha256": "60f43e4ef6eee2f0",
+          "translation": "posiciona o canto inferior esquerdo de uma janela de figura H-por-W em (a, b).",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/ak_changeFigureSize.m#6",
+          "kind": "comment",
+          "line": 10,
+          "end_line": 10,
+          "source": "get figure's position on screen",
+          "source_sha256": "e32ea46c72179ea3",
+          "translation": "obter a posição da figura na tela",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/ak_changeFigureSize.m#7",
+          "kind": "comment",
+          "line": 11,
+          "end_line": 11,
+          "source": "adjust the width",
+          "source_sha256": "e89f34204406c5a2",
+          "translation": "ajustar a largura",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/ak_changeFigureSize.m#8",
+          "kind": "comment",
+          "line": 12,
+          "end_line": 12,
+          "source": "adjust the height",
+          "source_sha256": "d8135d467b0405d4",
+          "translation": "ajustar a altura",
+          "status": "approved"
+        }
+      ]
+    },
+    "MatlabOnly/ak_increaseFigureItems.m": {
+      "code_language": "matlab",
+      "source_encoding": "utf-8",
+      "source_file_sha256": "ff396b6334ccb015",
+      "entries": [
+        {
+          "id": "MatlabOnly/ak_increaseFigureItems.m#0",
+          "kind": "comment",
+          "line": 2,
+          "end_line": 2,
+          "source": "function ak_increaseFigureItems(finalFormatting)",
+          "source_sha256": "796b202c728e3b08",
+          "translation": "",
+          "status": "skip"
+        },
+        {
+          "id": "MatlabOnly/ak_increaseFigureItems.m#1",
+          "kind": "comment",
+          "line": 3,
+          "end_line": 3,
+          "source": "Increase the size of items in the current figure, such as fonts and",
+          "source_sha256": "919cb97660fc4446",
+          "translation": "Aumenta o tamanho dos itens na figura atual, como fontes e",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/ak_increaseFigureItems.m#2",
+          "kind": "comment",
+          "line": 4,
+          "end_line": 4,
+          "source": "line widths.",
+          "source_sha256": "41acdbe6b38f3f9c",
+          "translation": "larguras de linha.",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/ak_increaseFigureItems.m#3",
+          "kind": "comment",
+          "line": 6,
+          "end_line": 6,
+          "source": "Options:",
+          "source_sha256": "367431fd664bb686",
+          "translation": "Opções:",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/ak_increaseFigureItems.m#4",
+          "kind": "comment",
+          "line": 7,
+          "end_line": 7,
+          "source": "'font12Only'   : increase fonts only",
+          "source_sha256": "2c9aa03f73f52ed8",
+          "translation": "'font12Only'   : aumenta apenas as fontes",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/ak_increaseFigureItems.m#5",
+          "kind": "comment",
+          "line": 8,
+          "end_line": 8,
+          "source": "'wider'        : increase fonts and line widths (default)",
+          "source_sha256": "1034364afc73ca03",
+          "translation": "'wider'        : aumenta fontes e larguras de linha (padrão)",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/ak_increaseFigureItems.m#6",
+          "kind": "comment",
+          "line": 9,
+          "end_line": 9,
+          "source": "'legendInLatex': legacy option; use a larger font for LaTeX legends",
+          "source_sha256": "8e6738939c4bb620",
+          "translation": "'legendInLatex': opção legada; usa uma fonte maior para legendas em LaTeX",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/ak_increaseFigureItems.m#7",
+          "kind": "comment",
+          "line": 11,
+          "end_line": 11,
+          "source": "FontSize is set on the Legend object itself. This is important because",
+          "source_sha256": "e096e96a85ae0963",
+          "translation": "FontSize é definido no próprio objeto Legend. Isso é importante porque",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/ak_increaseFigureItems.m#8",
+          "kind": "comment",
+          "line": 12,
+          "end_line": 12,
+          "source": "legend labels are not ordinary Text objects, and changing the FontSize",
+          "source_sha256": "0c1ac1df7ef1c45e",
+          "translation": "os rótulos de legenda não são objetos Text comuns, e alterar FontSize",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/ak_increaseFigureItems.m#9",
+          "kind": "comment",
+          "line": 13,
+          "end_line": 13,
+          "source": "of objects returned by findall(...,'Type','Text') does not reliably",
+          "source_sha256": "91988e6a052c84a9",
+          "translation": "de objetos retornados por findall(...,'Type','Text') não permite, de forma confiável,",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/ak_increaseFigureItems.m#10",
+          "kind": "comment",
+          "line": 14,
+          "end_line": 14,
+          "source": "resize legend entries, particularly when the legend Interpreter is latex.",
+          "source_sha256": "69b3229ddfe13011",
+          "translation": "redimensionar as entradas da legenda, particularmente quando o Interpreter da legenda for latex.",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/ak_increaseFigureItems.m#11",
+          "kind": "comment",
+          "line": 20,
+          "end_line": 20,
+          "source": "Get the current figure.",
+          "source_sha256": "38169359d748ba7a",
+          "translation": "Obter a figura atual.",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/ak_increaseFigureItems.m#12",
+          "kind": "comment",
+          "line": 33,
+          "end_line": 33,
+          "source": "Resize ordinary text objects (titles, labels, annotations, etc.).",
+          "source_sha256": "066e9d4d6d38d175",
+          "translation": "Redimensiona objetos de texto comuns (títulos, rótulos, anotações, etc.).",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/ak_increaseFigureItems.m#13",
+          "kind": "comment",
+          "line": 37,
+          "end_line": 37,
+          "source": "Resize axes tick labels and axis labels.",
+          "source_sha256": "6667aa3681f8752e",
+          "translation": "Redimensiona os rótulos de marcação e os rótulos dos eixos.",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/ak_increaseFigureItems.m#14",
+          "kind": "comment",
+          "line": 51,
+          "end_line": 51,
+          "source": "Resize every legend explicitly. A Legend is a separate graphics",
+          "source_sha256": "9423bd82771c8f66",
+          "translation": "Redimensiona cada legenda explicitamente. Uma Legend é um gráfico separado",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/ak_increaseFigureItems.m#15",
+          "kind": "comment",
+          "line": 52,
+          "end_line": 52,
+          "source": "object; its FontSize must be changed directly. This also handles",
+          "source_sha256": "7aaee246ec7e07c0",
+          "translation": "objeto; seu FontSize deve ser alterado diretamente. Isso também trata",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/ak_increaseFigureItems.m#16",
+          "kind": "comment",
+          "line": 53,
+          "end_line": 53,
+          "source": "legends whose Interpreter is 'latex'.",
+          "source_sha256": "4dd548e8c598d076",
+          "translation": "legendas cujo Interpreter é 'latex'.",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/ak_increaseFigureItems.m#17",
+          "kind": "comment",
+          "line": 58,
+          "end_line": 58,
+          "source": "Preserve the historical larger size for the explicit",
+          "source_sha256": "2cad27a56f6a9697",
+          "translation": "Preservar o tamanho maior histórico para o explícito",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/ak_increaseFigureItems.m#18",
+          "kind": "comment",
+          "line": 59,
+          "end_line": 59,
+          "source": "'legendInLatex' option. For 'wider' and 'font12Only', use",
+          "source_sha256": "a9d5a4118ab54b10",
+          "translation": "opção 'legendInLatex'. Para 'wider' e 'font12Only', use",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/ak_increaseFigureItems.m#19",
+          "kind": "comment",
+          "line": 60,
+          "end_line": 60,
+          "source": "the same 12-point size as the other figure text.",
+          "source_sha256": "95ae3c200da6f1cf",
+          "translation": "o mesmo tamanho de 12 pontos que o restante do texto da figura.",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/ak_increaseFigureItems.m#20",
+          "kind": "comment",
+          "line": 68,
+          "end_line": 68,
+          "source": "Increase line widths and marker sizes only for 'wider' and the",
+          "source_sha256": "4b9533b7add38b73",
+          "translation": "Aumenta as espessuras de linha e os tamanhos dos marcadores apenas para 'wider' e o",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/ak_increaseFigureItems.m#21",
+          "kind": "comment",
+          "line": 69,
+          "end_line": 69,
+          "source": "legacy 'legendInLatex' option.",
+          "source_sha256": "3c58db54ea895dc2",
+          "translation": "opção legada 'legendInLatex'.",
+          "status": "approved"
+        }
+      ]
+    },
+    "MatlabOnly/ak_makedatatip.m": {
+      "code_language": "matlab",
+      "source_encoding": "utf-8",
+      "source_file_sha256": "1beda2af543b31af",
+      "entries": [
+        {
+          "id": "MatlabOnly/ak_makedatatip.m#0",
+          "kind": "comment",
+          "line": 2,
+          "end_line": 2,
+          "source": "function ak_makedatatip(hTarget,position,whereToPlace)",
+          "source_sha256": "ac8783eca8e3b2dd",
+          "translation": "",
+          "status": "skip"
+        },
+        {
+          "id": "MatlabOnly/ak_makedatatip.m#1",
+          "kind": "comment",
+          "line": 3,
+          "end_line": 3,
+          "source": "'whereToPlace' can be 'right' (default),'left','auto', and indicates",
+          "source_sha256": "4ae9d38503329cfe",
+          "translation": "'whereToPlace' pode ser 'right' (padrão),'left','auto', e indica",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/ak_makedatatip.m#2",
+          "kind": "comment",
+          "line": 4,
+          "end_line": 4,
+          "source": "where the the datatip is positioned.",
+          "source_sha256": "92daed6c7bb64d04",
+          "translation": "onde o datatip está posicionado.",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/ak_makedatatip.m#3",
+          "kind": "comment",
+          "line": 5,
+          "end_line": 5,
+          "source": "Example 1 (note that position refers to actual values, not indices):",
+          "source_sha256": "6c30650576b775a2",
+          "translation": "Exemplo 1 (observe que position refere-se aos valores reais, não aos índices):",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/ak_makedatatip.m#4",
+          "kind": "comment",
+          "line": 6,
+          "end_line": 6,
+          "source": "xdata=-10:-0.5:-20;",
+          "source_sha256": "998f38e3db9ea34f",
+          "translation": "",
+          "status": "skip"
+        },
+        {
+          "id": "MatlabOnly/ak_makedatatip.m#5",
+          "kind": "comment",
+          "line": 7,
+          "end_line": 7,
+          "source": "ydata=-2*xdata;",
+          "source_sha256": "c002b88ddf946cf5",
+          "translation": "",
+          "status": "skip"
+        },
+        {
+          "id": "MatlabOnly/ak_makedatatip.m#6",
+          "kind": "comment",
+          "line": 8,
+          "end_line": 8,
+          "source": "h = plot(xdata,ydata);",
+          "source_sha256": "6cd87c6a1d8e3b33",
+          "translation": "",
+          "status": "skip"
+        },
+        {
+          "id": "MatlabOnly/ak_makedatatip.m#7",
+          "kind": "comment",
+          "line": 9,
+          "end_line": 9,
+          "source": "position=[-15 30];",
+          "source_sha256": "9217b55755f94fd2",
+          "translation": "",
+          "status": "skip"
+        },
+        {
+          "id": "MatlabOnly/ak_makedatatip.m#8",
+          "kind": "comment",
+          "line": 10,
+          "end_line": 10,
+          "source": "ak_makedatatip(h,position,'left')",
+          "source_sha256": "900e296d30342ff0",
+          "translation": "",
+          "status": "skip"
+        },
+        {
+          "id": "MatlabOnly/ak_makedatatip.m#9",
+          "kind": "comment",
+          "line": 11,
+          "end_line": 11,
+          "source": "Example 2:",
+          "source_sha256": "d7f0c6750ed0d333",
+          "translation": "Exemplo 2:",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/ak_makedatatip.m#10",
+          "kind": "comment",
+          "line": 12,
+          "end_line": 12,
+          "source": "h=imagesc(magic(6));",
+          "source_sha256": "40e54e254e45943d",
+          "translation": "",
+          "status": "skip"
+        },
+        {
+          "id": "MatlabOnly/ak_makedatatip.m#11",
+          "kind": "comment",
+          "line": 13,
+          "end_line": 13,
+          "source": "position=[3 4];",
+          "source_sha256": "27fbd330c177cb2c",
+          "translation": "",
+          "status": "skip"
+        },
+        {
+          "id": "MatlabOnly/ak_makedatatip.m#12",
+          "kind": "comment",
+          "line": 14,
+          "end_line": 14,
+          "source": "ak_makedatatip(h,position)",
+          "source_sha256": "3c053e029bd8a399",
+          "translation": "",
+          "status": "skip"
+        },
+        {
+          "id": "MatlabOnly/ak_makedatatip.m#13",
+          "kind": "comment",
+          "line": 20,
+          "end_line": 20,
+          "source": "default is 10",
+          "source_sha256": "564701e24785b489",
+          "translation": "o padrão é 10",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/ak_makedatatip.m#14",
+          "kind": "comment",
+          "line": 23,
+          "end_line": 23,
+          "source": "use whereToPlace",
+          "source_sha256": "3ecb7c46485ea26f",
+          "translation": "utilize whereToPlace",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/ak_makedatatip.m#15",
+          "kind": "comment",
+          "line": 32,
+          "end_line": 32,
+          "source": "default",
+          "source_sha256": "37a8eec1ce19687d",
+          "translation": "padrão",
+          "status": "approved"
+        }
+      ]
+    },
+    "MatlabOnly/ak_plotGroupDelay.m": {
+      "code_language": "matlab",
+      "source_encoding": "utf-8",
+      "source_file_sha256": "4473d698471471ac",
+      "entries": [
+        {
+          "id": "MatlabOnly/ak_plotGroupDelay.m#0",
+          "kind": "comment",
+          "line": 2,
+          "end_line": 2,
+          "source": "function ak_plotGroupDelay(B,A)",
+          "source_sha256": "c794de0c693f1bda",
+          "translation": "",
+          "status": "skip"
+        },
+        {
+          "id": "MatlabOnly/ak_plotGroupDelay.m#1",
+          "kind": "comment",
+          "line": 3,
+          "end_line": 3,
+          "source": "Plots both the group delay and phase using plotyy",
+          "source_sha256": "1b55b3145da88d86",
+          "translation": "Plota tanto o atraso de grupo quanto a fase usando plotyy",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/ak_plotGroupDelay.m#2",
+          "kind": "comment",
+          "line": 4,
+          "end_line": 4,
+          "source": "estimate the group delay",
+          "source_sha256": "6ff29b8759e06689",
+          "translation": "estimar o atraso de grupo",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/ak_plotGroupDelay.m#3",
+          "kind": "comment",
+          "line": 5,
+          "end_line": 5,
+          "source": "avoid NaN at first sample",
+          "source_sha256": "dd5a4f1f7f51c7a1",
+          "translation": "evitar NaN na primeira amostra",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/ak_plotGroupDelay.m#4",
+          "kind": "comment",
+          "line": 6,
+          "end_line": 6,
+          "source": "obtain DTFT at 128 points",
+          "source_sha256": "c9adedaeade99fd1",
+          "translation": "obter a DTFT em 128 pontos",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/ak_plotGroupDelay.m#5",
+          "kind": "comment",
+          "line": 7,
+          "end_line": 7,
+          "source": "keep the same size as gd vector",
+          "source_sha256": "0d060e5f520dfdc6",
+          "translation": "manter o mesmo tamanho do vetor gd",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/ak_plotGroupDelay.m#6",
+          "kind": "comment",
+          "line": 8,
+          "end_line": 8,
+          "source": "unwrap the phase for better visualization",
+          "source_sha256": "301bfa1570c20b3c",
+          "translation": "desenrolar a fase (unwrap) para melhor visualização",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/ak_plotGroupDelay.m#7",
+          "kind": "comment",
+          "line": 9,
+          "end_line": 9,
+          "source": "use two distinct y axes",
+          "source_sha256": "ff575f09ce4d6982",
+          "translation": "use dois eixos y distintos",
+          "status": "approved"
+        }
+      ]
+    },
+    "MatlabOnly/snip_appprediction_example.m": {
+      "code_language": "matlab",
+      "source_encoding": "utf-8",
+      "source_file_sha256": "bbf32dd0c26adcf5",
+      "entries": [
+        {
+          "id": "MatlabOnly/snip_appprediction_example.m#0",
+          "kind": "comment",
+          "line": 1,
+          "end_line": 1,
+          "source": "reset number generator. Could use rng('default')",
+          "source_sha256": "9aff73d0ceb0c041",
+          "translation": "reiniciar o gerador de números. Poderia usar rng('default')",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_appprediction_example.m#1",
+          "kind": "comment",
+          "line": 2,
+          "end_line": 2,
+          "source": "1 for AR or 0 for ARMA",
+          "source_sha256": "e1eaf94a27a5c76a",
+          "translation": "1 para AR ou 0 para ARMA",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_appprediction_example.m#2",
+          "kind": "comment",
+          "line": 3,
+          "end_line": 3,
+          "source": "Number of samples",
+          "source_sha256": "f2638c2f7786bb73",
+          "translation": "Número de amostras",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_appprediction_example.m#3",
+          "kind": "comment",
+          "line": 4,
+          "end_line": 4,
+          "source": "innovation: WGN with zero mean and unit variance",
+          "source_sha256": "86655e8fa5ec2846",
+          "translation": "inovação: WGN com média zero e variância unitária",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_appprediction_example.m#4",
+          "kind": "comment",
+          "line": 5,
+          "end_line": 5,
+          "source": "AR process",
+          "source_sha256": "944284e5bc760f21",
+          "translation": "Processo AR",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_appprediction_example.m#5",
+          "kind": "comment",
+          "line": 7,
+          "end_line": 7,
+          "source": "H(z) = Bz/Az is an all-poles filter",
+          "source_sha256": "6f4836773eb40a2b",
+          "translation": "",
+          "status": "skip"
+        },
+        {
+          "id": "MatlabOnly/snip_appprediction_example.m#6",
+          "kind": "comment",
+          "line": 9,
+          "end_line": 9,
+          "source": "realization of an AR (2) process",
+          "source_sha256": "6fc9fb6993ab0f52",
+          "translation": "realização de um processo AR (2)",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_appprediction_example.m#7",
+          "kind": "comment",
+          "line": 10,
+          "end_line": 10,
+          "source": "adopt the correct order of H(z)",
+          "source_sha256": "6fed715111c715f9",
+          "translation": "adotar a ordem correta de H(z)",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_appprediction_example.m#8",
+          "kind": "comment",
+          "line": 11,
+          "end_line": 11,
+          "source": "ARMA process",
+          "source_sha256": "7712f6358d310b51",
+          "translation": "Processo ARMA",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_appprediction_example.m#9",
+          "kind": "comment",
+          "line": 15,
+          "end_line": 15,
+          "source": "realization of innovation process",
+          "source_sha256": "4006ebff90b69bf3",
+          "translation": "realização do processo de inovação",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_appprediction_example.m#10",
+          "kind": "comment",
+          "line": 16,
+          "end_line": 16,
+          "source": "it is not AR, so choose a relatively high value",
+          "source_sha256": "4e13fe246a5982b0",
+          "translation": "não é AR, portanto escolha um valor relativamente alto",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_appprediction_example.m#11",
+          "kind": "comment",
+          "line": 18,
+          "end_line": 18,
+          "source": "prediction, P: order and Pinn: error variance",
+          "source_sha256": "4ce40cd88d88faec",
+          "translation": "predição, P: ordem e Pinn: variância do erro",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_appprediction_example.m#12",
+          "kind": "comment",
+          "line": 19,
+          "end_line": 19,
+          "source": "Given the filter M(z) = 1/A(z), the inverse M^{-1}(z) = A(z)",
+          "source_sha256": "82a38281a1c8f000",
+          "translation": "Dado o filtro M(z) = 1/A(z), o inverso M^{-1}(z) = A(z)",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_appprediction_example.m#13",
+          "kind": "comment",
+          "line": 20,
+          "end_line": 20,
+          "source": "estimates the innovation sequence with X as input:",
+          "source_sha256": "afe249209ba26bb7",
+          "translation": "estima a sequência de inovação com X como entrada:",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_appprediction_example.m#14",
+          "kind": "comment",
+          "line": 21,
+          "end_line": 21,
+          "source": "predict",
+          "source_sha256": "8e9afe9d1df3927e",
+          "translation": "prever",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_appprediction_example.m#15",
+          "kind": "comment",
+          "line": 22,
+          "end_line": 22,
+          "source": "frequency response",
+          "source_sha256": "6c4c28fabd358493",
+          "translation": "resposta em frequência",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_appprediction_example.m#16",
+          "kind": "comment",
+          "line": 23,
+          "end_line": 23,
+          "source": "convert to scaled PSD and avoid zeros",
+          "source_sha256": "3bc94ea1a6a1f405",
+          "translation": "converter para PSD escalonada e evitar zeros",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_appprediction_example.m#17",
+          "kind": "comment",
+          "line": 24,
+          "end_line": 24,
+          "source": "geometric mean: power of innovation",
+          "source_sha256": "0d506cb0e44b9ccd",
+          "translation": "média geométrica: potência da inovação",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_appprediction_example.m#18",
+          "kind": "comment",
+          "line": 25,
+          "end_line": 25,
+          "source": "arithmetic mean: power of input signal",
+          "source_sha256": "6a1b98a525186905",
+          "translation": "média aritmética: potência do sinal de entrada",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_appprediction_example.m#19",
+          "kind": "comment",
+          "line": 26,
+          "end_line": 26,
+          "source": "prediction gain in dB",
+          "source_sha256": "19d560e4bd263eb8",
+          "translation": "ganho de predição em dB",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_appprediction_example.m#20",
+          "kind": "comment",
+          "line": 34,
+          "end_line": 34,
+          "source": "freqz(Bz,Az) %frequency response, if useful",
+          "source_sha256": "ddcacd6c6332356e",
+          "translation": "freqz(Bz,Az) %resposta em frequência, se útil",
+          "status": "approved"
+        }
+      ]
+    },
+    "MatlabOnly/snip_digi_comm_hilbert_filter_design.m": {
+      "code_language": "matlab",
+      "source_encoding": "utf-8",
+      "source_file_sha256": "e7a06137028a2e13",
+      "entries": [
+        {
+          "id": "MatlabOnly/snip_digi_comm_hilbert_filter_design.m#0",
+          "kind": "comment",
+          "line": 1,
+          "end_line": 1,
+          "source": "Filter order",
+          "source_sha256": "9f7a5c7cd8788d93",
+          "translation": "Ordem do filtro",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_digi_comm_hilbert_filter_design.m#1",
+          "kind": "comment",
+          "line": 2,
+          "end_line": 2,
+          "source": "Frequency Vector",
+          "source_sha256": "3e6dc3c137728475",
+          "translation": "Vetor de Frequência",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_digi_comm_hilbert_filter_design.m#2",
+          "kind": "comment",
+          "line": 3,
+          "end_line": 3,
+          "source": "Amplitude Vector",
+          "source_sha256": "98a3f91b2df52331",
+          "translation": "Vetor de amplitude",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_digi_comm_hilbert_filter_design.m#3",
+          "kind": "comment",
+          "line": 4,
+          "end_line": 4,
+          "source": "Weight Vector",
+          "source_sha256": "e41915b1c121acc1",
+          "translation": "Vetor de pesos",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_digi_comm_hilbert_filter_design.m#4",
+          "kind": "comment",
+          "line": 5,
+          "end_line": 5,
+          "source": "design Hilbert filter",
+          "source_sha256": "d75d5f6d893e3318",
+          "translation": "projetar filtro de Hilbert",
+          "status": "approved"
+        }
+      ]
+    },
+    "MatlabOnly/snip_signals_digitize_signals.m": {
+      "code_language": "matlab",
+      "source_encoding": "utf-8",
+      "source_file_sha256": "8ff3c8ca00e2a33f",
+      "entries": [
+        {
+          "id": "MatlabOnly/snip_signals_digitize_signals.m#0",
+          "kind": "comment",
+          "line": 1,
+          "end_line": 1,
+          "source": "sampling frequency",
+          "source_sha256": "5b2aa7da8ad0f71f",
+          "translation": "frequência de amostragem",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_signals_digitize_signals.m#1",
+          "kind": "comment",
+          "line": 2,
+          "end_line": 2,
+          "source": "create audiorecorder object",
+          "source_sha256": "66f529154755f9d8",
+          "translation": "criar objeto audiorecorder",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_signals_digitize_signals.m#2",
+          "kind": "comment",
+          "line": 3,
+          "end_line": 3,
+          "source": "record 5 s and store inside object r",
+          "source_sha256": "88bf8294f296e020",
+          "translation": "gravar 5 s e armazenar dentro do objeto r",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_signals_digitize_signals.m#3",
+          "kind": "comment",
+          "line": 4,
+          "end_line": 4,
+          "source": "retrieve samples as int16",
+          "source_sha256": "0c0eb1c538939178",
+          "translation": "recuperar amostras como int16",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_signals_digitize_signals.m#4",
+          "kind": "comment",
+          "line": 5,
+          "end_line": 5,
+          "source": "convert from int16 to double",
+          "source_sha256": "a9f5fa3f04075531",
+          "translation": "converter de int16 para double",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_signals_digitize_signals.m#5",
+          "kind": "comment",
+          "line": 6,
+          "end_line": 6,
+          "source": "play at the sampling frequency",
+          "source_sha256": "2ba5a270292215f8",
+          "translation": "reproduz na frequência de amostragem",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_signals_digitize_signals.m#6",
+          "kind": "comment",
+          "line": 7,
+          "end_line": 7,
+          "source": "play at half of the sampling freq.",
+          "source_sha256": "3dfef4a02ec67da1",
+          "translation": "reproduz na metade da freq. de amostragem",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_signals_digitize_signals.m#7",
+          "kind": "comment",
+          "line": 8,
+          "end_line": 8,
+          "source": "play at twice the sampling frequency",
+          "source_sha256": "5b71b7069405c25e",
+          "translation": "reproduz no dobro da frequência de amostragem",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_signals_digitize_signals.m#8",
+          "kind": "comment",
+          "line": 9,
+          "end_line": 9,
+          "source": "keep only half of the samples",
+          "source_sha256": "73b4388032f60d52",
+          "translation": "manter apenas metade das amostras",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_signals_digitize_signals.m#9",
+          "kind": "comment",
+          "line": 10,
+          "end_line": 10,
+          "source": "play at the original sampling frequency",
+          "source_sha256": "91148e56acbabde7",
+          "translation": "reproduz na frequência de amostragem original",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_signals_digitize_signals.m#10",
+          "kind": "comment",
+          "line": 11,
+          "end_line": 11,
+          "source": "vector with twice the size of x",
+          "source_sha256": "216a72102eb5429e",
+          "translation": "vetor com o dobro do tamanho de x",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_signals_digitize_signals.m#11",
+          "kind": "comment",
+          "line": 12,
+          "end_line": 12,
+          "source": "copy x into odd elements of z (even are 0)",
+          "source_sha256": "110eac0622d93ff2",
+          "translation": "copiar x nos elementos ímpares de z (os pares são 0)",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_signals_digitize_signals.m#12",
+          "kind": "comment",
+          "line": 13,
+          "end_line": 13,
+          "source": "play at the original sampling frequency",
+          "source_sha256": "91148e56acbabde7",
+          "translation": "reproduz na frequência de amostragem original",
+          "status": "approved"
+        }
+      ]
+    },
+    "MatlabOnly/snip_signals_realtimeLoopback.m": {
+      "code_language": "matlab",
+      "source_encoding": "utf-8",
+      "source_file_sha256": "5069d457a9d80c6a",
+      "entries": [
+        {
+          "id": "MatlabOnly/snip_signals_realtimeLoopback.m#0",
+          "kind": "comment",
+          "line": 1,
+          "end_line": 1,
+          "source": "define sampling rate (Hz)",
+          "source_sha256": "030088f9e1b2188b",
+          "translation": "definir taxa de amostragem (Hz)",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_signals_realtimeLoopback.m#1",
+          "kind": "comment",
+          "line": 2,
+          "end_line": 2,
+          "source": "cosine frequency (Hz)",
+          "source_sha256": "5d139c6e1c370ac9",
+          "translation": "frequência do cosseno (Hz)",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_signals_realtimeLoopback.m#2",
+          "kind": "comment",
+          "line": 3,
+          "end_line": 3,
+          "source": "duration of recording, in seconds",
+          "source_sha256": "ba1f872e8f3b2787",
+          "translation": "duração da gravação, em segundos",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_signals_realtimeLoopback.m#3",
+          "kind": "comment",
+          "line": 5,
+          "end_line": 5,
+          "source": "infinite loop, stop with CTRL+C",
+          "source_sha256": "0115fc50f12990ac",
+          "translation": "loop infinito, pare com CTRL+C",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_signals_realtimeLoopback.m#4",
+          "kind": "comment",
+          "line": 9,
+          "end_line": 9,
+          "source": "graph in time domain ",
+          "source_sha256": "159c0baa4e76fe7b",
+          "translation": "gráfico no domínio do tempo ",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_signals_realtimeLoopback.m#5",
+          "kind": "comment",
+          "line": 10,
+          "end_line": 10,
+          "source": "in frequency domain",
+          "source_sha256": "fe4744a780426788",
+          "translation": "no domínio da frequência",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_signals_realtimeLoopback.m#6",
+          "kind": "comment",
+          "line": 11,
+          "end_line": 11,
+          "source": "Force the graphics to update immediately inside the loop",
+          "source_sha256": "11a24c00d332f9e7",
+          "translation": "Força a atualização imediata dos gráficos dentro do laço",
+          "status": "approved"
+        }
+      ]
+    },
+    "MatlabOnly/snip_signals_realtimeWithDspSystem.m": {
+      "code_language": "matlab",
+      "source_encoding": "utf-8",
+      "source_file_sha256": "6128335492d3f8d3",
+      "entries": [
+        {
+          "id": "MatlabOnly/snip_signals_realtimeWithDspSystem.m#0",
+          "kind": "comment",
+          "line": 1,
+          "end_line": 1,
+          "source": "choose 1 (spectrum analyzer) or 2 (digital filter)",
+          "source_sha256": "0d9cef3971a65398",
+          "translation": "escolha 1 (analisador de espectro) ou 2 (filtro digital)",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_signals_realtimeWithDspSystem.m#1",
+          "kind": "comment",
+          "line": 2,
+          "end_line": 2,
+          "source": "define sampling rate (Hz)",
+          "source_sha256": "030088f9e1b2188b",
+          "translation": "definir taxa de amostragem (Hz)",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_signals_realtimeWithDspSystem.m#2",
+          "kind": "comment",
+          "line": 3,
+          "end_line": 3,
+          "source": "create an audio recorder object:",
+          "source_sha256": "b86db75a16d97ce4",
+          "translation": "criar um objeto gravador de áudio:",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_signals_realtimeWithDspSystem.m#3",
+          "kind": "comment",
+          "line": 6,
+          "end_line": 6,
+          "source": "spectrum analyzer object",
+          "source_sha256": "f227fd140c13fb1b",
+          "translation": "objeto analisador de espectro",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_signals_realtimeWithDspSystem.m#4",
+          "kind": "comment",
+          "line": 8,
+          "end_line": 8,
+          "source": "4-th order lowpass Butterworth filter",
+          "source_sha256": "2c4e5f6b4f9aff4a",
+          "translation": "Filtro Butterworth passa-baixas de 4ª ordem",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_signals_realtimeWithDspSystem.m#5",
+          "kind": "comment",
+          "line": 9,
+          "end_line": 9,
+          "source": "initialize the filter's memory",
+          "source_sha256": "b4e79d7db5ac1b92",
+          "translation": "inicializar a memória do filtro",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_signals_realtimeWithDspSystem.m#6",
+          "kind": "comment",
+          "line": 10,
+          "end_line": 10,
+          "source": "create audio player",
+          "source_sha256": "a51627c3bcc128a4",
+          "translation": "criar reprodutor de áudio",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_signals_realtimeWithDspSystem.m#7",
+          "kind": "comment",
+          "line": 13,
+          "end_line": 13,
+          "source": "infinite loop, stop with CTRL+C",
+          "source_sha256": "0115fc50f12990ac",
+          "translation": "loop infinito, pare com CTRL+C",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_signals_realtimeWithDspSystem.m#8",
+          "kind": "comment",
+          "line": 14,
+          "end_line": 14,
+          "source": "record audio",
+          "source_sha256": "bf2d28718eabcaca",
+          "translation": "gravar áudio",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_signals_realtimeWithDspSystem.m#9",
+          "kind": "comment",
+          "line": 15,
+          "end_line": 15,
+          "source": "spectrum analyzer",
+          "source_sha256": "ed442b3f66fe1abc",
+          "translation": "analisador de espectro",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_signals_realtimeWithDspSystem.m#10",
+          "kind": "comment",
+          "line": 16,
+          "end_line": 16,
+          "source": "observe audio in frequency domain",
+          "source_sha256": "f6908f36e387925f",
+          "translation": "observar o áudio no domínio da frequência",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_signals_realtimeWithDspSystem.m#11",
+          "kind": "comment",
+          "line": 17,
+          "end_line": 17,
+          "source": "perform digital filtering",
+          "source_sha256": "b5fb556473669650",
+          "translation": "realiza a filtragem digital",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_signals_realtimeWithDspSystem.m#12",
+          "kind": "comment",
+          "line": 19,
+          "end_line": 19,
+          "source": "send filtered audio to player",
+          "source_sha256": "dc3f047a5ef773f5",
+          "translation": "enviar áudio filtrado para o reprodutor",
+          "status": "approved"
+        }
+      ]
+    },
+    "MatlabOnly/snip_signals_recordblocking.m": {
+      "code_language": "matlab",
+      "source_encoding": "utf-8",
+      "source_file_sha256": "d92b18ad97966cf2",
+      "entries": [
+        {
+          "id": "MatlabOnly/snip_signals_recordblocking.m#0",
+          "kind": "comment",
+          "line": 1,
+          "end_line": 1,
+          "source": "create audiorecorder object",
+          "source_sha256": "66f529154755f9d8",
+          "translation": "criar objeto audiorecorder",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_signals_recordblocking.m#1",
+          "kind": "comment",
+          "line": 2,
+          "end_line": 2,
+          "source": "record 5 seconds and store inside r",
+          "source_sha256": "5b2ffbe2b40f4ee0",
+          "translation": "gravar 5 segundos e armazenar dentro de r",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_signals_recordblocking.m#2",
+          "kind": "comment",
+          "line": 3,
+          "end_line": 3,
+          "source": "playback the sound",
+          "source_sha256": "4e0a25c97b597d87",
+          "translation": "reproduzir o som",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_signals_recordblocking.m#3",
+          "kind": "comment",
+          "line": 4,
+          "end_line": 4,
+          "source": "extract samples as int16",
+          "source_sha256": "a1370e02cf914ae3",
+          "translation": "extrair amostras como int16",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_signals_recordblocking.m#4",
+          "kind": "comment",
+          "line": 5,
+          "end_line": 5,
+          "source": "show the graph",
+          "source_sha256": "074c07d09dbad905",
+          "translation": "mostrar o gráfico",
+          "status": "approved"
+        }
+      ]
+    },
+    "MatlabOnly/snip_signals_wavwrite.m": {
+      "code_language": "matlab",
+      "source_encoding": "utf-8",
+      "source_file_sha256": "e2a3e6b93ae4c9c4",
+      "entries": [
+        {
+          "id": "MatlabOnly/snip_signals_wavwrite.m#0",
+          "kind": "comment",
+          "line": 1,
+          "end_line": 1,
+          "source": "example, as column vector",
+          "source_sha256": "622cbdd89ebae537",
+          "translation": "exemplo, como vetor coluna",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_signals_wavwrite.m#1",
+          "kind": "comment",
+          "line": 2,
+          "end_line": 2,
+          "source": "write as 16-bits",
+          "source_sha256": "6b12815f86c59eaa",
+          "translation": "escrever como 16 bits",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_signals_wavwrite.m#2",
+          "kind": "comment",
+          "line": 3,
+          "end_line": 3,
+          "source": "avoid normalization",
+          "source_sha256": "8cb54cfcc2c96503",
+          "translation": "evitar normalização",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_signals_wavwrite.m#3",
+          "kind": "comment",
+          "line": 4,
+          "end_line": 4,
+          "source": "should return true",
+          "source_sha256": "c922991e57bcfe9c",
+          "translation": "deve retornar true",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_signals_wavwrite.m#4",
+          "kind": "comment",
+          "line": 5,
+          "end_line": 5,
+          "source": "compare with double representation",
+          "source_sha256": "b6cef5323751e061",
+          "translation": "comparar com representação double",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_signals_wavwrite.m#5",
+          "kind": "comment",
+          "line": 6,
+          "end_line": 6,
+          "source": "convert from int16",
+          "source_sha256": "b78854d92097c8b2",
+          "translation": "converter de int16",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_signals_wavwrite.m#6",
+          "kind": "comment",
+          "line": 7,
+          "end_line": 7,
+          "source": "normalize",
+          "source_sha256": "768207cf3cf6d5aa",
+          "translation": "normalizar",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_signals_wavwrite.m#7",
+          "kind": "comment",
+          "line": 8,
+          "end_line": 8,
+          "source": "with normalization",
+          "source_sha256": "0ac62e46db5d10be",
+          "translation": "com normalização",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_signals_wavwrite.m#8",
+          "kind": "comment",
+          "line": 9,
+          "end_line": 9,
+          "source": "should return true",
+          "source_sha256": "c922991e57bcfe9c",
+          "translation": "deve retornar true",
+          "status": "approved"
+        }
+      ]
+    },
+    "MatlabOnly/snip_systems_bandstop_conversion.m": {
+      "code_language": "matlab",
+      "source_encoding": "utf-8",
+      "source_file_sha256": "4b75376f65cde30c",
+      "entries": [
+        {
+          "id": "MatlabOnly/snip_systems_bandstop_conversion.m#0",
+          "kind": "comment",
+          "line": 1,
+          "end_line": 1,
+          "source": "cutoff (normalized) frequency of prototype filter",
+          "source_sha256": "bfabc6ec284c9bc5",
+          "translation": "frequência de corte (normalizada) do filtro protótipo",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_systems_bandstop_conversion.m#1",
+          "kind": "comment",
+          "line": 2,
+          "end_line": 2,
+          "source": "stopband cutoff frequencies",
+          "source_sha256": "c5177d73c82f40a5",
+          "translation": "frequências de corte da banda de rejeição",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_systems_bandstop_conversion.m#2",
+          "kind": "comment",
+          "line": 3,
+          "end_line": 3,
+          "source": "order of prototype filter",
+          "source_sha256": "cc812416ac6ece37",
+          "translation": "ordem do filtro protótipo",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_systems_bandstop_conversion.m#3",
+          "kind": "comment",
+          "line": 4,
+          "end_line": 4,
+          "source": "Butterworth prototype",
+          "source_sha256": "4f07e623be004fc0",
+          "translation": "Protótipo Butterworth",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_systems_bandstop_conversion.m#4",
+          "kind": "comment",
+          "line": 5,
+          "end_line": 5,
+          "source": "Bandstop Butterworth",
+          "source_sha256": "6ba99790d091a863",
+          "translation": "Butterworth rejeita-faixa",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_systems_bandstop_conversion.m#5",
+          "kind": "comment",
+          "line": 6,
+          "end_line": 6,
+          "source": "Elliptic prototype",
+          "source_sha256": "a6559ac194938ed1",
+          "translation": "Protótipo elíptico",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_systems_bandstop_conversion.m#6",
+          "kind": "comment",
+          "line": 7,
+          "end_line": 7,
+          "source": "Bandstop elliptic",
+          "source_sha256": "281af13d6a6c486f",
+          "translation": "Elíptico rejeita-faixa",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_systems_bandstop_conversion.m#7",
+          "kind": "comment",
+          "line": 8,
+          "end_line": 8,
+          "source": "compare freq. responses",
+          "source_sha256": "02a6fd7e7fab8743",
+          "translation": "comparar respostas em freq.",
+          "status": "approved"
+        }
+      ]
+    },
+    "MatlabOnly/snip_systems_filter_conversion.m": {
+      "code_language": "matlab",
+      "source_encoding": "utf-8",
+      "source_file_sha256": "537d75af7c8dd55b",
+      "entries": [
+        {
+          "id": "MatlabOnly/snip_systems_filter_conversion.m#0",
+          "kind": "comment",
+          "line": 1,
+          "end_line": 1,
+          "source": "filter order",
+          "source_sha256": "ec1f2e7e840c389e",
+          "translation": "ordem do filtro",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_systems_filter_conversion.m#1",
+          "kind": "comment",
+          "line": 2,
+          "end_line": 2,
+          "source": "prototype with cutoff=1 rad/s",
+          "source_sha256": "2c2fe480b944f679",
+          "translation": "protótipo com cutoff=1 rad/s",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_systems_filter_conversion.m#2",
+          "kind": "comment",
+          "line": 3,
+          "end_line": 3,
+          "source": "convert to cutoff=100 rad/s",
+          "source_sha256": "61cad647403d5160",
+          "translation": "converter para cutoff=100 rad/s",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_systems_filter_conversion.m#3",
+          "kind": "comment",
+          "line": 4,
+          "end_line": 4,
+          "source": "plot mag (linear scale) and phase",
+          "source_sha256": "92e5b61bc9767435",
+          "translation": "plotar mag (escala linear) e fase",
+          "status": "approved"
+        }
+      ]
+    },
+    "MatlabOnly/snip_systems_lowpass_to_bandpass.m": {
+      "code_language": "matlab",
+      "source_encoding": "utf-8",
+      "source_file_sha256": "5f7b60bf203dfacc",
+      "entries": [
+        {
+          "id": "MatlabOnly/snip_systems_lowpass_to_bandpass.m#0",
+          "kind": "comment",
+          "line": 1,
+          "end_line": 1,
+          "source": "prototype order (bandpass order is 2N = 8)",
+          "source_sha256": "a586a458210bf1dc",
+          "translation": "ordem do protótipo (a ordem passa-faixa é 2N = 8)",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_systems_lowpass_to_bandpass.m#1",
+          "kind": "comment",
+          "line": 2,
+          "end_line": 2,
+          "source": "prototype with cutoff=1 rad/s",
+          "source_sha256": "2c2fe480b944f679",
+          "translation": "protótipo com cutoff=1 rad/s",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_systems_lowpass_to_bandpass.m#2",
+          "kind": "comment",
+          "line": 3,
+          "end_line": 3,
+          "source": "convert to cutoff=50 rad/s",
+          "source_sha256": "6c238d421c6fa30f",
+          "translation": "converter para cutoff=50 rad/s",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_systems_lowpass_to_bandpass.m#3",
+          "kind": "comment",
+          "line": 4,
+          "end_line": 4,
+          "source": "plot mag (linear scale) and phase",
+          "source_sha256": "92e5b61bc9767435",
+          "translation": "plotar mag (escala linear) e fase",
+          "status": "approved"
+        }
+      ]
+    },
+    "MatlabOnly/snip_systems_Matlab_coef_quant.m": {
+      "code_language": "matlab",
+      "source_encoding": "utf-8",
+      "source_file_sha256": "d1aa9f503521bea2",
+      "entries": [
+        {
+          "id": "MatlabOnly/snip_systems_Matlab_coef_quant.m#0",
+          "kind": "comment",
+          "line": 1,
+          "end_line": 1,
+          "source": "number of bits for integer part",
+          "source_sha256": "d229cfe84dc01f45",
+          "translation": "número de bits para a parte inteira",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_systems_Matlab_coef_quant.m#1",
+          "kind": "comment",
+          "line": 2,
+          "end_line": 2,
+          "source": "number of bits for decimal part",
+          "source_sha256": "94f4d2050b30863c",
+          "translation": "número de bits para a parte decimal",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_systems_Matlab_coef_quant.m#2",
+          "kind": "comment",
+          "line": 3,
+          "end_line": 3,
+          "source": "total number of bits, including sign bit",
+          "source_sha256": "fb06d517ce1fd7d2",
+          "translation": "número total de bits, incluindo o bit de sinal",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_systems_Matlab_coef_quant.m#3",
+          "kind": "comment",
+          "line": 4,
+          "end_line": 4,
+          "source": "use signed numbers (i.e., not \"unsigned\")",
+          "source_sha256": "f02c0de427e4a04f",
+          "translation": "use números com sinal (isto é, não \"unsigned\")",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_systems_Matlab_coef_quant.m#4",
+          "kind": "comment",
+          "line": 5,
+          "end_line": 5,
+          "source": "quantize coefficients of B(z) using Q7.8",
+          "source_sha256": "d49d23f67196f2cb",
+          "translation": "quantizar coeficientes de B(z) usando Q7.8",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_systems_Matlab_coef_quant.m#5",
+          "kind": "comment",
+          "line": 6,
+          "end_line": 6,
+          "source": "quantize coefficients of A(z) using Q7.8",
+          "source_sha256": "0e77ef16854f2d90",
+          "translation": "quantizar coeficientes de A(z) usando Q7.8",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_systems_Matlab_coef_quant.m#6",
+          "kind": "comment",
+          "line": 7,
+          "end_line": 7,
+          "source": "cast to double before manipulating",
+          "source_sha256": "f64dd53ad121bc9f",
+          "translation": "converter para double antes de manipular",
+          "status": "approved"
+        }
+      ]
+    },
+    "MatlabOnly/snip_systems_realtimeLoopback.m": {
+      "code_language": "matlab",
+      "source_encoding": "utf-8",
+      "source_file_sha256": "2eb9f8916c680b72",
+      "entries": [
+        {
+          "id": "MatlabOnly/snip_systems_realtimeLoopback.m#0",
+          "kind": "comment",
+          "line": 1,
+          "end_line": 1,
+          "source": "sampling rate, must be the same as Java code",
+          "source_sha256": "764c82c6b6904f6b",
+          "translation": "taxa de amostragem, deve ser a mesma do código Java",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_systems_realtimeLoopback.m#1",
+          "kind": "comment",
+          "line": 2,
+          "end_line": 2,
+          "source": "number of samples for DAC and ADC of soundboard",
+          "source_sha256": "03d79fd1e34ba3fd",
+          "translation": "número de amostras para DAC e ADC da placa de som",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_systems_realtimeLoopback.m#2",
+          "kind": "comment",
+          "line": 3,
+          "end_line": 3,
+          "source": "eternal loop, break it with CTRL+C",
+          "source_sha256": "2f3add93a8dd610e",
+          "translation": "laço eterno, interrompa com CTRL+C",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_systems_realtimeLoopback.m#3",
+          "kind": "comment",
+          "line": 4,
+          "end_line": 4,
+          "source": "generate white Gaussian noise",
+          "source_sha256": "1e5de8986faba5fb",
+          "translation": "gerar ruído branco gaussiano",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_systems_realtimeLoopback.m#4",
+          "kind": "comment",
+          "line": 5,
+          "end_line": 5,
+          "source": "non-blocking playback",
+          "source_sha256": "7370096d4d6f8e3e",
+          "translation": "reprodução não bloqueante",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_systems_realtimeLoopback.m#5",
+          "kind": "comment",
+          "line": 6,
+          "end_line": 6,
+          "source": "record",
+          "source_sha256": "70ce871f8a3d3fb4",
+          "translation": "gravar",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_systems_realtimeLoopback.m#6",
+          "kind": "comment",
+          "line": 7,
+          "end_line": 7,
+          "source": "graph in time domain ",
+          "source_sha256": "159c0baa4e76fe7b",
+          "translation": "gráfico no domínio do tempo ",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_systems_realtimeLoopback.m#7",
+          "kind": "comment",
+          "line": 8,
+          "end_line": 8,
+          "source": "in frequency domain",
+          "source_sha256": "fe4744a780426788",
+          "translation": "no domínio da frequência",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_systems_realtimeLoopback.m#8",
+          "kind": "comment",
+          "line": 9,
+          "end_line": 9,
+          "source": "Force the graphics to update immediately inside the loop",
+          "source_sha256": "11a24c00d332f9e7",
+          "translation": "Força a atualização imediata dos gráficos dentro do laço",
+          "status": "approved"
+        }
+      ]
+    },
+    "MatlabOnly/snip_transforms_ilaplace.m": {
+      "code_language": "matlab",
+      "source_encoding": "utf-8",
+      "source_file_sha256": "fb6d18432b997032",
+      "entries": [
+        {
+          "id": "MatlabOnly/snip_transforms_ilaplace.m#0",
+          "kind": "comment",
+          "line": 1,
+          "end_line": 1,
+          "source": "defines s as a symbolic variable",
+          "source_sha256": "6cbb396b4013bcd9",
+          "translation": "define s como uma variável simbólica",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_transforms_ilaplace.m#1",
+          "kind": "comment",
+          "line": 2,
+          "end_line": 2,
+          "source": "choose poles and zeros",
+          "source_sha256": "56e15ad71b45b89b",
+          "translation": "escolha polos e zeros",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_transforms_ilaplace.m#2",
+          "kind": "comment",
+          "line": 3,
+          "end_line": 3,
+          "source": "define X(s)",
+          "source_sha256": "f7923acdeec7dfa5",
+          "translation": "definir X(s)",
+          "status": "approved"
+        },
+        {
+          "id": "MatlabOnly/snip_transforms_ilaplace.m#3",
+          "kind": "comment",
+          "line": 4,
+          "end_line": 4,
+          "source": "Matlab's inverse unilateral Laplace transform",
+          "source_sha256": "c104bdb7bf3b8c26",
+          "translation": "Transformada inversa unilateral de Laplace do MATLAB",
+          "status": "approved"
+        }
+      ]
+    }
+  }
+}

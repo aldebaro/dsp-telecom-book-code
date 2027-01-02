@@ -1,0 +1,56 @@
+name: Publish Localized Code (pt-BR Branch & Release ZIPs)
+
+on:
+  push:
+    branches: [master]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-publish-pt-br:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout canonical master
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run i18n unit and equivalence tests
+        run: python i18n/scripts/test_i18n.py
+
+      - name: Generate localized pt-BR tree
+        run: python i18n/scripts/apply.py --lang pt-BR --out build/pt-BR --branch-readme
+
+      - name: Validate catalogs and generated executable equivalence
+        run: python i18n/scripts/validate.py --lang pt-BR --build-dir build/pt-BR
+
+      - name: Publish read-only orphan pt-BR branch
+        if: github.ref == 'refs/heads/master' || github.event_name == 'workflow_dispatch'
+        run: |
+          SRC_SHA=$(git rev-parse --short HEAD)
+          cd build/pt-BR
+          git init -b pt-BR
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "AI-GENERATED: auto-generated pt-BR localization from master@${SRC_SHA}"
+          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          git push --force origin pt-BR
+
+      - name: Package EN and PT-BR ZIPs on version tags
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          mkdir -p dist
+          git archive --format=zip --prefix="dsp-telecom-book-code-en-${TAG}/" HEAD -o "dist/dsp-telecom-book-code-en-${TAG}.zip"
+          (cd build/pt-BR && zip -rq "../../dist/dsp-telecom-book-code-pt-BR-${TAG}.zip" .)
+          gh release create "${TAG}" dist/*.zip --title "DSP & Telecom Book Code ${TAG}" --notes "Canonical English and Brazilian Portuguese (pt-BR) code distributions generated from ${TAG}." || \
+          gh release upload "${TAG}" dist/*.zip --clobber

@@ -1,0 +1,1395 @@
+{
+  "schema_version": 1,
+  "language": "pt-BR",
+  "folder": "GuidedProjectNotebooks",
+  "files": {
+    "GuidedProjectNotebooks/Ch1_Signals/batch_processing.ipynb": {
+      "code_language": "ipynb",
+      "source_encoding": "utf-8",
+      "source_file_sha256": "1847fe69ddfa0f77",
+      "entries": [
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/batch_processing.ipynb#cell0",
+          "kind": "markdown_cell",
+          "line": 1,
+          "end_line": 2,
+          "source": "<a href=\"https://colab.research.google.com/github/lasseufpa/dsp-notebooks/blob/main/template_notebook.ipynb\n\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>",
+          "source_sha256": "494f3f1e19439d9f",
+          "translation": "",
+          "status": "skip"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/batch_processing.ipynb#cell1",
+          "kind": "markdown_cell",
+          "line": 1,
+          "end_line": 3,
+          "source": "# Batch Processing of Signals in Files\n\n**Last review:** November 30, 2025",
+          "source_sha256": "7f1c64982707a400",
+          "translation": "# Processamento em Lote de Sinais em Arquivos\n\n**Última revisão:** 30 de novembro de 2025",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/batch_processing.ipynb#cell2",
+          "kind": "markdown_cell",
+          "line": 1,
+          "end_line": 6,
+          "source": "## Instructions\n\n### Dataset Selection\n- Select your own dataset from the internet, or consult with your instructor regarding which dataset to use (e.g., TIMIT, ECG MIT-BIH, ogg_files_train_audio, etc.)\n- Create Python scripts to perform the required tasks and develop a thorough understanding of the source code and results.\n- You may (and should) use tools such as Copilot in VS Code and LLMs such as ChatGPT, but you must fully understand the complete code you write.",
+          "source_sha256": "702e5fbcfb95f6ab",
+          "translation": "## Instruções\n\n### Seleção do Conjunto de Dados\n- Selecione seu próprio conjunto de dados na internet ou consulte seu instrutor sobre qual conjunto de dados utilizar (por exemplo, TIMIT, ECG MIT-BIH, ogg_files_train_audio, etc.).\n- Crie scripts em Python para realizar as tarefas solicitadas e desenvolva uma compreensão aprofundada do código-fonte e dos resultados.\n- Você pode (e deve) usar ferramentas como o Copilot no VS Code e LLMs como o ChatGPT, mas precisa compreender integralmente todo o código que escrever.",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/batch_processing.ipynb#cell3",
+          "kind": "markdown_cell",
+          "line": 1,
+          "end_line": 19,
+          "source": "### Important Guidelines\n\n#### Avoid Magic Numbers\n- **Never use hardcoded values** scattered throughout your code\n- Instead, define named constants at the top of your script with explanatory comments\n- **Bad example:**\n  ```python\n  for i in range(100):  # What does 100 mean?\n  ```\n- **Good example:**\n  ```python\n  SEGMENT_SIZE = 100  # Process audio in 100-sample segments\n  for i in range(SEGMENT_SIZE):\n  ```\n\n#### Use Functions Effectively\n- Create reusable functions/methods whenever appropriate\n- This improves code readability, maintainability, and testability\n- Avoid repetitive code by extracting common operations into functions",
+          "source_sha256": "46cc006e4744232c",
+          "translation": "### Diretrizes Importantes\n\n#### Evite Números Mágicos\n- **Nunca use valores fixos diretamente no código (hardcoded)** espalhados pelo programa\n- Em vez disso, defina constantes nomeadas no topo do seu script com comentários explicativos\n- **Mau exemplo:**\n  ```python\n  for i in range(100):  # What does 100 mean?\n  ```\n- **Bom exemplo:**\n  ```python\n  SEGMENT_SIZE = 100  # Process audio in 100-sample segments\n  for i in range(SEGMENT_SIZE):\n  ```\n\n#### Use Funções de Forma Eficaz\n- Crie funções/métodos reutilizáveis sempre que apropriado\n- Isso melhora a legibilidade, a manutenibilidade e a testabilidade do código\n- Evite código repetitivo extraindo operações comuns para funções",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/batch_processing.ipynb#cell4",
+          "kind": "markdown_cell",
+          "line": 1,
+          "end_line": 22,
+          "source": "## Part I: Batch Processing of Multiple Files\n\n### Objective\nImplement recursive file discovery and batch processing with segmental analysis.\n\n### Tasks\n\n1. **Search for files recursively**\n   - Recursively search for all files with a given extension within a folder\n   - Store all file paths in a Pandas DataFrame\n   - Save the DataFrame as a CSV text file\n\n2. **Process each file in a loop**\n   - Read the contents of each file (signal waveform, image, etc.)\n   \n   - **Process segments within each file** (e.g., windows of N=100 samples or blocks of 8×8 pixels):\n     - Calculate the energy $e_i$ of the i-th segment and store in an array\n     - Print the energy of each segment/block to standard output\n   \n   - **Visualization**\n     - Plot the signal information and its segmental energy using `subplot(2,1,1)` and `subplot(2,1,2)`\n     - Display the signal waveform in one subplot and the energy curve (energy per segment) in the other",
+          "source_sha256": "4544580f69a7a6a9",
+          "translation": "## Parte I: Processamento em Lote de Múltiplos Arquivos\n\n### Objetivo\nImplementar a busca recursiva de arquivos e o processamento em lote com análise por segmentos.\n\n### Tarefas\n\n1. **Buscar arquivos recursivamente**\n   - Buscar recursivamente todos os arquivos com uma determinada extensão dentro de uma pasta\n   - Armazenar todos os caminhos de arquivos em um DataFrame do Pandas\n   - Salvar o DataFrame como um arquivo de texto CSV\n\n2. **Processar cada arquivo em um laço**\n   - Ler o conteúdo de cada arquivo (forma de onda do sinal, imagem, etc.)\n   \n   - **Processar segmentos dentro de cada arquivo** (por exemplo, janelas de N=100 amostras ou blocos de 8×8 pixels):\n     - Calcular a energia $e_i$ do i-ésimo segmento e armazenar em um array\n     - Imprimir a energia de cada segmento/bloco na saída padrão\n   \n   - **Visualização**\n     - Plotar as informações do sinal e sua energia por segmento usando `subplot(2,1,1)` e `subplot(2,1,2)`\n     - Exibir a forma de onda do sinal em um subplot e a curva de energia (energia por segmento) no outro",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/batch_processing.ipynb#cell5",
+          "kind": "markdown_cell",
+          "line": 1,
+          "end_line": 18,
+          "source": "## Part II: Histogram Calculation of Amplitudes\n\n### Objective\nCompute signal statistics and amplitude histograms for each file in the dataset.\n\n### Tasks\n\n1. **Learn file properties**\n   - Determine the sampling interval $T_s$ (in seconds) for each waveform file in the dataset\n   - Use $T_s$ to calculate the duration of each waveform or segment\n\n2. **Calculate statistics**\n   - Perform similar processing as Part I to compute statistics for each file:\n     - **Amplitude statistics:** minimum, maximum, and mean amplitude\n     - **Duration statistics:** minimum, maximum, and mean duration (if working with waveforms)\n\n3. **Generate histograms**\n   - In a loop, calculate and display the histogram of amplitudes for each waveform file in the dataset",
+          "source_sha256": "c2ac670881e10b0d",
+          "translation": "## Parte II: Cálculo de Histogramas de Amplitudes\n\n### Objetivo\nCalcular estatísticas do sinal e histogramas de amplitudes para cada arquivo no conjunto de dados.\n\n### Tarefas\n\n1. **Obter as propriedades dos arquivos**\n   - Determinar o intervalo de amostragem $T_s$ (em segundos) para cada arquivo de forma de onda no conjunto de dados\n   - Usar $T_s$ para calcular a duração de cada forma de onda ou segmento\n\n2. **Calcular estatísticas**\n   - Realizar um processamento semelhante ao da Parte I para calcular estatísticas para cada arquivo:\n     - **Estatísticas de amplitude:** amplitude mínima, máxima e média\n     - **Estatísticas de duração:** duração mínima, máxima e média (ao trabalhar com formas de onda)\n\n3. **Gerar histogramas**\n   - Em um laço, calcular e exibir o histograma de amplitudes para cada arquivo de forma de onda no conjunto de dados",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/batch_processing.ipynb#cell6",
+          "kind": "markdown_cell",
+          "line": 1,
+          "end_line": 11,
+          "source": "## Part III: Efficient Processing of Histograms for Large Datasets\n\n### Objective\nCompute a unified histogram across all files in the dataset while minimizing memory usage.\n\n### Tasks\n\n1. **Aggregate histogram computation**\n   - Calculate a single histogram for the entire dataset (combining data from all files)\n   - Ensure memory-efficient processing to handle large numbers of files without excessive memory consumption\n   - The resulting histogram should represent the amplitude distribution across all files in the dataset",
+          "source_sha256": "85139c7189ed1516",
+          "translation": "## Parte III: Processamento Eficiente de Histogramas para Grandes Conjuntos de Dados\n\n### Objetivo\nCalcular um histograma unificado para todos os arquivos no conjunto de dados, minimizando o uso de memória.\n\n### Tarefas\n\n1. **Cálculo agregado do histograma**\n   - Calcular um único histograma para todo o conjunto de dados (combinando os dados de todos os arquivos)\n   - Garantir um processamento eficiente em termos de memória para lidar com grandes quantidades de arquivos sem consumo excessivo de memória\n   - O histograma resultante deve representar a distribuição de amplitudes em todos os arquivos do conjunto de dados",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/batch_processing.ipynb#cell7",
+          "kind": "markdown_cell",
+          "line": 1,
+          "end_line": 22,
+          "source": "## Part IV: Saving Output Files While Preserving Folder Structure \n\n### Objective\nProcess histograms for all files and save results as PNG images while maintaining the input folder hierarchy in the output directory.\n\n### Tasks\n\n1. **Repeat histogram calculation**\n   - Perform the same histogram calculations as Part II\n\n2. **Save histograms as PNG files**\n   - For each file with extension \"myextension\" in the input root folder\n   - Create a corresponding PNG output file with the same name and subfolder structure\n   - **Example:** \n     - Input: `inputfolder\\subfolder1\\subfolder2\\myname.wav`\n     - Output: `outputfolder\\subfolder1\\subfolder2\\myname.png`\n   - `outputfolder` is provided by the user as a command-line argument\n\n3. **Folder management**\n   - Automatically create all necessary folders in the output directory\n   - **Error handling:** Display an error message if `outputfolder` already exists (to prevent overwriting previously generated files)\n",
+          "source_sha256": "e21c481668787aae",
+          "translation": "## Parte IV: Salvando Arquivos de Saída Preservando a Estrutura de Pastas\n\n### Objetivo\nProcessar histogramas para todos os arquivos e salvar os resultados como imagens PNG, mantendo a hierarquia de pastas de entrada no diretório de saída.\n\n### Tarefas\n\n1. **Repetir o cálculo de histogramas**\n   - Realizar os mesmos cálculos de histograma da Parte II\n\n2. **Salvar histogramas como arquivos PNG**\n   - Para cada arquivo com extensão \"myextension\" na pasta raiz de entrada\n   - Criar um arquivo de saída PNG correspondente com o mesmo nome e estrutura de subpastas\n   - **Exemplo:** \n     - Entrada: `inputfolder\\subfolder1\\subfolder2\\myname.wav`\n     - Saída: `outputfolder\\subfolder1\\subfolder2\\myname.png`\n   - `outputfolder` é fornecido pelo usuário como um argumento de linha de comando\n\n3. **Gerenciamento de pastas**\n   - Criar automaticamente todas as pastas necessárias no diretório de saída\n   - **Tratamento de erros:** Exibir uma mensagem de erro caso `outputfolder` já exista (para evitar sobrescrever arquivos gerados anteriormente)\n",
+          "status": "approved"
+        }
+      ]
+    },
+    "GuidedProjectNotebooks/Ch1_Signals/image_quantization.ipynb": {
+      "code_language": "ipynb",
+      "source_encoding": "utf-8",
+      "source_file_sha256": "13dff51326d25fbf",
+      "entries": [
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/image_quantization.ipynb#cell0",
+          "kind": "markdown_cell",
+          "line": 1,
+          "end_line": 2,
+          "source": "<a href=\"https://colab.research.google.com/github/lasseufpa/dsp-notebooks/blob/main/Ch1_Signals/image_quantization.ipynb\n\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>",
+          "source_sha256": "7a007fb1061bdd03",
+          "translation": "",
+          "status": "skip"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/image_quantization.ipynb#cell1",
+          "kind": "markdown_cell",
+          "line": 1,
+          "end_line": 7,
+          "source": "# Install requirements and learn how to use the `lasse-py` module\n\n- `lasse-py` is part of [`dsp-telecom-book-code/lasse-py`](https://github.com/aldebaro/dsp-telecom-book-code/tree/master/lasse-py) (the old standalone `lasseufpa/lasse-py` repo is deprecated).\n- In **Google Colab**, the cell below automatically performs a fast Git sparse checkout (`--depth 1 --filter=blob:none --sparse`) to fetch **only** `lasse-py/` (~200 KB instead of cloning the full repository) and installs it with `pip`.\n- **Locally**, it automatically locates `dsp-telecom-book-code/lasse-py` relative to this notebook (or you can install it once via `pip install -e path/to/dsp-telecom-book-code/lasse-py`).\n\nBefore coding, make sure everything is properly installed.",
+          "source_sha256": "d6562dcf38017a99",
+          "translation": "# Instalar os requisitos e aprender como usar o módulo `lasse-py`\n\n- O `lasse-py` faz parte de [`dsp-telecom-book-code/lasse-py`](https://github.com/aldebaro/dsp-telecom-book-code/tree/master/lasse-py) (o antigo repositório independente `lasseufpa/lasse-py` está obsoleto).\n- No **Google Colab**, a célula abaixo executa automaticamente um sparse checkout rápido do Git (`--depth 1 --filter=blob:none --sparse`) para baixar **apenas** `lasse-py/` (~200 KB em vez de clonar o repositório completo) e o instala com o `pip`.\n- **Localmente**, ela localiza automaticamente `dsp-telecom-book-code/lasse-py` em relação a este notebook (ou você pode instalá-lo uma única vez via `pip install -e path/to/dsp-telecom-book-code/lasse-py`).\n\nAntes de programar, certifique-se de que tudo esteja devidamente instalado.",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/image_quantization.ipynb#cell2#0",
+          "kind": "comment",
+          "line": 1,
+          "end_line": 1,
+          "source": "Locate or install lasse-py (works both in Google Colab and locally)",
+          "source_sha256": "15bf0ecfc28aeca5",
+          "translation": "Localiza ou instala lasse-py (funciona tanto no Google Colab quanto localmente)",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/image_quantization.ipynb#cell2#1",
+          "kind": "comment",
+          "line": 2,
+          "end_line": 2,
+          "source": "In Colab, uses Git blobless sparse checkout so ONLY lasse-py/ is downloaded (~200 KB).",
+          "source_sha256": "f97370ce007df475",
+          "translation": "No Colab, usa sparse checkout sem blobs do Git para que APENAS lasse-py/ seja baixado (~200 KB).",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/image_quantization.ipynb#cell2#2",
+          "kind": "comment",
+          "line": 23,
+          "end_line": 23,
+          "source": "Running locally: auto-locate lasse-py inside dsp-telecom-book-code",
+          "source_sha256": "69b12aefc084e848",
+          "translation": "Executando localmente: localiza automaticamente lasse-py dentro de dsp-telecom-book-code",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/image_quantization.ipynb#cell2#3",
+          "kind": "comment",
+          "line": 28,
+          "end_line": 28,
+          "source": "Fallback: set this to your local dsp-telecom-book-code/lasse-py folder",
+          "source_sha256": "953588edd374eae5",
+          "translation": "Alternativa (fallback): defina isto para sua pasta local dsp-telecom-book-code/lasse-py",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/image_quantization.ipynb#cell2#4",
+          "kind": "comment",
+          "line": 33,
+          "end_line": 33,
+          "source": "Verify that lasse.dsp imports cleanly",
+          "source_sha256": "eaa8f90a5d8199b2",
+          "translation": "Verifica se lasse.dsp é importado corretamente",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/image_quantization.ipynb#cell3",
+          "kind": "markdown_cell",
+          "line": 1,
+          "end_line": 8,
+          "source": "# Execute some tests with quantization\n\nNotice:\n- Each pixel is represented by three bytes, representing three color-values (RGB)\n- It is not recommended to do signal processing with pixels represented by char (8 bits) variables. Roundoff errors will be significant. Convert them to real numbers (float or double)\n- To visualize the image, you may have to convert back from real numbers to unsigned char (values in the range: 0 to 255)\n- The design of a quantizer must take in account the dynamic range and statistics of the input signal. Check them with histograms.\n- Two figures of merit to evaluate your quantizer are MSE and PSNR. Get familiar with them.",
+          "source_sha256": "60f5d4b89aa151cd",
+          "translation": "# Executar alguns testes com quantização\n\nObserve:\n- Cada pixel é representado por três bytes, correspondentes a três valores de cor (RGB)\n- Não é recomendado realizar processamento de sinais com pixels representados por variáveis char (8 bits). Os erros de arredondamento serão significativos. Converta-os para números reais (float ou double)\n- Para visualizar a imagem, pode ser necessário converter novamente os números reais para unsigned char (valores no intervalo de 0 a 255)\n- O projeto de um quantizador deve levar em conta a faixa dinâmica e as estatísticas do sinal de entrada. Verifique-as com histogramas.\n- Duas figuras de mérito para avaliar seu quantizador são o MSE e o PSNR. Familiarize-se com elas.",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/image_quantization.ipynb#cell4#0",
+          "kind": "comment",
+          "line": 8,
+          "end_line": 8,
+          "source": "1) Read from file and show image",
+          "source_sha256": "8b59783276675cbb",
+          "translation": "1) Ler do arquivo e mostrar a imagem",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/image_quantization.ipynb#cell4#1",
+          "kind": "comment",
+          "line": 12,
+          "end_line": 12,
+          "source": "convert PIL image to numpy array",
+          "source_sha256": "483628a89d0bfd59",
+          "translation": "converter imagem PIL para array numpy",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/image_quantization.ipynb#cell4#2",
+          "kind": "comment",
+          "line": 20,
+          "end_line": 20,
+          "source": "2) Quantize image and show",
+          "source_sha256": "170a8fe690b0b4fa",
+          "translation": "2) Quantizar a imagem e exibir",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/image_quantization.ipynb#cell4#3",
+          "kind": "comment",
+          "line": 21,
+          "end_line": 21,
+          "source": "convert from uint8 to double",
+          "source_sha256": "65cda44148aff555",
+          "translation": "converter de uint8 para double",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/image_quantization.ipynb#cell4#4",
+          "kind": "comment",
+          "line": 22,
+          "end_line": 22,
+          "source": "number of bits for quantization",
+          "source_sha256": "debe54bf8a765bb4",
+          "translation": "número de bits para quantização",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/image_quantization.ipynb#cell4#5",
+          "kind": "comment",
+          "line": 23,
+          "end_line": 23,
+          "source": "quantization step",
+          "source_sha256": "6db0ba92ee9ca4c2",
+          "translation": "passo de quantização",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/image_quantization.ipynb#cell4#6",
+          "kind": "comment",
+          "line": 25,
+          "end_line": 25,
+          "source": "Use the UniformQuantizer from lasse-py. Create the object first",
+          "source_sha256": "f4d5f50682d4fed9",
+          "translation": "Usa UniformQuantizer de lasse-py. Crie o objeto primeiro",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/image_quantization.ipynb#cell4#7",
+          "kind": "comment",
+          "line": 33,
+          "end_line": 33,
+          "source": "Quantize the image",
+          "source_sha256": "4cad7257ceeaff66",
+          "translation": "Quantizar a imagem",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/image_quantization.ipynb#cell4#8",
+          "kind": "comment",
+          "line": 39,
+          "end_line": 39,
+          "source": "Plot histograms",
+          "source_sha256": "49ac3cb0f51ea8c2",
+          "translation": "Plotar histogramas",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/image_quantization.ipynb#cell4#9",
+          "kind": "comment",
+          "line": 53,
+          "end_line": 53,
+          "source": "Convert from double to uint8 for display",
+          "source_sha256": "da2faf2b848ac58c",
+          "translation": "Converter de double para uint8 para exibição",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/image_quantization.ipynb#cell4#10",
+          "kind": "comment",
+          "line": 62,
+          "end_line": 62,
+          "source": "3) Calculate MSE",
+          "source_sha256": "2b8907597581de70",
+          "translation": "3) Calcular o MSE",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/image_quantization.ipynb#cell5",
+          "kind": "markdown_cell",
+          "line": 1,
+          "end_line": 15,
+          "source": "# Step 3: Rate-Distortion Analysis using Uniform Quantizers\n\n**Rate-distortion theory** is a classic signal compression topic. A classic textbook is \"Rate distortion theory: A mathematical basis for data compression\", by Toby Berger, Prentice-Hall, 1971.\n\nFrom the MSE distortion measure, one can calculate the **peak signal-to-noise ratio (PSNR)** using the formula: [PSNR on Wikipedia](https://en.wikipedia.org/wiki/Peak_signal-to_noise_ratio)\n\n\n# Task 1\n\nVary the number of bits of your uniform quantizer from 3 to 21 bits per pixel (which corresponds to 1 to 7 bits per color value per pixel) and calculate the mean squared error (MSE) in each case for both images. \nYou shall use lasse.dsp.scalar_quantization from lasse-py. If you have suggestions for improving this module, share with the class and consider pull requests.\n\nThis will create D(R) curves, where the rate R is the abscissa and the distortion D is the ordinate. Instead of MSE, use PSNR in dB as the distortion measure.\n\nObtain D(R) curves for two images: the baboon used previously (also called mandrill) and another image that you choose. ",
+          "source_sha256": "27490c79ae71afaa",
+          "translation": "# Etapa 3: Análise Taxa-Distorção usando Quantizadores Uniformes\n\nA **teoria taxa-distorção** é um tópico clássico de compressão de sinais. Um livro-texto clássico é \"Rate distortion theory: A mathematical basis for data compression\", de Toby Berger, Prentice-Hall, 1971.\n\nA partir da medida de distorção MSE, pode-se calcular a **relação sinal-ruído de pico (PSNR)** usando a fórmula: [PSNR na Wikipédia](https://en.wikipedia.org/wiki/Peak_signal-to-noise_ratio)\n\n\n# Tarefa 1\n\nVarie o número de bits do seu quantizador uniforme de 3 a 21 bits por pixel (o que corresponde a 1 a 7 bits por valor de cor por pixel) e calcule o erro quadrático médio (MSE) em cada caso para ambas as imagens. \nVocê deve usar lasse.dsp.scalar_quantization do lasse-py. Se tiver sugestões para melhorar este módulo, compartilhe com a turma e considere enviar pull requests.\n\nIsso criará curvas D(R), em que a taxa R é a abscissa e a distorção D é a ordenada. Em vez do MSE, use a PSNR em dB como medida de distorção.\n\nObtenha curvas D(R) para duas imagens: a imagem baboon usada anteriormente (também chamada de mandrill) e outra imagem à sua escolha. ",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/image_quantization.ipynb#cell6",
+          "kind": "markdown_cell",
+          "line": 1,
+          "end_line": 12,
+          "source": "# Step 4: Non-Uniform Quantizers Seeking Optimality\n\nLearn about non-uniform quantizers. \nThe optimal quantizer depends on the input signal statistics.\nWhen implementing quantization, the designed should optimize the quantizer to minimize distortion (e.g., MSE). The disadvantage of non-uniform quantizers is that they are more computationally demand to design and quantize its input.\n\nNon-uniform scalar quantizers can be optimally designed using the Lloyd-Max algorithm.\n\nSearch for the algorithm online or find Python implementations equivalent to MATLAB's `lloyds` function.\n\nNote that the Lloyd–Max algorithm was conceived to design scalar quantizers. It was later extended by Linde, Buzo and Gray (LBG) to work for vectors and it is used in \"vector quantization\". The LBG algorithm (also called Generalized Lloyd–Max algorithm or GLA) is very similar to the K-means clustering algorithm (from sklearn.cluster import KMeans). These 3 algorithms (original Lloyd-Max, GLA and K-Means) differ by: a) initialization strategy, b) empty centroid / cluster handling, c) tie-breaking rules and other details.\n",
+          "source_sha256": "0b145ea9bcd552f3",
+          "translation": "# Etapa 4: Quantizadores Não Uniformes em Busca da Otimalidade\n\nAprenda sobre quantizadores não uniformes. \nO quantizador ótimo depende das estatísticas do sinal de entrada.\nAo implementar a quantização, o projetista deve otimizar o quantizador para minimizar a distorção (por exemplo, MSE). A desvantagem dos quantizadores não uniformes é que eles exigem maior esforço computacional para projetar e quantizar sua entrada.\n\nQuantizadores escalares não uniformes podem ser projetados de forma ótima usando o algoritmo de Lloyd-Max.\n\nPesquise o algoritmo online ou encontre implementações em Python equivalentes à função `lloyds` do MATLAB.\n\nObserve que o algoritmo de Lloyd–Max foi concebido para projetar quantizadores escalares. Posteriormente, foi estendido por Linde, Buzo e Gray (LBG) para trabalhar com vetores, sendo utilizado na \"quantização vetorial\". O algoritmo LBG (também chamado de algoritmo de Lloyd–Max Generalizado ou GLA) é muito semelhante ao algoritmo de agrupamento K-means (from sklearn.cluster import KMeans). Esses 3 algoritmos (Lloyd-Max original, GLA e K-Means) diferem quanto a: a) estratégia de inicialização, b) tratamento de centroides/grupos vazios, c) regras de desempate e outros detalhes.\n",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/image_quantization.ipynb#cell7",
+          "kind": "markdown_cell",
+          "line": 1,
+          "end_line": 17,
+          "source": "# Task 2\n\nDesign non-uniform quantizers for each of your 2 images and compare with the uniform quantizers you had.\n\nProvide a complete description of your quantizers for 3 to 6 bits per pixel, comparing uniform and non-uniform quantizers:\n- Provide the quantizer's output levels\n- Define the decision thresholds\n- Construct the output versus input relationship (the \"quantizer stair\")\n\nNote you will design 4 non-uniform quantizers to study the suggested range of 3 to 6 bits per pixel. And compare them with 4 uniform quantizers.\n\nSuperimpose the 4 D(R) curves (for 2 images, with uniform and non-uniform quantizers) for a given number of quantization bits.\n\nFeel free to use a good histogram analysis, for instance, presenting histograms for the quantized and original pixel values for both images. Compare the distributions to visualize the effect of quantization on the image data.\n\n\n ",
+          "source_sha256": "44178cd5b1574cdc",
+          "translation": "# Tarefa 2\n\nProjete quantizadores não uniformes para cada uma das suas 2 imagens e compare-os com os quantizadores uniformes obtidos anteriormente.\n\nForneça uma descrição completa dos seus quantizadores para 3 a 6 bits por pixel, comparando quantizadores uniformes e não uniformes:\n- Forneça os níveis de saída do quantizador\n- Defina os limiares de decisão\n- Construa a relação entre saída e entrada (a \"escada do quantizador\")\n\nObserve que você projetará 4 quantizadores não uniformes para estudar a faixa sugerida de 3 a 6 bits por pixel, comparando-os com 4 quantizadores uniformes.\n\nSobreponha as 4 curvas D(R) (para 2 imagens, com quantizadores uniformes e não uniformes) para um determinado número de bits de quantização.\n\nSinta-se à vontade para fazer uma boa análise de histogramas, por exemplo, apresentando histogramas dos valores de pixels originais e quantizados para ambas as imagens. Compare as distribuições para visualizar o efeito da quantização sobre os dados da imagem.\n\n\n ",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/image_quantization.ipynb#cell8",
+          "kind": "markdown_cell",
+          "line": 1,
+          "end_line": 3,
+          "source": "# Task 3\n\nThink about this: the only scenario in which a uniform quantizer is optimum is when the input data has a uniform distribution. Do you agree? How do you explain this intuitively?",
+          "source_sha256": "d3e3861cb8861b21",
+          "translation": "# Tarefa 3\n\nReflita sobre isto: o único cenário em que um quantizador uniforme é ótimo é quando os dados de entrada possuem uma distribuição uniforme. Você concorda? Como você explica isso intuitivamente?",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/image_quantization.ipynb#cell9",
+          "kind": "markdown_cell",
+          "line": 1,
+          "end_line": 7,
+          "source": "# Task 4\n\nSNR Improvement Rule-of-Thumb\n\nUse this experiment to evaluate the rule-of-thumb that states an extra quantization bit improves SNR by 6 dB. Superimpose your experimental data with PSNR in dB and a theoretical curve on the same plot. The slope of the  theoretical curve is 6 dB per bit, but you need to adjust the point it intersects with the y-axis.\n\nComment if you find a good agreement between this rule-of-thumb and your experimental results, explaining eventual discrepancies.",
+          "source_sha256": "d4e871b8d1d16edc",
+          "translation": "# Tarefa 4\n\nRegra Prática de Melhoria da SNR\n\nUse este experimento para avaliar a regra prática que afirma que cada bit adicional de quantização melhora a SNR em 6 dB. Sobreponha seus dados experimentais com a PSNR em dB e uma curva teórica no mesmo gráfico. A inclinação da curva teórica é de 6 dB por bit, mas você precisará ajustar o ponto em que ela intercepta o eixo y.\n\nComente se você encontrou uma boa concordância entre essa regra prática e seus resultados experimentais, explicando eventuais discrepâncias.",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/image_quantization.ipynb#cell10",
+          "kind": "markdown_cell",
+          "line": 1,
+          "end_line": 3,
+          "source": "# Task 5\n\nYou do not need to execute code, but think about the following: would you obtain better results by adopting vector quantization (VQ) to explore the correlation among RGB values of pixels in a given image? Think about RGB values that never occur and could be avoided by VQ, but not by scalar quantization because scalar quantization assumes the 3 RGB values are independent.",
+          "source_sha256": "05560ebff2e88215",
+          "translation": "# Tarefa 5\n\nVocê não precisa executar código, mas reflita sobre o seguinte: você obteria melhores resultados ao adotar a quantização vetorial (VQ) para explorar a correlação entre os valores RGB dos pixels em uma determinada imagem? Pense nos valores RGB que nunca ocorrem e poderiam ser evitados pela VQ, mas não pela quantização escalar, pois a quantização escalar assume que os 3 valores RGB são independentes.",
+          "status": "approved"
+        }
+      ]
+    },
+    "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb": {
+      "code_language": "ipynb",
+      "source_encoding": "utf-8",
+      "source_file_sha256": "9ac2e3bac054adbb",
+      "entries": [
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell0",
+          "kind": "markdown_cell",
+          "line": 1,
+          "end_line": 2,
+          "source": "<a href=\"https://colab.research.google.com/github/lasseufpa/dsp-notebooks/blob/main/Ch1_Signals/music_generation.ipynb\n\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>",
+          "source_sha256": "97a9998f240533a8",
+          "translation": "",
+          "status": "skip"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell1",
+          "kind": "markdown_cell",
+          "line": 1,
+          "end_line": 9,
+          "source": "# Music Generation\n\nThis notebook demonstrates two approaches to synthesizing sound and inspecting their spectra:\n\n- Part 1: Monophonic synthesis — generate single sine tones sequentially, apply a simple ADSR envelope, and visualize waveform, FFT and spectrogram.\n\n- Part 2: Polyphonic synthesis from MIDI — programmatically create a tiny MIDI file, parse it to timed events, synthesize overlapping notes with additive sine waves, and compare the resulting waveform/spectrogram with the monophonic example.\n\nRun the cells in order to reproduce the WAV files. The plots are located in folder `outputs/`.",
+          "source_sha256": "7e39d7ae21750d5a",
+          "translation": "# Geração de Música\n\nEste notebook demonstra duas abordagens para sintetizar som e inspecionar seus espectros:\n\n- Parte 1: Síntese monofônica — gerar tons senoidais individuais sequencialmente, aplicar uma envoltória ADSR simples e visualizar a forma de onda, a FFT e o espectrograma.\n\n- Parte 2: Síntese polifônica a partir de MIDI — criar programaticamente um pequeno arquivo MIDI, analisá-lo em eventos temporizados, sintetizar notas sobrepostas com senoides aditivas e comparar a forma de onda/espectrograma resultante com o exemplo monofônico.\n\nExecute as células em ordem para reproduzir os arquivos WAV. Os gráficos estão localizados na pasta `outputs/`.",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell2",
+          "kind": "markdown_cell",
+          "line": 1,
+          "end_line": 4,
+          "source": "Goals: to train the concepts of sampling frequency, signal generation, and relation between digital and analog frequencies. Music is generated by the concatenation of “notes”, which are composed of frequencies.\n\nCredits:\nCreated by Mariana Ribeiro, 2025",
+          "source_sha256": "ae6d20cddd08b1fe",
+          "translation": "Objetivos: exercitar os conceitos de frequência de amostragem, geração de sinais e relação entre frequências digitais e analógicas. A música é gerada pela concatenação de “notas”, as quais são compostas por frequências.\n\nCréditos:\nCriado por Mariana Ribeiro, 2025",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell3#0",
+          "kind": "comment",
+          "line": 2,
+          "end_line": 2,
+          "source": "NOTE: the above command installs the packages used in this notebook.",
+          "source_sha256": "8730608355ca460a",
+          "translation": "NOTA: o comando acima instala os pacotes usados neste notebook.",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell3#1",
+          "kind": "comment",
+          "line": 3,
+          "end_line": 3,
+          "source": "If you already have them in your environment you can skip rerunning this cell.",
+          "source_sha256": "eec07ad19a0c6398",
+          "translation": "Se você já os tiver no seu ambiente, pode pular a reexecução desta célula.",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell4#0",
+          "kind": "comment",
+          "line": 1,
+          "end_line": 1,
+          "source": "Standard imports used throughout the notebook",
+          "source_sha256": "5622eea6072acb91",
+          "translation": "Importações padrão usadas ao longo do notebook",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell4#1",
+          "kind": "comment",
+          "line": 4,
+          "end_line": 4,
+          "source": "`spectrogram` is used for the multi-FFT time-frequency view",
+          "source_sha256": "1f5470391ef60471",
+          "translation": "`spectrogram` é usado para a visualização tempo-frequência multi-FFT",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell4#2",
+          "kind": "comment",
+          "line": 6,
+          "end_line": 6,
+          "source": "`soundfile` is used to write WAV files (optional but convenient)",
+          "source_sha256": "55824979b576c512",
+          "translation": "`soundfile` é usado para gravar arquivos WAV (opcional, mas conveniente)",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell4#3",
+          "kind": "comment",
+          "line": 8,
+          "end_line": 8,
+          "source": "`mido` is used to construct and parse simple MIDI files for the polyphonic example",
+          "source_sha256": "dcfc0356032a9a2f",
+          "translation": "`mido` é usado para construir e analisar arquivos MIDI simples para o exemplo polifônico",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell4#4",
+          "kind": "comment",
+          "line": 12,
+          "end_line": 12,
+          "source": "Make plots wider by default for readability",
+          "source_sha256": "2944cd4cc29667c6",
+          "translation": "Torna os gráficos mais largos por padrão para legibilidade",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell5",
+          "kind": "markdown_cell",
+          "line": 1,
+          "end_line": 84,
+          "source": "## Utility Functions\n\nThis notebook uses four main utility functions to convert notes to frequencies and visualize audio signals in different ways. Here's what each does:\n\n### `midi_note_to_freq(m)` — Convert MIDI notes to frequency\n**Purpose:** Translates MIDI note numbers (0–127, where 69 = A4) into their corresponding frequency in Hertz (Hz).\n\n**How it works:**\n- Uses **equal-tempered tuning**, the standard system in Western music\n- Formula: `440 * 2^((m - 69) / 12)` scales the reference frequency (A4 = 440 Hz) by semitone intervals\n- Each semitone multiplies frequency by `2^(1/12) ≈ 1.0595`\n\n**Example:** MIDI 60 (middle C) → ~261.63 Hz, MIDI 72 (C one octave higher) → ~523.25 Hz\n\n---\n\n### `plot_waveform(signal, sr, title, tmin, tmax)` — Visualize amplitude over time\n**Purpose:** Displays the **waveform** of an audio signal (amplitude vs. time).\n\n**What you see:**\n- Vertical axis: amplitude (pressure/voltage) of the sound wave\n- Horizontal axis: time in seconds\n- Optional `tmin`/`tmax` parameters zoom into a specific time window (e.g., first 0.1 seconds)\n\n**Why it matters:**\n- Shows the **raw signal shape** and can reveal artifacts like clicks or discontinuities\n- For sine waves, you'll see a smooth oscillating pattern; for polyphony, overlapping notes appear as interference patterns\n\n---\n\n### `plot_single_fft(signal, sr, title, n_fft, freq_limit)` — Show frequency content (global)\n**Purpose:** Computes one Fast Fourier Transform (FFT) over the **entire signal** to reveal which frequencies are present and how strong they are.\n\n**What you see:**\n- Vertical axis: magnitude in dB (power, scaled logarithmically)\n- Horizontal axis: frequency in Hz\n- Sharp peaks indicate dominant frequencies (e.g., the note's fundamental and harmonics)\n\n**Why it matters:**\n- For a monophonic melody, you'll see distinct peaks for each played note\n- For polyphony, multiple peaks appear simultaneously (showing chords)\n- Helps identify pitch, harmonics, and noise\n\n---\n\n### `plot_spectrogram(signal, sr, title, nperseg, noverlap, freq_limit)` — Show frequency content over time\n**Purpose:** Computes **many short-time FFTs** to show how frequencies evolve as the signal plays (time–frequency representation).\n\n**What you see:**\n- Horizontal axis: time in seconds\n- Vertical axis: frequency in Hz\n- Color brightness: intensity (louder = brighter)\n- \"Ridges\" (bright traces) show which frequencies are active at each moment\n\n**Why it matters:**\n- Unlike a single FFT, you can see when notes **start and stop**\n- For monophonic signals, you'll see a single ridge jumping between note frequencies\n- For polyphony, multiple overlapping ridges show notes sounding together\n- Essential for understanding **polyphonic structure** visually\n\n---\n\n### `adsr_envelope(length, sr, attack, release)` — Shape note amplitude over time\n**Purpose:** Applies an **envelope** to a note, controlling how its volume evolves from start to finish.\n\n**The problem it solves:**\n- A raw sine wave has constant amplitude from the very beginning and very end\n- This creates sharp **clicks** at note boundaries (sudden jumps in amplitude)\n- Real instruments \"swell in\" (attack) and \"fade out\" (release)\n\n**How it works:**\n- **Attack phase**: Volume ramps from 0 to 1 over `attack` seconds (e.g., 0.01 s = 10 ms)\n- **Sustain phase**: Volume stays at 1 for the middle of the note\n- **Release phase**: Volume ramps from 1 to 0 over `release` seconds (e.g., 0.05 s = 50 ms)\n\n**Why it matters:**\n- Eliminates clicks and pops at note transitions\n- Makes synthetic audio sound more like real instruments (which never change amplitude instantaneously)\n- The attack/release times directly affect the \"feel\" of the sound:\n  - **Short attack** (10 ms): percussive, snappy (like a piano or bell)\n  - **Long attack** (100+ ms): smooth, padded (like a violin bow or pad synthesizer)\n  - **Short release** (50 ms): sharp cutoff, dry sound\n  - **Long release** (500+ ms): tail-off, reverberant feeling\n",
+          "source_sha256": "5d324a799d193af7",
+          "translation": "## Funções Utilitárias\n\nEste notebook utiliza quatro funções utilitárias principais para converter notas em frequências e visualizar sinais de áudio de diferentes maneiras. Veja o que cada uma faz:\n\n### `midi_note_to_freq(m)` — Converter notas MIDI para frequência\n**Objetivo:** Traduz números de notas MIDI (0–127, onde 69 = A4) para sua frequência correspondente em Hertz (Hz).\n\n**Como funciona:**\n- Utiliza **afinação temperada igual**, o sistema padrão na música ocidental\n- Fórmula: `440 * 2^((m - 69) / 12)` escalona a frequência de referência (A4 = 440 Hz) por intervalos de semitom\n- Cada semitom multiplica a frequência por `2^(1/12) ≈ 1.0595`\n\n**Exemplo:** MIDI 60 (Dó central) → ~261.63 Hz, MIDI 72 (Dó uma oitava acima) → ~523.25 Hz\n\n---\n\n### `plot_waveform(signal, sr, title, tmin, tmax)` — Visualizar amplitude ao longo do tempo\n**Objetivo:** Exibe a **forma de onda** de um sinal de áudio (amplitude vs. tempo).\n\n**O que você vê:**\n- Eixo vertical: amplitude (pressão/tensão) da onda sonora\n- Eixo horizontal: tempo em segundos\n- Os parâmetros opcionais `tmin`/`tmax` aplicam zoom em uma janela de tempo específica (por exemplo, os primeiros 0.1 segundos)\n\n**Por que isso importa:**\n- Mostra o **formato bruto do sinal** e pode revelar artefatos como cliques ou descontinuidades\n- Para senoides, você verá um padrão oscilatório suave; para polifonia, notas sobrepostas aparecem como padrões de interferência\n\n---\n\n### `plot_single_fft(signal, sr, title, n_fft, freq_limit)` — Mostrar conteúdo em frequência (global)\n**Objetivo:** Calcula uma Transformada Rápida de Fourier (FFT) sobre o **sinal inteiro** para revelar quais frequências estão presentes e qual a sua intensidade.\n\n**O que você vê:**\n- Eixo vertical: magnitude em dB (potência, em escala logarítmica)\n- Eixo horizontal: frequência em Hz\n- Picos agudos indicam frequências dominantes (por exemplo, a fundamental da nota e seus harmônicos)\n\n**Por que isso importa:**\n- Para uma melodia monofônica, você verá picos distintos para cada nota tocada\n- Para polifonia, múltiplos picos aparecem simultaneamente (mostrando acordes)\n- Ajuda a identificar altura (pitch), harmônicos e ruído\n\n---\n\n### `plot_spectrogram(signal, sr, title, nperseg, noverlap, freq_limit)` — Mostrar conteúdo em frequência ao longo do tempo\n**Objetivo:** Calcula **várias FFTs de tempo curto** para mostrar como as frequências evoluem à medida que o sinal é reproduzido (representação tempo–frequência).\n\n**O que você vê:**\n- Eixo horizontal: tempo em segundos\n- Eixo vertical: frequência em Hz\n- Brilho da cor: intensidade (mais alto = mais brilhante)\n- \"Cristas\" (traços brilhantes) mostram quais frequências estão ativas em cada instante\n\n**Por que isso importa:**\n- Ao contrário de uma única FFT, é possível ver quando as notas **começam e terminam**\n- Para sinais monofônicos, você verá uma única crista saltando entre as frequências das notas\n- Para polifonia, múltiplas cristas sobrepostas mostram notas soando juntas\n- Essencial para compreender visualmente a **estrutura polifônica**\n\n---\n\n### `adsr_envelope(length, sr, attack, release)` — Moldar a amplitude da nota ao longo do tempo\n**Objetivo:** Aplica uma **envoltória** a uma nota, controlando como seu volume evolui do início ao fim.\n\n**O problema que resolve:**\n- Uma senoide pura possui amplitude constante desde o início exato até o fim exato\n- Isso cria **cliques** abruptos nas fronteiras das notas (saltos repentinos de amplitude)\n- Instrumentos reais apresentam crescimento gradual (attack) e decaimento gradual (release)\n\n**Como funciona:**\n- **Fase de ataque (attack)**: O volume sobe em rampa de 0 a 1 ao longo de `attack` segundos (por exemplo, 0.01 s = 10 ms)\n- **Fase de sustentação (sustain)**: O volume permanece em 1 durante a parte intermediária da nota\n- **Fase de liberação (release)**: O volume desce em rampa de 1 a 0 ao longo de `release` segundos (por exemplo, 0.05 s = 50 ms)\n\n**Por que isso importa:**\n- Elimina cliques e estalos nas transições entre notas\n- Faz com que o áudio sintético soe mais parecido com instrumentos reais (que nunca mudam de amplitude instantaneamente)\n- Os tempos de ataque/liberação afetam diretamente a sensação sonora:\n  - **Ataque curto** (10 ms): percussivo, incisivo (como um piano ou sino)\n  - **Ataque longo** (100+ ms): suave, sustentado (como um arco de violino ou sintetizador tipo pad)\n  - **Liberação curta** (50 ms): corte abrupto, som seco\n  - **Liberação longa** (500+ ms): decaimento prolongado, sensação reverberante\n",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell6#0",
+          "kind": "comment",
+          "line": 1,
+          "end_line": 1,
+          "source": "Utilities: conversions and plotting helpers",
+          "source_sha256": "21770df284e6263e",
+          "translation": "Utilitários: conversões e auxiliares de plotagem",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell6#1",
+          "kind": "comment",
+          "line": 4,
+          "end_line": 4,
+          "source": "MIDI note to frequency (A4 = MIDI 69 = 440 Hz) using equal-tempered tuning.",
+          "source_sha256": "bd397c3153cc4b91",
+          "translation": "Nota MIDI para frequência (A4 = MIDI 69 = 440 Hz) usando afinação temperada igual.",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell6#2",
+          "kind": "comment",
+          "line": 8,
+          "end_line": 8,
+          "source": "Plot amplitude vs time; optionally focus on a time window with tmin/tmax.",
+          "source_sha256": "9761f350a9754fe3",
+          "translation": "Plotar amplitude vs tempo; opcionalmente focar em uma janela de tempo com tmin/tmax.",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell6#3",
+          "kind": "comment",
+          "line": 24,
+          "end_line": 24,
+          "source": "Compute a single (global) FFT to show the overall frequency content of `signal`.",
+          "source_sha256": "fe65cb3afb9b0dbd",
+          "translation": "Calcula uma única FFT (global) para mostrar o conteúdo geral de frequência de `signal`.",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell6#4",
+          "kind": "comment",
+          "line": 25,
+          "end_line": 25,
+          "source": "We apply a Hann window to reduce leakage before taking the FFT.",
+          "source_sha256": "70f600a5d2562305",
+          "translation": "Aplicamos uma janela de Hann para reduzir o vazamento antes de calcular a FFT.",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell6#5",
+          "kind": "comment",
+          "line": 32,
+          "end_line": 32,
+          "source": "For clarity limit the frequency axis to `freq_limit` Hz (fundamentals/harmonics)",
+          "source_sha256": "4fac71eef1751082",
+          "translation": "Para maior clareza, limite o eixo de frequência a `freq_limit` Hz (fundamentais/harmônicas)",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell6#6",
+          "kind": "comment",
+          "line": 43,
+          "end_line": 43,
+          "source": "Spectrogram: many short-time FFTs to show frequency content over time.",
+          "source_sha256": "c5824e663e7aa7a9",
+          "translation": "Espectrograma: várias FFTs de tempo curto para mostrar o conteúdo em frequência ao longo do tempo.",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell6#7",
+          "kind": "comment",
+          "line": 47,
+          "end_line": 47,
+          "source": "Restrict frequency axis to focus on fundamentals and low harmonics",
+          "source_sha256": "df9a126fd7febfe1",
+          "translation": "Restringe o eixo de frequência para focar nas fundamentais e harmônicas baixas",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell6#8",
+          "kind": "comment",
+          "line": 59,
+          "end_line": 59,
+          "source": "ADSR-like envelope: linear attack, sustain, linear release.",
+          "source_sha256": "f4e9b5d8534806a9",
+          "translation": "Envoltória do tipo ADSR: ataque linear, sustentação (sustain), liberação (release) linear.",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell6#9",
+          "kind": "comment",
+          "line": 60,
+          "end_line": 60,
+          "source": "Parameters: `length` in seconds, `sr` sample rate, `attack`/`release` in seconds.",
+          "source_sha256": "5ea303ccac3aa909",
+          "translation": "Parâmetros: `length` em segundos, `sr` taxa de amostragem, `attack`/`release` em segundos.",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell6#10",
+          "kind": "comment",
+          "line": 61,
+          "end_line": 61,
+          "source": "NEW: attack and release are clamped so they don't exceed the total note length.",
+          "source_sha256": "dffae70262953f74",
+          "translation": "NOVO: ataque (attack) e decaimento final (release) são limitados para que não excedam a duração total da nota.",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell6#11",
+          "kind": "comment",
+          "line": 66,
+          "end_line": 66,
+          "source": "Clamp attack and release to not exceed total length",
+          "source_sha256": "74ed396ce78a340e",
+          "translation": "Limita ataque e decaimento (release) para não exceder o comprimento total",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell6#12",
+          "kind": "comment",
+          "line": 70,
+          "end_line": 70,
+          "source": "Apply attack ramp (0 → 1)",
+          "source_sha256": "5a3da06d875f72ec",
+          "translation": "Aplicar rampa de ataque (0 → 1)",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell6#13",
+          "kind": "comment",
+          "line": 74,
+          "end_line": 74,
+          "source": "Apply release ramp (1 → 0)",
+          "source_sha256": "edb96d3225a55718",
+          "translation": "Aplicar rampa de decaimento (1 → 0)",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell7",
+          "kind": "markdown_cell",
+          "line": 1,
+          "end_line": 8,
+          "source": "# Task 1\n\nPractice how to convert digital frequencies in radians into analog angular frequencies in radians per second by multiplying by the sampling frequency.\nThen create simple .wav files with samples of the signal:\nx[n] = 10 * cos( (2*pi/8) n ) + 1 * cos( (2*pi/32) n )\nassuming different sampling frequencies: 8000, 22050 and 44100 Hz. In all three cases, find analytically the corresponding frequencies in Hertz of x[n] and confirm that by plotting the FFT (using Python, or Audacity, etc.)\n\nPlot the frequency f in Hertz of each MIDI note m. That is, m is the abscissa and f is the ordinate. Assume \"equal-tempered tuning\".",
+          "source_sha256": "df8364c365b3416f",
+          "translation": "# Tarefa 1\n\nPratique como converter frequências digitais em radianos para frequências angulares analógicas em radianos por segundo multiplicando pela frequência de amostragem.\nEm seguida, crie arquivos .wav simples com amostras do sinal:\nx[n] = 10 * cos( (2*pi/8) n ) + 1 * cos( (2*pi/32) n )\nassumindo diferentes frequências de amostragem: 8000, 22050 e 44100 Hz. Nos três casos, encontre analiticamente as frequências correspondentes em Hertz de x[n] e confirme o resultado plotando a FFT (usando Python, Audacity, etc.).\n\nPlote a frequência f em Hertz de cada nota MIDI m. Ou seja, m é a abscissa e f é a ordenada. Assuma \"afinação temperada igual\".",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell8",
+          "kind": "markdown_cell",
+          "line": 1,
+          "end_line": 6,
+          "source": "## Part 1 — Monophonic synthesis\nThis section synthesizes a short melody using single sine tones played sequentially (monophonic).\nWe will show:\n- The waveform (time-domain),\n- A single global FFT (one FFT over the whole signal) to show frequency content,\n- A spectrogram (many FFTs over short windows) to show how frequencies evolve in time.",
+          "source_sha256": "0ff4dd41c3acda5c",
+          "translation": "## Parte 1 — Síntese monofônica\nEsta seção sintetiza uma melodia curta usando tons senoidais individuais tocados sequencialmente (monofônico).\nMostraremos:\n- A forma de onda (no domínio do tempo),\n- Uma única FFT global (uma FFT sobre todo o sinal) para mostrar o conteúdo em frequência,\n- Um espectrograma (várias FFTs sobre janelas curtas) para mostrar como as frequências evoluem no tempo.",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell9#0",
+          "kind": "comment",
+          "line": 1,
+          "end_line": 1,
+          "source": "Monophonic sequence: list of (midi_note, duration_seconds)",
+          "source_sha256": "fa6749dc44974e3a",
+          "translation": "Sequência monofônica: lista de (midi_note, duration_seconds)",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell9#1",
+          "kind": "comment",
+          "line": 2,
+          "end_line": 2,
+          "source": "We use MIDI note numbers only for convenience; they are converted to Hz when synthesizing.",
+          "source_sha256": "1b58a585fd552782",
+          "translation": "Usamos números de notas MIDI apenas por conveniência; eles são convertidos para Hz ao sintetizar.",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell9#2",
+          "kind": "comment",
+          "line": 3,
+          "end_line": 3,
+          "source": "At this stage, we won't use MIDI files",
+          "source_sha256": "78bc2103393d8bd7",
+          "translation": "Nesta etapa, não usaremos arquivos MIDI",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell9#3",
+          "kind": "comment",
+          "line": 5,
+          "end_line": 5,
+          "source": "sample rate (Hz)",
+          "source_sha256": "74b13293bafe98c9",
+          "translation": "taxa de amostragem (Hz)",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell9#4",
+          "kind": "comment",
+          "line": 6,
+          "end_line": 6,
+          "source": "Monophonic sequence",
+          "source_sha256": "67bef6b01af02f48",
+          "translation": "Sequência monofônica",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell9#5",
+          "kind": "comment",
+          "line": 9,
+          "end_line": 9,
+          "source": "Synthesize each note as a sine wave, apply a short ADSR envelope and concatenate.",
+          "source_sha256": "227e44e7949c306f",
+          "translation": "Sintetizar cada nota como uma onda senoidal, aplicar um envelope ADSR curto e concatenar.",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell9#6",
+          "kind": "comment",
+          "line": 11,
+          "end_line": 11,
+          "source": "Iterate over monophonic sequence",
+          "source_sha256": "91f502e0c9015131",
+          "translation": "Itera sobre a sequência monofônica",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell9#7",
+          "kind": "comment",
+          "line": 12,
+          "end_line": 12,
+          "source": "Converting MIDI note to Hz",
+          "source_sha256": "91ec7708c8a335b4",
+          "translation": "Convertendo nota MIDI para Hz",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell9#8",
+          "kind": "comment",
+          "line": 13,
+          "end_line": 13,
+          "source": "Generates sampled time values of note duration at sample rate sr",
+          "source_sha256": "71674cdad1656d96",
+          "translation": "Gera valores de tempo amostrados da duração da nota à taxa de amostragem sr",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell9#9",
+          "kind": "comment",
+          "line": 15,
+          "end_line": 15,
+          "source": "Pure sine tone (monophonic), amplitude chosen to avoid clipping when saved",
+          "source_sha256": "0014705cf760940a",
+          "translation": "Tom senoidal puro (monofônico), amplitude escolhida para evitar ceifamento (clipping) ao salvar",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell9#10",
+          "kind": "comment",
+          "line": 16,
+          "end_line": 16,
+          "source": "Clipping occurs when signal's amplitude exceeds the max value that can be represented",
+          "source_sha256": "31ccca4b4a291e9f",
+          "translation": "O ceifamento (clipping) ocorre quando a amplitude do sinal excede o valor máximo que pode ser representado",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell9#11",
+          "kind": "comment",
+          "line": 18,
+          "end_line": 18,
+          "source": "Apply a small attack and release to avoid clicks",
+          "source_sha256": "4a135d11cfedfb9f",
+          "translation": "Aplicar um pequeno ataque e decaimento para evitar cliques",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell10#0",
+          "kind": "comment",
+          "line": 1,
+          "end_line": 1,
+          "source": "Generate the monophonic signal and save it to `outputs/mono_synthesis.wav`",
+          "source_sha256": "5d46fd948d6df042",
+          "translation": "Gerar o sinal monofônico e salvá-lo em `outputs/mono_synthesis.wav`",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell11#0",
+          "kind": "comment",
+          "line": 1,
+          "end_line": 1,
+          "source": "Visualizations: waveform, single FFT and spectrogram",
+          "source_sha256": "e1ce6cbf29248b3d",
+          "translation": "Visualizações: forma de onda, FFT única e espectrograma",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell12",
+          "kind": "markdown_cell",
+          "line": 1,
+          "end_line": 8,
+          "source": "# Task 2\nPlot the waveform (amplitude over time) for the synthesized signal and observe the impact of ADSR on the envelope of this signal (how the amplitude changes). Then, use zoom to see how the frequency changes. You may want to save the signal as .wav and observe it using Audacity for the convenience of improved zoom. Observing the zoomed plot, try to measure the decay and compare with the value you imposed.\n\nImplement monophonic synthesis that has two modifications with respect to the provided code:\n1) your code does NOT use ADSR (e.g. adsr_envelope or similar methods)\n2) it does not deal with MIDI notes, and specifies the frequency in Hertz directly\n3) Using Audacity compare the result of your code and the one provided (which uses ADSR), with both using the same frequencies and note durations.\n",
+          "source_sha256": "58adc7708a8ab063",
+          "translation": "# Tarefa 2\nPlote a forma de onda (amplitude ao longo do tempo) para o sinal sintetizado e observe o impacto da ADSR na envoltória desse sinal (como a amplitude varia). Em seguida, use o zoom para ver como a frequência varia. Você pode salvar o sinal como .wav e observá-lo usando o Audacity para maior conveniência com o zoom aprimorado. Observando o gráfico ampliado, tente medir o decaimento e compare com o valor imposto.\n\nImplemente uma síntese monofônica que tenha duas modificações em relação ao código fornecido:\n1) seu código NÃO utiliza ADSR (por exemplo, adsr_envelope ou métodos similares)\n2) não lida com notas MIDI e especifica diretamente a frequência em Hertz\n3) Usando o Audacity, compare o resultado do seu código com o fornecido (que usa ADSR), ambos utilizando as mesmas frequências e durações de notas.\n",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell13",
+          "kind": "markdown_cell",
+          "line": 1,
+          "end_line": 19,
+          "source": "## Part 2 — Polyphonic via MIDI (programmatic)\nWe will **create a tiny MIDI file** with **overlapping notes** and then synthesize audio by additive synthesis.\n\n**Additive synthesis creates sound by summing many individual sinusoidal components (partials), each with its own frequency, amplitude, and phase.**\n\nThe simple MIDI file has a **single track** and **fixed tempo**:\n\n- Single track: all events (notes, instruments, tempo changes…) are stored in a single timeline of events (track)\n- Fixed tempo: the speed of the music (tempo) is constant.\n\nEach event has:\n\n- Delta-time: ticks since the last event\n- MIDI message: instruction describing what should happen in the musical perfomance (note_on, note_off, etc)\n\n**The MIDI is only used for note timing and velocities; the audio is synthesized here with sine waves\nso the example is self-contained (no external soundfont required).**\n\nThe following cells demonstrate how to encode start/end times for overlapping notes (polyphony):",
+          "source_sha256": "5b90bdc3fa08d308",
+          "translation": "## Parte 2 — Polifônica via MIDI (programática)\nVamos **criar um pequeno arquivo MIDI** com **notas sobrepostas** e, em seguida, sintetizar áudio por síntese aditiva.\n\n**A síntese aditiva cria som somando várias componentes senoidais individuais (parciais), cada uma com sua própria frequência, amplitude e fase.**\n\nO arquivo MIDI simples possui uma **única trilha (track)** e **andamento (tempo) fixo**:\n\n- Trilha única: todos os eventos (notas, instrumentos, mudanças de andamento…) são armazenados em uma única linha do tempo de eventos (track)\n- Andamento fixo: a velocidade da música (tempo) é constante.\n\nCada evento possui:\n\n- Tempo delta (delta-time): ticks desde o último evento\n- Mensagem MIDI: instrução descrevendo o que deve acontecer na execução musical (note_on, note_off, etc.)\n\n**O MIDI é usado apenas para a temporização e as velocidades (velocities) das notas; o áudio é sintetizado aqui com senoides\npara que o exemplo seja autocontido (nenhum soundfont externo é necessário).**\n\nAs células a seguir demonstram como codificar os instantes de início/término para notas sobrepostas (polifonia):",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell14#0",
+          "kind": "comment",
+          "line": 1,
+          "end_line": 1,
+          "source": "Creates an empty MIDI (no tracks, events, tempo...)",
+          "source_sha256": "f5e0f0624bd8bef5",
+          "translation": "Cria um MIDI vazio (sem trilhas, eventos, andamento...)",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell14#1",
+          "kind": "comment",
+          "line": 2,
+          "end_line": 2,
+          "source": "Creates a single track where messages will go (not yet part of MIDI file)",
+          "source_sha256": "5967beb35e204b4b",
+          "translation": "Cria uma única trilha onde as mensagens serão colocadas (ainda não faz parte do arquivo MIDI)",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell14#2",
+          "kind": "comment",
+          "line": 3,
+          "end_line": 3,
+          "source": "Include the track in the MIDI file",
+          "source_sha256": "44a12760de8db8da",
+          "translation": "Inclui a faixa no arquivo MIDI",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell14#3",
+          "kind": "comment",
+          "line": 5,
+          "end_line": 5,
+          "source": "Polyphony is handled inside the same track via overlapping note_on/note_off messages",
+          "source_sha256": "dea35ce8433c9498",
+          "translation": "A polifonia é tratada dentro da mesma faixa por meio de mensagens note_on/note_off sobrepostas",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell14#4",
+          "kind": "comment",
+          "line": 7,
+          "end_line": 7,
+          "source": "MIDI tempo must be in MICROSECONDS PER BEAT, not BPM",
+          "source_sha256": "91927c721beb0ad1",
+          "translation": "O andamento MIDI deve estar em MICROSSEGUNDOS POR BATIDA, não em BPM",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell14#5",
+          "kind": "comment",
+          "line": 8,
+          "end_line": 8,
+          "source": "Tempo: 120 BPM → 500000 MPB (This basically means that a beat is 0,5 seconds long)",
+          "source_sha256": "efa613b2eddb9a88",
+          "translation": "Andamento: 120 BPM → 500000 MPB (Isso basicamente significa que uma batida dura 0,5 segundos)",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell14#6",
+          "kind": "comment",
+          "line": 9,
+          "end_line": 9,
+          "source": "Converts BPM to MICROSECONDS PER BEAT",
+          "source_sha256": "3f673112195a4ad2",
+          "translation": "Converte BPM para microssegundos por batida",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell14#7",
+          "kind": "comment",
+          "line": 10,
+          "end_line": 10,
+          "source": "add initial meta-event setting tempo",
+          "source_sha256": "bffa0dded4871321",
+          "translation": "adicionar metaevento inicial definindo o andamento (tempo)",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell14#8",
+          "kind": "comment",
+          "line": 11,
+          "end_line": 11,
+          "source": "specifies how many MIDI ticks correspond to a beat ",
+          "source_sha256": "996913ace9ee556c",
+          "translation": "especifica quantos ticks MIDI correspondem a uma batida ",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell14#9",
+          "kind": "comment",
+          "line": 13,
+          "end_line": 13,
+          "source": "Helper: convert seconds to MIDI ticks using the current tempo and ticks_per_beat",
+          "source_sha256": "b6c76780b826e458",
+          "translation": "Auxiliar: converte segundos para ticks MIDI usando o tempo atual e ticks_per_beat",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell14#10",
+          "kind": "comment",
+          "line": 14,
+          "end_line": 14,
+          "source": "To place a note exactly at 0.5 seconds, 2 seconds, etc., you must convert seconds → ticks.",
+          "source_sha256": "bee0111b4994c692",
+          "translation": "Para posicionar uma nota exatamente em 0.5 segundos, 2 segundos, etc., deve-se converter segundos → ticks.",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell14#11",
+          "kind": "comment",
+          "line": 16,
+          "end_line": 16,
+          "source": "tempo is MICROSECONDS PER BEAT; ",
+          "source_sha256": "206b5b6f130677d4",
+          "translation": "tempo está em MICROSSEGUNDOS POR BATIDA; ",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell14#12",
+          "kind": "comment",
+          "line": 17,
+          "end_line": 17,
+          "source": "convert first: MICROSECONDS PER BEAT → SECONDS PER BEAT",
+          "source_sha256": "27c3194543b582d2",
+          "translation": "converter primeiro: MICROSSEGUNDOS POR BATIDA → SEGUNDOS POR BATIDA",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell14#13",
+          "kind": "comment",
+          "line": 20,
+          "end_line": 20,
+          "source": "number of beats that fit in given seconds",
+          "source_sha256": "9933833c9bf9064a",
+          "translation": "número de batidas que cabem nos segundos fornecidos",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell14#14",
+          "kind": "comment",
+          "line": 21,
+          "end_line": 21,
+          "source": "returns ticks corresponding to given seconds",
+          "source_sha256": "2e978ee4c1dad26b",
+          "translation": "retorna os marcadores (ticks) correspondentes aos segundos fornecidos",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell15#0",
+          "kind": "comment",
+          "line": 1,
+          "end_line": 1,
+          "source": "Define a short progression with intentionally overlapping notes",
+          "source_sha256": "e50f5d456c3bb87f",
+          "translation": "Definir uma progressão curta com notas intencionalmente sobrepostas",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell15#1",
+          "kind": "comment",
+          "line": 2,
+          "end_line": 2,
+          "source": "(note, start_s, duration_s, velocity)",
+          "source_sha256": "44199d4bee505541",
+          "translation": "",
+          "status": "skip"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell15#2",
+          "kind": "comment",
+          "line": 11,
+          "end_line": 11,
+          "source": "Convert these events to note_on/note_off messages with absolute tick times",
+          "source_sha256": "e97e7360cab16ba2",
+          "translation": "Converter esses eventos em mensagens note_on/note_off com tempos absolutos em ticks",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell15#3",
+          "kind": "comment",
+          "line": 13,
+          "end_line": 13,
+          "source": "Iterate over each note event",
+          "source_sha256": "1ae30f0a81eaa747",
+          "translation": "Itera sobre cada evento de nota",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell15#4",
+          "kind": "comment",
+          "line": 14,
+          "end_line": 14,
+          "source": "Convert start time to ticks",
+          "source_sha256": "b5ac0ea17c470317",
+          "translation": "Converter o tempo inicial para ticks",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell15#5",
+          "kind": "comment",
+          "line": 15,
+          "end_line": 15,
+          "source": "Convert end time to ticks",
+          "source_sha256": "2372e40be874ae60",
+          "translation": "Converte o tempo final para ticks",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell15#6",
+          "kind": "comment",
+          "line": 16,
+          "end_line": 16,
+          "source": "Note on at t_on",
+          "source_sha256": "2c8ec3d8b6840ab1",
+          "translation": "Note on em t_on",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell15#7",
+          "kind": "comment",
+          "line": 17,
+          "end_line": 17,
+          "source": "Note off at t_off",
+          "source_sha256": "cbf99ec476776f8c",
+          "translation": "Note off em t_off",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell15#8",
+          "kind": "comment",
+          "line": 19,
+          "end_line": 19,
+          "source": "Sorting by absolute tick time to prepare for delta-time conversion:",
+          "source_sha256": "c1f98faf895706b6",
+          "translation": "Ordenando pelo tempo absoluto em ticks para preparar para a conversão em delta-time:",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell15#9",
+          "kind": "comment",
+          "line": 20,
+          "end_line": 20,
+          "source": "Sort-by first element of tuple (absolute tick time)",
+          "source_sha256": "6a44f6d46a20a15c",
+          "translation": "Ordenar pelo primeiro elemento da tupla (tempo absoluto em ticks)",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell15#10",
+          "kind": "comment",
+          "line": 22,
+          "end_line": 22,
+          "source": "Display messages for verification:",
+          "source_sha256": "01fb01f48c942874",
+          "translation": "Exibir mensagens para verificação:",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell16",
+          "kind": "markdown_cell",
+          "line": 1,
+          "end_line": 6,
+          "source": "NOTE:\n\n- We compute each message as an (absolute_tick, message) pair (and set `message.time = 0`) because absolute ticks make it easy to compute start/end positions, detect overlaps, and sort events on a global timeline.\n- Before saving the MIDI file we convert absolute ticks to MIDI **delta** times (per-message ticks) by subtracting the previous absolute tick: `delta = abs_tick - last_abs_tick` and then set `message.time = delta`.\n\nIn short: absolute ticks are easier for synthesis and buffer sizing; delta times are the compact, streamable format MIDI files require.",
+          "source_sha256": "032dfb545aa5fe09",
+          "translation": "OBSERVAÇÃO:\n\n- Calculamos cada mensagem como um par (absolute_tick, message) (e definimos `message.time = 0`) porque ticks absolutos facilitam o cálculo das posições de início/término, a detecção de sobreposições e a ordenação de eventos em uma linha do tempo global.\n- Antes de salvar o arquivo MIDI, convertemos os ticks absolutos em tempos **delta** MIDI (ticks por mensagem) subtraindo o tick absoluto anterior: `delta = abs_tick - last_abs_tick` e, em seguida, definimos `message.time = delta`.\n\nEm resumo: ticks absolutos são mais fáceis para síntese e dimensionamento de buffers; tempos delta são o formato compacto e transmitível em fluxo que os arquivos MIDI exigem.",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell17",
+          "kind": "markdown_cell",
+          "line": 1,
+          "end_line": 7,
+          "source": "# Task 3\n\nChange the code above to also print the frequency in Hertz when printing the messages:\nSorted messages (absolute tick times):\nTick 0: note_on channel=0 note=60 velocity=100 time=0\nTick 240: note_on channel=0 note=64 velocity=100 time=0\n...",
+          "source_sha256": "470a58b5c2342896",
+          "translation": "# Tarefa 3\n\nAltere o código acima para também imprimir a frequência em Hertz ao imprimir as mensagens:\nSorted messages (absolute tick times):\nTick 0: note_on channel=0 note=60 velocity=100 time=0\nTick 240: note_on channel=0 note=64 velocity=100 time=0\n...",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell18#0",
+          "kind": "comment",
+          "line": 1,
+          "end_line": 1,
+          "source": "Convert to absolute tick times to delta-times and append to the track",
+          "source_sha256": "7883a65d8943071d",
+          "translation": "Converter tempos absolutos em ticks para delta-times e adicionar ao final da trilha",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell19#0",
+          "kind": "comment",
+          "line": 1,
+          "end_line": 1,
+          "source": "Parse the MIDI file and extract note events as (start_s, end_s, note, vel)",
+          "source_sha256": "9bf52b77782f9e01",
+          "translation": "Analisar o arquivo MIDI e extrair eventos de nota como (start_s, end_s, note, vel)",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell19#1",
+          "kind": "comment",
+          "line": 3,
+          "end_line": 3,
+          "source": "We assume a single track and a (nearly) constant tempo set earlier in the file.",
+          "source_sha256": "fe002386db060012",
+          "translation": "Assumimos uma única faixa e um andamento (quase) constante definido anteriormente no arquivo.",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell19#2",
+          "kind": "comment",
+          "line": 7,
+          "end_line": 7,
+          "source": "Extract tempo from the first message (assumed to be set_tempo)",
+          "source_sha256": "7e5e4010e378297c",
+          "translation": "Extrair o andamento (tempo) da primeira mensagem (assumida como set_tempo)",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell19#3",
+          "kind": "comment",
+          "line": 8,
+          "end_line": 8,
+          "source": "If there's no set_tempo message, uses default 500000",
+          "source_sha256": "32e033800329567c",
+          "translation": "Se não houver mensagem set_tempo, usa o padrão 500000",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell19#4",
+          "kind": "comment",
+          "line": 10,
+          "end_line": 10,
+          "source": "Walk messages accumulating absolute tick times and collect matched note on/off pairs",
+          "source_sha256": "56abae028c0e2768",
+          "translation": "Percorre as mensagens acumulando tempos absolutos em ticks e coleta pares correspondentes de note on/off",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell19#5",
+          "kind": "comment",
+          "line": 12,
+          "end_line": 12,
+          "source": "note -> (start_tick, velocity)",
+          "source_sha256": "2975d934c86906b6",
+          "translation": "nota -> (start_tick, velocity)",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell19#6",
+          "kind": "comment",
+          "line": 14,
+          "end_line": 14,
+          "source": "iterates through messages in time order with msg.time in ticks",
+          "source_sha256": "30d21d3090d572e2",
+          "translation": "itera pelas mensagens em ordem temporal com msg.time em ticks",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell19#7",
+          "kind": "comment",
+          "line": 22,
+          "end_line": 22,
+          "source": "Convert ticks to seconds using the tempo in effect (simple approach assuming constant tempo):",
+          "source_sha256": "d8ab9bcd85262ce9",
+          "translation": "Converter ticks para segundos usando o andamento em vigor (abordagem simples assumindo andamento constante):",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell20#0",
+          "kind": "comment",
+          "line": 2,
+          "end_line": 2,
+          "source": "Simple polyphonic synthesizer using linspace-based time vectors.",
+          "source_sha256": "ddf909457e420531",
+          "translation": "Sintetizador polifônico simples usando vetores de tempo baseados em linspace.",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell20#1",
+          "kind": "comment",
+          "line": 3,
+          "end_line": 3,
+          "source": "Input: events is a list of tuples (start_s, end_s, note, vel).",
+          "source_sha256": "faaff570e4d7d1e3",
+          "translation": "Entrada: events é uma lista de tuplas (start_s, end_s, note, vel).",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell20#2",
+          "kind": "comment",
+          "line": 8,
+          "end_line": 8,
+          "source": "Determine buffer length in samples (use max event end time)",
+          "source_sha256": "b0a84f7bd15f855e",
+          "translation": "Determinar o comprimento do buffer em amostras (usar o tempo máximo de término do evento)",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell20#3",
+          "kind": "comment",
+          "line": 17,
+          "end_line": 17,
+          "source": "Synthesize each event and add it into the output buffer",
+          "source_sha256": "c3458d8f005d9690",
+          "translation": "Sintetizar cada evento e adicioná-lo ao buffer de saída",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell20#4",
+          "kind": "comment",
+          "line": 24,
+          "end_line": 24,
+          "source": "Time vector for this note (seconds)",
+          "source_sha256": "1653361c0dfee7e8",
+          "translation": "Vetor de tempo para esta nota (segundos)",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell20#5",
+          "kind": "comment",
+          "line": 30,
+          "end_line": 30,
+          "source": "Envelope (expects seconds) — clamp/adjust if lengths mismatch",
+          "source_sha256": "e33802fbcdafc91c",
+          "translation": "Envoltória (espera segundos) — limitar/ajustar se os comprimentos não coincidirem",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell20#6",
+          "kind": "comment",
+          "line": 39,
+          "end_line": 39,
+          "source": "Mix into output buffer, clipping at buffer boundaries if necessary",
+          "source_sha256": "7c589a625c82cfea",
+          "translation": "Mistura no buffer de saída, limitando nas fronteiras do buffer se necessário",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell20#7",
+          "kind": "comment",
+          "line": 42,
+          "end_line": 42,
+          "source": "skip negative starts (shouldn't happen with valid events)",
+          "source_sha256": "2a6ca4fee29d40bf",
+          "translation": "pular inícios negativos (não deve acontecer com eventos válidos)",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell20#8",
+          "kind": "comment",
+          "line": 49,
+          "end_line": 49,
+          "source": "Normalize to avoid clipping when saving to WAV",
+          "source_sha256": "2be426618a3727a9",
+          "translation": "Normalizar para evitar ceifamento (clipping) ao salvar em WAV",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell20#9",
+          "kind": "comment",
+          "line": 56,
+          "end_line": 56,
+          "source": "Synthesize and save the polyphonic output (this call remains at the notebook level)",
+          "source_sha256": "9f1e8ddf4c2afa41",
+          "translation": "Sintetizar e salvar a saída polifônica (esta chamada permanece no nível do notebook)",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell20#10",
+          "kind": "comment",
+          "line": 63,
+          "end_line": 63,
+          "source": "Plots for polyphonic output: waveform, single FFT, and spectrogram",
+          "source_sha256": "38bc0ed9cbfd9a37",
+          "translation": "Gráficos para saída polifônica: forma de onda, FFT única e espectrograma",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell21",
+          "kind": "markdown_cell",
+          "line": 1,
+          "end_line": 9,
+          "source": "# Task 4\nFind on the Web the .wav or .mp3 file of a song that you like and choose a relatively short segment. Then use the spectrogram to investigate its content.\n\nAfter that try to approximately synthesize (make sound similar) this song segment using one of the music generation methods discussed here.\n\nProvide spectrograms plots and also comment your own listening tests.\nDiscuss the discrepancy and eventual difficulties you faced.\n\nNow perform the same steps but using a .mid file as starting point (instead of a .wav or .mp3). For instance, search a song that you like at https://bitmidi.com/ and convert it to .wav. Then choose a short segment to synthesize and repeat the previous steps. How do you compare the task of mimicking a .wav versus a .mid?",
+          "source_sha256": "0cf12722016c6a9a",
+          "translation": "# Tarefa 4\nEncontre na Web o arquivo .wav ou .mp3 de uma música de que você goste e escolha um segmento relativamente curto. Em seguida, use o espectrograma para investigar seu conteúdo.\n\nDepois disso, tente sintetizar aproximadamente (fazer soar de forma semelhante) esse segmento de música usando um dos métodos de geração musical discutidos aqui.\n\nForneça gráficos de espectrogramas e também comente seus próprios testes de audição.\nDiscuta a discrepância e as eventuais dificuldades enfrentadas.\n\nAgora execute os mesmos passos, mas usando um arquivo .mid como ponto de partida (em vez de um .wav ou .mp3). Por exemplo, pesquise uma música de que você goste em https://bitmidi.com/ e converta-a para .wav. Em seguida, escolha um segmento curto para sintetizar e repita os passos anteriores. Como você compara a tarefa de imitar um arquivo .wav em relação a um .mid?",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell22",
+          "kind": "markdown_cell",
+          "line": 1,
+          "end_line": 5,
+          "source": "## Comparison notes (visual)\n- The single FFT gives a snapshot of frequency content (global or selected window). For monophonic sound the FFT will show strong peaks at the played note frequencies. For polyphony the FFT will show multiple simultaneous peaks (chords).\n- The spectrogram shows how frequencies change over time. In the monophonic spectrogram you'll see a single ridge moving from note to note. In the polyphonic spectrogram you'll see multiple ridges overlapping when notes sound together.\n\nWe intentionally keep the spectral analysis simple (one global FFT and a standard spectrogram) to emphasize the evolving frequency content rather than low-level spectral details.",
+          "source_sha256": "866dad2005b107d4",
+          "translation": "## Notas de comparação (visual)\n- A FFT única fornece um retrato instantâneo do conteúdo em frequência (global ou da janela selecionada). Para som monofônico, a FFT mostrará picos fortes nas frequências das notas tocadas. Para polifonia, a FFT mostrará múltiplos picos simultâneos (acordes).\n- O espectrograma mostra como as frequências variam ao longo do tempo. No espectrograma monofônico, você verá uma única crista se movendo de nota em nota. No espectrograma polifônico, você verá múltiplas cristas se sobrepondo quando as notas soam juntas.\n\nMantivemos intencionalmente a análise espectral simples (uma FFT global e um espectrograma padrão) para enfatizar o conteúdo em frequência em evolução em vez de detalhes espectrais de baixo nível.",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell23",
+          "kind": "markdown_cell",
+          "line": 1,
+          "end_line": 11,
+          "source": "# Task 5\nLearn how to save the MIDI commands to a .mid file so that this file can later be converted to a WAV file using pretty_midi.\nYou can see examples of how pretty_midi is used by checking the file midi_to_wav.py available at:\nhttps://github.com/aldebaro/ufpa_midi\n\nCompare the size of your .mid file with the sizes of the resulting WAV files when using sampling rates of 11,025, 22,050, and 44,100 Hz.\nWhy is the MIDI file so much smaller?\n\nWhy does not the size of the WAV file double exactly when the sampling rate doubles?\n\nUse a hex editor to inspect the content of your .mid file and explain how the information is encoded (interpret the bytes).",
+          "source_sha256": "d4dd30e3c538c0d3",
+          "translation": "# Tarefa 5\nAprenda como salvar os comandos MIDI em um arquivo .mid para que esse arquivo possa ser posteriormente convertido em um arquivo WAV usando pretty_midi.\nVocê pode ver exemplos de como o pretty_midi é usado consultando o arquivo midi_to_wav.py disponível em:\nhttps://github.com/aldebaro/ufpa_midi\n\nCompare o tamanho do seu arquivo .mid com os tamanhos dos arquivos WAV resultantes ao usar taxas de amostragem de 11.025, 22.050 e 44.100 Hz.\nPor que o arquivo MIDI é muito menor?\n\nPor que o tamanho do arquivo WAV não dobra exatamente quando a taxa de amostragem dobra?\n\nUse um editor hexadecimal para inspecionar o conteúdo do seu arquivo .mid e explique como a informação é codificada (interprete os bytes).",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/Ch1_Signals/music_generation.ipynb#cell24",
+          "kind": "markdown_cell",
+          "line": 1,
+          "end_line": 7,
+          "source": "# Task 6\nInstead of saving files as .wav, write a Python method to save sound as headerless .raw files, using 16 bits per sample (signed), and little-endian byte ordering. Then learn how to read such files using Audacity (https://www.audacityteam.org/). Also, using Audacity, learn how to export a headeless .raw file (using the menu File -> Export Audio).\nNow, using Audacity and raw files, record your own voice with a sampling frequency Fs = 22050 Hz, save it as myvoice.raw, and execute the following intentional errors:\na) import it as if it was recorded with Fs = 44100 Hz. Listen to it. How does it differ from your voice?\nb) import it as if it was recorded with Fs = 11025 Hz. Listen to it. How does it differ from your voice?\nc) import it as having 8 bits per sample (unsigned). Do not try to listen to it :). How does it differ from your voice?\nd) Use ChatGPT to swap the bytes of myvoice.raw (a 16 bits sample 0xF3 0xAC becomes 0xAC 0xF3) and save a new file myvoice_bigendian.raw. Inspect the results using a hex editor. Import it using Audacity. Do not try to listen to it :). How does it differ from your voice?",
+          "source_sha256": "c0eff1c7299dec93",
+          "translation": "# Tarefa 6\nEm vez de salvar arquivos como .wav, escreva um método em Python para salvar som como arquivos .raw sem cabeçalho (headerless), usando 16 bits por amostra (com sinal) e ordenação de bytes little-endian. Em seguida, aprenda como ler esses arquivos usando o Audacity (https://www.audacityteam.org/). Além disso, usando o Audacity, aprenda como exportar um arquivo .raw sem cabeçalho (usando o menu File -> Export Audio).\nAgora, usando o Audacity e arquivos raw, grave sua própria voz com uma frequência de amostragem Fs = 22050 Hz, salve como myvoice.raw e execute os seguintes erros intencionais:\na) importe-o como se tivesse sido gravado com Fs = 44100 Hz. Ouça-o. Como ele difere da sua voz?\nb) importe-o como se tivesse sido gravado com Fs = 11025 Hz. Ouça-o. Como ele difere da sua voz?\nc) importe-o como tendo 8 bits por amostra (sem sinal). Não tente ouvi-lo :). Como ele difere da sua voz?\nd) Use o ChatGPT para trocar os bytes de myvoice.raw (uma amostra de 16 bits 0xF3 0xAC torna-se 0xAC 0xF3) e salve um novo arquivo myvoice_bigendian.raw. Inspecione os resultados usando um editor hexadecimal. Importe-o usando o Audacity. Não tente ouvi-lo :). Como ele difere da sua voz?",
+          "status": "approved"
+        }
+      ]
+    },
+    "GuidedProjectNotebooks/template_notebook.ipynb": {
+      "code_language": "ipynb",
+      "source_encoding": "utf-8",
+      "source_file_sha256": "8a082638f8c8daac",
+      "entries": [
+        {
+          "id": "GuidedProjectNotebooks/template_notebook.ipynb#cell0",
+          "kind": "markdown_cell",
+          "line": 1,
+          "end_line": 2,
+          "source": "<a href=\"https://colab.research.google.com/github/lasseufpa/dsp-notebooks/blob/main/template_notebook.ipynb\n\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>",
+          "source_sha256": "494f3f1e19439d9f",
+          "translation": "",
+          "status": "skip"
+        },
+        {
+          "id": "GuidedProjectNotebooks/template_notebook.ipynb#cell1",
+          "kind": "markdown_cell",
+          "line": 1,
+          "end_line": 7,
+          "source": "# Install requirements and learn how to use the `lasse-py` module\n\n- `lasse-py` is part of [`dsp-telecom-book-code/lasse-py`](https://github.com/aldebaro/dsp-telecom-book-code/tree/master/lasse-py) (the old standalone `lasseufpa/lasse-py` repo is deprecated).\n- In **Google Colab**, the cell below automatically performs a fast Git sparse checkout (`--depth 1 --filter=blob:none --sparse`) to fetch **only** `lasse-py/` (~200 KB instead of cloning the full repository) and installs it with `pip`.\n- **Locally**, it automatically locates `dsp-telecom-book-code/lasse-py` relative to this notebook (or you can install it once via `pip install -e path/to/dsp-telecom-book-code/lasse-py`).\n\nBefore coding, make sure everything is properly installed.",
+          "source_sha256": "d6562dcf38017a99",
+          "translation": "# Instalar requisitos e aprender como usar o módulo `lasse-py`\n\n- `lasse-py` faz parte de [`dsp-telecom-book-code/lasse-py`](https://github.com/aldebaro/dsp-telecom-book-code/tree/master/lasse-py) (o antigo repositório independente `lasseufpa/lasse-py` foi descontinuado).\n- No **Google Colab**, a célula abaixo executa automaticamente um Git sparse checkout rápido (`--depth 1 --filter=blob:none --sparse`) para baixar **apenas** `lasse-py/` (~200 KB em vez de clonar o repositório completo) e o instala com `pip`.\n- **Localmente**, ela localiza automaticamente `dsp-telecom-book-code/lasse-py` relativo a este notebook (ou você pode instalá-lo uma vez via `pip install -e path/to/dsp-telecom-book-code/lasse-py`).\n\nAntes de programar, certifique-se de que tudo esteja devidamente instalado.",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/template_notebook.ipynb#cell2#0",
+          "kind": "comment",
+          "line": 1,
+          "end_line": 1,
+          "source": "Locate or install lasse-py (works both in Google Colab and locally)",
+          "source_sha256": "15bf0ecfc28aeca5",
+          "translation": "Localiza ou instala lasse-py (funciona tanto no Google Colab quanto localmente)",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/template_notebook.ipynb#cell2#1",
+          "kind": "comment",
+          "line": 2,
+          "end_line": 2,
+          "source": "In Colab, uses Git blobless sparse checkout so ONLY lasse-py/ is downloaded (~200 KB).",
+          "source_sha256": "f97370ce007df475",
+          "translation": "No Colab, usa sparse checkout sem blobs do Git para que APENAS lasse-py/ seja baixado (~200 KB).",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/template_notebook.ipynb#cell2#2",
+          "kind": "comment",
+          "line": 23,
+          "end_line": 23,
+          "source": "Running locally: auto-locate lasse-py inside dsp-telecom-book-code",
+          "source_sha256": "69b12aefc084e848",
+          "translation": "Executando localmente: localiza automaticamente lasse-py dentro de dsp-telecom-book-code",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/template_notebook.ipynb#cell2#3",
+          "kind": "comment",
+          "line": 28,
+          "end_line": 28,
+          "source": "Fallback: set this to your local dsp-telecom-book-code/lasse-py folder",
+          "source_sha256": "953588edd374eae5",
+          "translation": "Alternativa (fallback): defina isto para sua pasta local dsp-telecom-book-code/lasse-py",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/template_notebook.ipynb#cell2#4",
+          "kind": "comment",
+          "line": 33,
+          "end_line": 33,
+          "source": "Verify that lasse.dsp imports cleanly",
+          "source_sha256": "eaa8f90a5d8199b2",
+          "translation": "Verifica se lasse.dsp é importado corretamente",
+          "status": "approved"
+        },
+        {
+          "id": "GuidedProjectNotebooks/template_notebook.ipynb#cell3",
+          "kind": "markdown_cell",
+          "line": 1,
+          "end_line": 3,
+          "source": "# Title of First Cell\n\n",
+          "source_sha256": "93557b16c23bcdc8",
+          "translation": "# Título da Primeira Célula\n\n",
+          "status": "approved"
+        }
+      ]
+    }
+  }
+}
