@@ -1,0 +1,2 @@
+generate_ak_dsp_book_figures
+generate_ak_telecom_book_figures

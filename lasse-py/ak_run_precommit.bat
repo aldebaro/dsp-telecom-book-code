@@ -1,0 +1,1 @@
+conda run -n lasse-py pre-commit run --all-files

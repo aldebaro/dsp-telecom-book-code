@@ -1,0 +1,12 @@
+Ptx=16; %potência do transmissor em dBW
+Gtx=30; %ganho da antena transmissora em dBi
+EIRP=Ptx+Gtx; %EIRP em dBW
+distance=37e3; %distância em km
+freq=12e3; %frequência em MHz (corresponde a 12 GHz)
+fspl=32.45+20*log10(distance)+20*log10(freq); %perda no espaço livre em dB
+Grx=35;  %ganho da antena receptora em dBi
+Prx=EIRP-fspl+Grx; %potência do sinal no receptor em dBW
+noiseTemperature=200 %temperatura de ruído térmico em Kelvin
+K_boltzmann=1.38e-23; %Constante de Boltzmann em Joules/Kelvin
+N0_rx=10*log10(K_boltzmann*noiseTemperature); %PSD do ruído em dBW/Hz
+C_N0=Prx-N0_rx %Razão portadora-densidade de ruído em dB*Hz

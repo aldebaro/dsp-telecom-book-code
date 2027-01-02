@@ -1,0 +1,13 @@
+GdB=[30 20]; %ganhos em dB
+NF=[2 5]; %figuras de ruído (NFs)
+Pin_s_dBm = -60; %em dBm (valor de potência absoluta)
+PSDin_t_dBmHz = -174; %em dBm/Hz (valor de PSD)
+PSDin_t = 10^(0.1*PSDin_t_dBmHz); %em escala linear
+G=10.^(0.1*GdB); %ganhos em escala linear
+F=10.^(0.1*NF); %fator de ruído (escala linear)
+[Fcascade, Gcascade]=ak_friisCascadeNoiseFactor(F, G); %equivalente
+GcascadedB = 10*log10(Gcascade) %ganho da cascata em dB
+NFcascade = 10*log10(Fcascade) %NF em cascata
+Pout_s_dBm = Pin_s_dBm + GcascadedB %em dBm
+PSDout_t = Gcascade * Fcascade * PSDin_t; %escala linear
+PSDout_n_dBmHz = 10*log10(PSDout_t) %dBm/Hz, PSD 

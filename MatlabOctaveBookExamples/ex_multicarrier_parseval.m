@@ -1,0 +1,9 @@
+[A, Ai]=ak_fftmtx(8,1); %obter matrizes FFT unitárias
+xn=rand(8,1); %alguma sequência arbitrária no domínio do tempo como vetor coluna
+Xk=A*xn; %obter sua DFT unitária
+xn_energyTime = sum(abs(xn).^2) %verificar Parseval entre xn e Xk
+Xk_energyFreq = sum(abs(Xk).^2)
+xp=[xn(5:8); xn]; %adicionar prefixo cíclico de 3 amostras
+xp_powerTime = mean(abs(xp).^2) %verificar a potência média de xn, xp e Xk
+xn_powerTime = mean(abs(xn).^2)
+Xk_powerFreq = mean(abs(Xk).^2)
